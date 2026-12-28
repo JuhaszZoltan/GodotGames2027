@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://clb1sb21ai084"]
+
+[ext_resource type="Script" uid="uid://62njrpodcf1s" path="res://Shot.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://0hdf8rmisb6x" path="res://images/beam.svg" id="2"]
+
+[sub_resource type="RectangleShape2D" id="s"]
+size = Vector2(12, 28)
+
+[node name="Beam" type="Area2D" unique_id=656710572 groups=["beams"]]
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1")
+_velocity = Vector2(0, 300)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1600301305]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1550704782]
+shape = SubResource("s")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1647385368]
+rect = Rect2(-6, -14, 12, 28)

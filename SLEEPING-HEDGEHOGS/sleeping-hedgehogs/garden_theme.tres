@@ -1,0 +1,39 @@
+[gd_resource type="Theme" format=3 uid="uid://64e8xpjtw1uk"]
+
+[ext_resource type="FontFile" uid="uid://cvhq7p17vornu" path="res://fonts/Mali-Bold.ttf" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="H"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(0.91, 0.588, 0.227, 1)
+border_width_bottom = 4
+border_color = Color(0.725, 0.416, 0.11, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="N"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(0.85, 0.384, 0.169, 1)
+border_width_bottom = 4
+border_color = Color(0.659, 0.263, 0.102, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 22
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/styles/hover = SubResource("H")
+Button/styles/normal = SubResource("N")
+Button/styles/pressed = SubResource("H")

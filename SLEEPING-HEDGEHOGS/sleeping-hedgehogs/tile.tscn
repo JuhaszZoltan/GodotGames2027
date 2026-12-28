@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://edngwjhpppwf"]
+
+[ext_resource type="Script" uid="uid://xboqrhp00fnu" path="res://Tile.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://b1o4e0n75j5mu" path="res://images/leaves-1.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://bmbd1qsch52dx" path="res://images/leaves-2.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://co4qnmhx6uh64" path="res://images/leaves-3.svg" id="4"]
+[ext_resource type="Texture2D" uid="uid://dfjd28q17mvix" path="res://images/hedgehog-asleep.svg" id="5"]
+[ext_resource type="Texture2D" uid="uid://c0hfy4m71wtyx" path="res://images/hedgehog-awake.svg" id="6"]
+[ext_resource type="Texture2D" uid="uid://b4sykwsju4mg2" path="res://images/grass.svg" id="7"]
+[ext_resource type="Texture2D" uid="uid://ccclasy373vrr" path="res://images/sign.svg" id="8"]
+
+[node name="Tile" type="Control" unique_id=629141956]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1")
+_leafPiles = [ExtResource("2"), ExtResource("3"), ExtResource("4")]
+_asleep = ExtResource("5")
+_awake = ExtResource("6")
+
+[node name="Grass" type="TextureRect" parent="." unique_id=1574091254]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("7")
+
+[node name="NumberLabel" type="Label" parent="." unique_id=2099090716]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Leaves" type="TextureRect" parent="." unique_id=1363884516]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 52.0
+offset_bottom = 52.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("2")
+
+[node name="Hedgehog" type="TextureRect" parent="." unique_id=151035669]
+visible = false
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("5")
+
+[node name="Sign" type="TextureRect" parent="." unique_id=1213433445]
+visible = false
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 48.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("8")

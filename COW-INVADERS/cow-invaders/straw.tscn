@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://p7a8jkhoaamg"]
+
+[ext_resource type="Script" uid="uid://dkmmi6mudts6g" path="res://Straw.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://dly65eo6pxdd" path="res://images/straw.svg" id="2"]
+
+[sub_resource type="RectangleShape2D" id="s"]
+size = Vector2(16, 16)
+
+[node name="Straw" type="Area2D" unique_id=1994405066]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1230387735]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1924659645]
+shape = SubResource("s")

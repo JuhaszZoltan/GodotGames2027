@@ -2,6 +2,13 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintáját követi. A verziószám második tagja a legutolsó kész fejezet sorszáma.
 
+## [Unreleased]
+
+### Új
+
+- 6. Space Invaders: Nem adjuk Riskát! (csoportok, ütközési rétegek és maszkok, lövedékek, interface, részecskék)
+- 7. Aknakereső: Pszt, alszanak! (a szabályok külön osztályban, rekurzió, rács a felületen, az első egységtesztek)
+
 ## [0.5.0] – 2026-12-28
 
 Az első kiadás: a jegyzet I. része.

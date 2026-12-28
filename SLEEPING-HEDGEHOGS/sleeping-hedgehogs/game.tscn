@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://cc8t6qmpxlsdk"]
+
+[ext_resource type="Script" uid="uid://d3qxcwqhrx3mh" path="res://Game.cs" id="1"]
+[ext_resource type="PackedScene" path="res://tile.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://deputnmxxtpwg" path="res://images/garden.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://dfjd28q17mvix" path="res://images/hedgehog-asleep.svg" id="4"]
+[ext_resource type="AudioStream" uid="uid://oyb5lih3w3ej" path="res://sounds/rustle.wav" id="10"]
+[ext_resource type="AudioStream" uid="uid://culqte5fivmto" path="res://sounds/sign.wav" id="11"]
+[ext_resource type="AudioStream" uid="uid://b3tmierqtafwc" path="res://sounds/wake-up.wav" id="12"]
+[ext_resource type="AudioStream" uid="uid://b8w4mdm8gu2qt" path="res://sounds/lullaby.wav" id="13"]
+
+[sub_resource type="StyleBoxFlat" id="P"]
+content_margin_left = 36.0
+content_margin_top = 22.0
+content_margin_right = 36.0
+content_margin_bottom = 28.0
+bg_color = Color(0.96, 0.92, 0.82, 0.96)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.42, 0.29, 0.2, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="Game" type="Control" unique_id=170227144]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+_tileScene = ExtResource("2")
+
+[node name="Background" type="TextureRect" parent="." unique_id=841759608]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2097722518]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TileGrid" type="GridContainer" parent="CenterContainer" unique_id=392306193]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+
+[node name="Night" type="ColorRect" parent="." unique_id=882431948]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.1, 0.3, 0.55)
+
+[node name="Header" type="HBoxContainer" parent="." unique_id=113821624]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Header" unique_id=32879141]
+layout_mode = 2
+texture = ExtResource("4")
+stretch_mode = 3
+
+[node name="HedgehogLabel" type="Label" parent="Header" unique_id=1294818514]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.2, 0.13, 0.1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "10"
+
+[node name="TimeLabel" type="Label" parent="Header" unique_id=646828772]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.2, 0.13, 0.1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "0:00"
+horizontal_alignment = 2
+
+[node name="MessageScreen" type="CenterContainer" parent="." unique_id=1856536614]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MessagePanel" type="PanelContainer" parent="MessageScreen" unique_id=269903233]
+layout_mode = 2
+theme_override_styles/panel = SubResource("P")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MessageScreen/MessagePanel" unique_id=224697306]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="MessageScreen/MessagePanel/VBoxContainer" unique_id=1652103323]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.24, 0.12, 1)
+theme_override_font_sizes/font_size = 44
+text = "Pszt, alszanak!"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="MessageScreen/MessagePanel/VBoxContainer" unique_id=1261932909]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.18, 0.13, 1)
+text = "Az avar alatt sünök alszanak. Gereblyézz el mindent, csak őket ne!
+Bal gomb: gereblye. Jobb gomb: tábla. A szám a szomszédos sünöket számolja."
+horizontal_alignment = 1
+
+[node name="SizeButtons" type="HBoxContainer" parent="MessageScreen/MessagePanel/VBoxContainer" unique_id=182372091]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="RustleSound" type="AudioStreamPlayer" parent="." unique_id=834702241]
+stream = ExtResource("10")
+
+[node name="SignSound" type="AudioStreamPlayer" parent="." unique_id=845690703]
+stream = ExtResource("11")
+
+[node name="WakeUpSound" type="AudioStreamPlayer" parent="." unique_id=1501013184]
+stream = ExtResource("12")
+
+[node name="LullabySound" type="AudioStreamPlayer" parent="." unique_id=1620741075]
+stream = ExtResource("13")

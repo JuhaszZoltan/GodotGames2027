@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" font-family="Segoe UI, Inter, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#5b6577"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2f8a4c"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b3402f"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#3a7bd5"/></marker><marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c2571a"/></marker><marker id="c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1d7f8b"/></marker></defs><rect width="820" height="350" fill="#f7f8fb"/><defs><marker id="y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a77b14"/></marker></defs><text x="150" y="30" font-size="16" fill="#16233d" text-anchor="middle" font-weight="600">Mask: kire figyel?</text><text x="610" y="30" font-size="16" fill="#16233d" text-anchor="middle" font-weight="600">Layer: ki ő?</text><rect x="40" y="94" width="220" height="76" rx="10" fill="#14122b"/><g transform="translate(84 132) rotate(0) scale(1.7 1.7) translate(-6.0 -14.0)">
+<g shape-rendering="crispEdges">
+<rect x="4" y="0" width="4" height="4" fill="#ffd23f"/>
+<rect x="0" y="4" width="4" height="4" fill="#ffd23f"/>
+<rect x="4" y="4" width="4" height="4" fill="#e09a1f"/>
+<rect x="8" y="4" width="4" height="4" fill="#ffd23f"/>
+<rect x="0" y="8" width="8" height="4" fill="#ffd23f"/>
+<rect x="8" y="8" width="4" height="4" fill="#e09a1f"/>
+<rect x="0" y="12" width="4" height="4" fill="#e09a1f"/>
+<rect x="4" y="12" width="8" height="4" fill="#ffd23f"/>
+<rect x="0" y="16" width="8" height="4" fill="#ffd23f"/>
+<rect x="8" y="16" width="4" height="4" fill="#e09a1f"/>
+<rect x="0" y="20" width="4" height="4" fill="#2f9e55"/>
+<rect x="4" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="8" y="20" width="4" height="4" fill="#2f9e55"/>
+<rect x="4" y="24" width="4" height="4" fill="#2f9e55"/>
+</g>
+</g><text x="124" y="129" font-size="17" fill="#fff" text-anchor="start" font-weight="600">a kukorica</text><text x="124" y="151" font-size="13.5" fill="#b9b6d8" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace">corn.tscn</text><rect x="40" y="214" width="220" height="76" rx="10" fill="#14122b"/><g transform="translate(84 252) rotate(0) scale(1.7 1.7) translate(-6.0 -14.0)">
+<g shape-rendering="crispEdges">
+<rect x="4" y="0" width="4" height="4" fill="#6fe07a"/>
+<rect x="0" y="4" width="8" height="4" fill="#6fe07a"/>
+<rect x="4" y="8" width="8" height="4" fill="#6fe07a"/>
+<rect x="4" y="12" width="4" height="4" fill="#6fe07a"/>
+<rect x="0" y="16" width="8" height="4" fill="#6fe07a"/>
+<rect x="4" y="20" width="8" height="4" fill="#6fe07a"/>
+<rect x="4" y="24" width="4" height="4" fill="#6fe07a"/>
+</g>
+</g><text x="124" y="249" font-size="17" fill="#fff" text-anchor="start" font-weight="600">a sugár</text><text x="124" y="271" font-size="13.5" fill="#b9b6d8" text-anchor="start" font-family="Consolas, DejaVu Sans Mono, monospace">beam.tscn</text><rect x="470" y="154" width="310" height="76" rx="10" fill="#fff" stroke="#3d5a8f" stroke-width="2"/><circle cx="504" cy="192" r="16" fill="#3d5a8f"/><text x="504" y="198" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">2</text><text x="532" y="188" font-size="17" fill="#16233d" text-anchor="start" font-weight="600" font-family="Consolas, DejaVu Sans Mono, monospace">invaders</text><text x="532" y="210" font-size="14" fill="#5b6577" text-anchor="start" >űrlények</text><rect x="672" y="162" width="100" height="60" rx="6" fill="#14122b"/><g transform="translate(722 192) rotate(0) scale(1.3 1.3) translate(-24.0 -18.0)">
+<g shape-rendering="crispEdges">
+<rect x="16" y="0" width="16" height="4" fill="#6fd8f0"/>
+<rect x="12" y="4" width="4" height="4" fill="#6fd8f0"/>
+<rect x="16" y="4" width="4" height="4" fill="#f4f1e6"/>
+<rect x="20" y="4" width="16" height="4" fill="#6fd8f0"/>
+<rect x="8" y="8" width="4" height="4" fill="#6fd8f0"/>
+<rect x="12" y="8" width="4" height="4" fill="#f4f1e6"/>
+<rect x="16" y="8" width="4" height="4" fill="#6fd8f0"/>
+<rect x="20" y="8" width="4" height="4" fill="#14122b"/>
+<rect x="24" y="8" width="4" height="4" fill="#6fd8f0"/>
+<rect x="28" y="8" width="4" height="4" fill="#14122b"/>
+<rect x="32" y="8" width="8" height="4" fill="#6fd8f0"/>
+<rect x="8" y="12" width="32" height="4" fill="#6fd8f0"/>
+<rect x="0" y="16" width="4" height="4" fill="#2f9e55"/>
+<rect x="4" y="16" width="40" height="4" fill="#6fe07a"/>
+<rect x="44" y="16" width="4" height="4" fill="#2f9e55"/>
+<rect x="0" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="4" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="8" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="12" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="16" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="20" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="24" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="28" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="32" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="36" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="40" y="20" width="8" height="4" fill="#6fe07a"/>
+<rect x="4" y="24" width="8" height="4" fill="#2f9e55"/>
+<rect x="12" y="24" width="24" height="4" fill="#6fe07a"/>
+<rect x="36" y="24" width="8" height="4" fill="#2f9e55"/>
+<rect x="12" y="28" width="4" height="4" fill="#2f9e55"/>
+<rect x="32" y="28" width="4" height="4" fill="#2f9e55"/>
+<rect x="8" y="32" width="4" height="4" fill="#2f9e55"/>
+<rect x="36" y="32" width="4" height="4" fill="#2f9e55"/>
+</g>
+</g><rect x="470" y="254" width="310" height="76" rx="10" fill="#fff" stroke="#3d5a8f" stroke-width="2"/><circle cx="504" cy="292" r="16" fill="#3d5a8f"/><text x="504" y="298" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">3</text><text x="532" y="288" font-size="17" fill="#16233d" text-anchor="start" font-weight="600" font-family="Consolas, DejaVu Sans Mono, monospace">straw</text><text x="532" y="310" font-size="14" fill="#5b6577" text-anchor="start" >szalma</text><rect x="672" y="262" width="100" height="60" rx="6" fill="#14122b"/><g transform="translate(722 292) rotate(0) scale(2.2 2.2) translate(-8.0 -8.0)">
+<g shape-rendering="crispEdges">
+<rect x="0" y="0" width="4" height="4" fill="#e8c25a"/>
+<rect x="4" y="0" width="4" height="4" fill="#b98a2e"/>
+<rect x="8" y="0" width="8" height="4" fill="#e8c25a"/>
+<rect x="0" y="4" width="8" height="4" fill="#e8c25a"/>
+<rect x="8" y="4" width="4" height="4" fill="#f7e08a"/>
+<rect x="12" y="4" width="4" height="4" fill="#e8c25a"/>
+<rect x="0" y="8" width="4" height="4" fill="#b98a2e"/>
+<rect x="4" y="8" width="4" height="4" fill="#f7e08a"/>
+<rect x="8" y="8" width="8" height="4" fill="#e8c25a"/>
+<rect x="0" y="12" width="8" height="4" fill="#e8c25a"/>
+<rect x="8" y="12" width="4" height="4" fill="#b98a2e"/>
+<rect x="12" y="12" width="4" height="4" fill="#e8c25a"/>
+</g>
+</g><rect x="470" y="54" width="310" height="76" rx="10" fill="#fff" stroke="#3d5a8f" stroke-width="2"/><circle cx="504" cy="92" r="16" fill="#3d5a8f"/><text x="504" y="98" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">1</text><text x="532" y="88" font-size="17" fill="#16233d" text-anchor="start" font-weight="600" font-family="Consolas, DejaVu Sans Mono, monospace">farm</text><text x="532" y="110" font-size="14" fill="#5b6577" text-anchor="start" >a traktor</text><rect x="672" y="62" width="100" height="60" rx="6" fill="#14122b"/><g transform="translate(722 92) rotate(0) scale(0.75 0.75) translate(-32.0 -28.0)">
+<g shape-rendering="crispEdges">
+<rect x="28" y="0" width="8" height="4" fill="#e09a1f"/>
+<rect x="28" y="4" width="8" height="4" fill="#ffd23f"/>
+<rect x="24" y="8" width="4" height="4" fill="#8780a3"/>
+<rect x="28" y="8" width="8" height="4" fill="#ffd23f"/>
+<rect x="36" y="8" width="4" height="4" fill="#8780a3"/>
+<rect x="24" y="12" width="16" height="4" fill="#8780a3"/>
+<rect x="12" y="16" width="40" height="4" fill="#e2453c"/>
+<rect x="12" y="20" width="4" height="4" fill="#e2453c"/>
+<rect x="16" y="20" width="32" height="4" fill="#6fd8f0"/>
+<rect x="48" y="20" width="4" height="4" fill="#e2453c"/>
+<rect x="12" y="24" width="4" height="4" fill="#e2453c"/>
+<rect x="16" y="24" width="4" height="4" fill="#6fd8f0"/>
+<rect x="20" y="24" width="4" height="4" fill="#f4f1e6"/>
+<rect x="24" y="24" width="24" height="4" fill="#6fd8f0"/>
+<rect x="48" y="24" width="4" height="4" fill="#e2453c"/>
+<rect x="12" y="28" width="4" height="4" fill="#e2453c"/>
+<rect x="16" y="28" width="32" height="4" fill="#6fd8f0"/>
+<rect x="48" y="28" width="4" height="4" fill="#e2453c"/>
+<rect x="0" y="32" width="12" height="4" fill="#5d5678"/>
+<rect x="12" y="32" width="40" height="4" fill="#e2453c"/>
+<rect x="52" y="32" width="12" height="4" fill="#5d5678"/>
+<rect x="0" y="36" width="4" height="4" fill="#5d5678"/>
+<rect x="4" y="36" width="4" height="4" fill="#38324f"/>
+<rect x="8" y="36" width="4" height="4" fill="#5d5678"/>
+<rect x="12" y="36" width="4" height="4" fill="#e2453c"/>
+<rect x="16" y="36" width="32" height="4" fill="#9e2a35"/>
+<rect x="48" y="36" width="4" height="4" fill="#e2453c"/>
+<rect x="52" y="36" width="4" height="4" fill="#5d5678"/>
+<rect x="56" y="36" width="4" height="4" fill="#38324f"/>
+<rect x="60" y="36" width="4" height="4" fill="#5d5678"/>
+<rect x="0" y="40" width="12" height="4" fill="#5d5678"/>
+<rect x="12" y="40" width="8" height="4" fill="#e2453c"/>
+<rect x="20" y="40" width="4" height="4" fill="#ffd23f"/>
+<rect x="24" y="40" width="16" height="4" fill="#e2453c"/>
+<rect x="40" y="40" width="4" height="4" fill="#ffd23f"/>
+<rect x="44" y="40" width="8" height="4" fill="#e2453c"/>
+<rect x="52" y="40" width="12" height="4" fill="#5d5678"/>
+<rect x="0" y="44" width="4" height="4" fill="#5d5678"/>
+<rect x="4" y="44" width="4" height="4" fill="#38324f"/>
+<rect x="8" y="44" width="4" height="4" fill="#5d5678"/>
+<rect x="12" y="44" width="40" height="4" fill="#e2453c"/>
+<rect x="52" y="44" width="4" height="4" fill="#5d5678"/>
+<rect x="56" y="44" width="4" height="4" fill="#38324f"/>
+<rect x="60" y="44" width="4" height="4" fill="#5d5678"/>
+<rect x="0" y="48" width="12" height="4" fill="#5d5678"/>
+<rect x="20" y="48" width="24" height="4" fill="#8780a3"/>
+<rect x="52" y="48" width="12" height="4" fill="#5d5678"/>
+<rect x="0" y="52" width="4" height="4" fill="#5d5678"/>
+<rect x="4" y="52" width="4" height="4" fill="#38324f"/>
+<rect x="8" y="52" width="4" height="4" fill="#5d5678"/>
+<rect x="52" y="52" width="4" height="4" fill="#5d5678"/>
+<rect x="56" y="52" width="4" height="4" fill="#38324f"/>
+<rect x="60" y="52" width="4" height="4" fill="#5d5678"/>
+</g>
+</g><path d="M262 122C360 122 380 182 464 182" stroke="#a77b14" stroke-width="2.6" fill="none" marker-end="url(#y)" /><path d="M262 142C350 142 370 280 464 280" stroke="#a77b14" stroke-width="2.6" fill="none" marker-end="url(#y)" /><path d="M262 242C360 242 350 98 464 98" stroke="#2f8a4c" stroke-width="2.6" fill="none" marker-end="url(#g)" /><path d="M262 262C350 262 370 304 464 304" stroke="#2f8a4c" stroke-width="2.6" fill="none" marker-end="url(#g)" /></svg>

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d1pnuocoqlrnv"]
+
+[ext_resource type="Script" uid="uid://6kym427lnd1e" path="res://Bale.cs" id="1"]
+[ext_resource type="PackedScene" path="res://straw.tscn" id="2"]
+
+[node name="Bale" type="Node2D" unique_id=1144473292]
+script = ExtResource("1")
+_strawScene = ExtResource("2")

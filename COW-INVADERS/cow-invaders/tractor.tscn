@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://diqxwwmrs6j3f"]
+
+[ext_resource type="Script" uid="uid://cxkcsx0r2kr2a" path="res://Tractor.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://b2xvjp2sx3vdv" path="res://images/tractor.svg" id="2"]
+[ext_resource type="PackedScene" path="res://corn.tscn" id="3"]
+[ext_resource type="AudioStream" uid="uid://chef7chs7f7on" path="res://sounds/corn.wav" id="4"]
+
+[sub_resource type="RectangleShape2D" id="s"]
+size = Vector2(64, 40)
+
+[node name="Tractor" type="Area2D" unique_id=278994091]
+collision_mask = 0
+script = ExtResource("1")
+_cornScene = ExtResource("3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=649764471]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=887614654]
+position = Vector2(0, 8)
+shape = SubResource("s")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1334103586]
+position = Vector2(0, -40)
+
+[node name="CornSound" type="AudioStreamPlayer" parent="." unique_id=1225684452]
+stream = ExtResource("4")

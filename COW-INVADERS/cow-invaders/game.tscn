@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://1uf6hiofxltt"]
+
+[ext_resource type="Script" uid="uid://bxyefidja6kce" path="res://Game.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://jytyfmbcfutx" path="res://images/meadow.svg" id="2"]
+[ext_resource type="PackedScene" path="res://tractor.tscn" id="3"]
+[ext_resource type="Script" uid="uid://d3h7nvf876f76" path="res://Fleet.cs" id="4"]
+[ext_resource type="PackedScene" path="res://invader.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://beam.tscn" id="6"]
+[ext_resource type="Resource" path="res://kinds/milker.tres" id="7"]
+[ext_resource type="Resource" path="res://kinds/catcher.tres" id="8"]
+[ext_resource type="Resource" path="res://kinds/saucer.tres" id="9"]
+[ext_resource type="PackedScene" path="res://bale.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://cow.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://popcorn.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://mother_ship.tscn" id="13"]
+[ext_resource type="FontFile" uid="uid://dwl4gy7w5l01n" path="res://fonts/Bungee.ttf" id="14"]
+[ext_resource type="AudioStream" uid="uid://ck8xj53fewedq" path="res://sounds/step.wav" id="15"]
+[ext_resource type="AudioStream" uid="uid://ddwiwj3x8mufv" path="res://sounds/beam.wav" id="16"]
+[ext_resource type="AudioStream" uid="uid://bhukxjfc3hu48" path="res://sounds/pop.wav" id="17"]
+[ext_resource type="AudioStream" uid="uid://bspncgv6feh1" path="res://sounds/moo.wav" id="18"]
+[ext_resource type="AudioStream" uid="uid://cckt6x764va4y" path="res://sounds/rescue.wav" id="19"]
+[ext_resource type="AudioStream" uid="uid://h1bvnuo5q475" path="res://sounds/game-over.wav" id="20"]
+
+[sub_resource type="StyleBoxFlat" id="p"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+bg_color = Color(0.078431375, 0.07058824, 0.16862746, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.8235294, 0.24705882, 1)
+
+[node name="Game" type="Node2D" unique_id=1094137313]
+script = ExtResource("1")
+_popcornScene = ExtResource("12")
+_motherShipScene = ExtResource("13")
+
+[node name="Meadow" type="Sprite2D" parent="." unique_id=1245610581]
+texture = ExtResource("2")
+centered = false
+
+[node name="Bale" parent="." unique_id=125543921 instance=ExtResource("10")]
+position = Vector2(176, 444)
+
+[node name="Bale2" parent="." unique_id=2109194489 instance=ExtResource("10")]
+position = Vector2(416, 444)
+
+[node name="Bale3" parent="." unique_id=1254039586 instance=ExtResource("10")]
+position = Vector2(656, 444)
+
+[node name="Bale4" parent="." unique_id=1289161104 instance=ExtResource("10")]
+position = Vector2(896, 444)
+
+[node name="Cow" parent="." unique_id=1570548997 instance=ExtResource("11")]
+position = Vector2(820, 612)
+
+[node name="Cow2" parent="." unique_id=791632028 instance=ExtResource("11")]
+position = Vector2(930, 612)
+
+[node name="Cow3" parent="." unique_id=1519300437 instance=ExtResource("11")]
+position = Vector2(1040, 612)
+
+[node name="Fleet" type="Node2D" parent="." unique_id=428060268]
+position = Vector2(96, 132)
+script = ExtResource("4")
+_invaderScene = ExtResource("5")
+_beamScene = ExtResource("6")
+_rows = [ExtResource("7"), ExtResource("8"), ExtResource("8"), ExtResource("9"), ExtResource("9")]
+
+[node name="StepTimer" type="Timer" parent="Fleet" unique_id=1595172311]
+
+[node name="FireTimer" type="Timer" parent="Fleet" unique_id=1741865510]
+
+[node name="StepSound" type="AudioStreamPlayer" parent="Fleet" unique_id=198806435]
+stream = ExtResource("15")
+
+[node name="BeamSound" type="AudioStreamPlayer" parent="Fleet" unique_id=747231146]
+stream = ExtResource("16")
+
+[node name="Shots" type="Node2D" parent="." unique_id=196955369]
+
+[node name="Tractor" parent="." unique_id=735790039 instance=ExtResource("3")]
+position = Vector2(576, 556)
+
+[node name="MotherShipStart" type="Marker2D" parent="." unique_id=1288443531]
+position = Vector2(-60, 84)
+
+[node name="MotherShipTimer" type="Timer" parent="." unique_id=1169038344]
+wait_time = 14.0
+
+[node name="PopSound" type="AudioStreamPlayer" parent="." unique_id=518414951]
+stream = ExtResource("17")
+max_polyphony = 3
+
+[node name="MooSound" type="AudioStreamPlayer" parent="." unique_id=1776604274]
+stream = ExtResource("18")
+
+[node name="RescueSound" type="AudioStreamPlayer" parent="." unique_id=345484392]
+stream = ExtResource("19")
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=634076780]
+stream = ExtResource("20")
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=1592347004]
+
+[node name="ScoreLabel" type="Label" parent="Hud" unique_id=1556896893]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 8.0
+offset_right = 424.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 0.8235294, 0.24705882, 1)
+theme_override_fonts/font = ExtResource("14")
+theme_override_font_sizes/font_size = 28
+text = "00000"
+vertical_alignment = 1
+
+[node name="NightLabel" type="Label" parent="Hud" unique_id=221282276]
+unique_name_in_owner = true
+offset_left = 728.0
+offset_top = 8.0
+offset_right = 1128.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 0.8235294, 0.24705882, 1)
+theme_override_fonts/font = ExtResource("14")
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MessagePanel" type="PanelContainer" parent="Hud" unique_id=729229069]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 240)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -120.0
+offset_right = 310.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("p")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Hud/MessagePanel" unique_id=840477832]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Hud/MessagePanel/VBoxContainer" unique_id=2130063024]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8235294, 0.24705882, 1)
+theme_override_fonts/font = ExtResource("14")
+theme_override_font_sizes/font_size = 48
+text = "Nem adjuk Riskát!"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="Hud/MessagePanel/VBoxContainer" unique_id=1484581653]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("14")
+theme_override_font_sizes/font_size = 24
+text = "Nyilak: gurulás
+Szóköz: kukorica
+
+Enter: indulás"
+horizontal_alignment = 1

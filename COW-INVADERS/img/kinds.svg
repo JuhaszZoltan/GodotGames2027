@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 812 208" width="812" height="208" font-family="Segoe UI, Inter, Arial, sans-serif"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#5b6577"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2f8a4c"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b3402f"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#3a7bd5"/></marker><marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#c2571a"/></marker><marker id="c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1d7f8b"/></marker></defs><rect width="812" height="208" fill="#f7f8fb"/><rect x="20" y="18" width="252" height="124" rx="10" fill="#14122b"/><g transform="translate(90 72) rotate(0) scale(2 2) translate(-24.0 -18.0)">
+<g shape-rendering="crispEdges">
+<rect x="20" y="0" width="8" height="4" fill="#f28a3c"/>
+<rect x="16" y="4" width="4" height="4" fill="#f28a3c"/>
+<rect x="20" y="4" width="8" height="4" fill="#c9c4d6"/>
+<rect x="28" y="4" width="4" height="4" fill="#f28a3c"/>
+<rect x="8" y="8" width="32" height="4" fill="#c9c4d6"/>
+<rect x="4" y="12" width="4" height="4" fill="#f4f1e6"/>
+<rect x="8" y="12" width="4" height="4" fill="#c9c4d6"/>
+<rect x="12" y="12" width="24" height="4" fill="#14122b"/>
+<rect x="36" y="12" width="4" height="4" fill="#c9c4d6"/>
+<rect x="40" y="12" width="4" height="4" fill="#8780a3"/>
+<rect x="4" y="16" width="4" height="4" fill="#f4f1e6"/>
+<rect x="8" y="16" width="4" height="4" fill="#c9c4d6"/>
+<rect x="12" y="16" width="4" height="4" fill="#14122b"/>
+<rect x="16" y="16" width="4" height="4" fill="#6fd8f0"/>
+<rect x="20" y="16" width="8" height="4" fill="#14122b"/>
+<rect x="28" y="16" width="4" height="4" fill="#6fd8f0"/>
+<rect x="32" y="16" width="4" height="4" fill="#14122b"/>
+<rect x="36" y="16" width="4" height="4" fill="#c9c4d6"/>
+<rect x="40" y="16" width="4" height="4" fill="#8780a3"/>
+<rect x="4" y="20" width="4" height="4" fill="#f4f1e6"/>
+<rect x="8" y="20" width="32" height="4" fill="#c9c4d6"/>
+<rect x="40" y="20" width="4" height="4" fill="#8780a3"/>
+<rect x="12" y="24" width="4" height="4" fill="#8780a3"/>
+<rect x="20" y="24" width="8" height="4" fill="#8780a3"/>
+<rect x="32" y="24" width="4" height="4" fill="#8780a3"/>
+<rect x="12" y="28" width="4" height="4" fill="#8780a3"/>
+<rect x="20" y="28" width="8" height="4" fill="#8780a3"/>
+<rect x="32" y="28" width="4" height="4" fill="#8780a3"/>
+<rect x="8" y="32" width="8" height="4" fill="#f5b3b8"/>
+<rect x="20" y="32" width="8" height="4" fill="#f5b3b8"/>
+<rect x="32" y="32" width="8" height="4" fill="#f5b3b8"/>
+</g>
+</g><g transform="translate(202 72) rotate(0) scale(2 2) translate(-24.0 -18.0)">
+<g shape-rendering="crispEdges">
+<rect x="20" y="0" width="8" height="4" fill="#e2453c"/>
+<rect x="16" y="4" width="4" height="4" fill="#f28a3c"/>
+<rect x="20" y="4" width="8" height="4" fill="#c9c4d6"/>
+<rect x="28" y="4" width="4" height="4" fill="#f28a3c"/>
+<rect x="8" y="8" width="32" height="4" fill="#c9c4d6"/>
+<rect x="4" y="12" width="4" height="4" fill="#f4f1e6"/>
+<rect x="8" y="12" width="4" height="4" fill="#c9c4d6"/>
+<rect x="12" y="12" width="24" height="4" fill="#14122b"/>
+<rect x="36" y="12" width="4" height="4" fill="#c9c4d6"/>
+<rect x="40" y="12" width="4" height="4" fill="#8780a3"/>
+<rect x="4" y="16" width="4" height="4" fill="#f4f1e6"/>
+<rect x="8" y="16" width="4" height="4" fill="#c9c4d6"/>
+<rect x="12" y="16" width="8" height="4" fill="#14122b"/>
+<rect x="20" y="16" width="4" height="4" fill="#6fd8f0"/>
+<rect x="24" y="16" width="8" height="4" fill="#14122b"/>
+<rect x="32" y="16" width="4" height="4" fill="#6fd8f0"/>
+<rect x="36" y="16" width="4" height="4" fill="#c9c4d6"/>
+<rect x="40" y="16" width="4" height="4" fill="#8780a3"/>
+<rect x="4" y="20" width="4" height="4" fill="#f4f1e6"/>
+<rect x="8" y="20" width="32" height="4" fill="#c9c4d6"/>
+<rect x="40" y="20" width="4" height="4" fill="#8780a3"/>
+<rect x="12" y="24" width="4" height="4" fill="#8780a3"/>
+<rect x="20" y="24" width="8" height="4" fill="#8780a3"/>
+<rect x="32" y="24" width="4" height="4" fill="#8780a3"/>
+<rect x="8" y="28" width="4" height="4" fill="#8780a3"/>
+<rect x="20" y="28" width="8" height="4" fill="#8780a3"/>
+<rect x="36" y="28" width="4" height="4" fill="#8780a3"/>
+<rect x="4" y="32" width="8" height="4" fill="#f5b3b8"/>
+<rect x="20" y="32" width="8" height="4" fill="#f5b3b8"/>
+<rect x="36" y="32" width="8" height="4" fill="#f5b3b8"/>
+</g>
+</g><text x="90" y="130" font-size="13" fill="#b9b6d8" text-anchor="middle" >1. képkocka</text><text x="202" y="130" font-size="13" fill="#b9b6d8" text-anchor="middle" >2. képkocka</text><text x="146" y="168" font-size="16" fill="#16233d" text-anchor="middle" font-weight="600" font-family="Consolas, DejaVu Sans Mono, monospace">milker.tres</text><text x="146" y="191" font-size="15" fill="#5b6577" text-anchor="middle" >30 pont, a felső sor</text><rect x="284" y="18" width="252" height="124" rx="10" fill="#14122b"/><g transform="translate(354 72) rotate(0) scale(2 2) translate(-24.0 -18.0)">
+<g shape-rendering="crispEdges">
+<rect x="4" y="0" width="4" height="4" fill="#f06bb0"/>
+<rect x="20" y="0" width="8" height="4" fill="#f06bb0"/>
+<rect x="40" y="0" width="4" height="4" fill="#f06bb0"/>
+<rect x="8" y="4" width="4" height="4" fill="#f06bb0"/>
+<rect x="16" y="4" width="16" height="4" fill="#f06bb0"/>
+<rect x="36" y="4" width="4" height="4" fill="#f06bb0"/>
+<rect x="12" y="8" width="24" height="4" fill="#f06bb0"/>
+<rect x="8" y="12" width="4" height="4" fill="#f06bb0"/>
+<rect x="12" y="12" width="4" height="4" fill="#f4f1e6"/>
+<rect x="16" y="12" width="4" height="4" fill="#14122b"/>
+<rect x="20" y="12" width="8" height="4" fill="#f06bb0"/>
+<rect x="28" y="12" width="4" height="4" fill="#f4f1e6"/>
+<rect x="32" y="12" width="4" height="4" fill="#14122b"/>
+<rect x="36" y="12" width="4" height="4" fill="#f06bb0"/>
+<rect x="4" y="16" width="40" height="4" fill="#f06bb0"/>
+<rect x="4" y="20" width="4" height="4" fill="#f06bb0"/>
+<rect x="8" y="20" width="4" height="4" fill="#a83a86"/>
+<rect x="12" y="20" width="8" height="4" fill="#f06bb0"/>
+<rect x="20" y="20" width="8" height="4" fill="#a83a86"/>
+<rect x="28" y="20" width="8" height="4" fill="#f06bb0"/>
+<rect x="36" y="20" width="4" height="4" fill="#a83a86"/>
+<rect x="40" y="20" width="4" height="4" fill="#f06bb0"/>
+<rect x="0" y="24" width="8" height="4" fill="#f06bb0"/>
+<rect x="12" y="24" width="24" height="4" fill="#f06bb0"/>
+<rect x="40" y="24" width="8" height="4" fill="#f06bb0"/>
+<rect x="0" y="28" width="4" height="4" fill="#f06bb0"/>
+<rect x="12" y="28" width="4" height="4" fill="#a83a86"/>
+<rect x="32" y="28" width="4" height="4" fill="#a83a86"/>
+<rect x="44" y="28" width="4" height="4" fill="#f06bb0"/>
+<rect x="8" y="32" width="4" height="4" fill="#a83a86"/>
+<rect x="36" y="32" width="4" height="4" fill="#a83a86"/>
+</g>
+</g><g transform="translate(466 72) rotate(0) scale(2 2) translate(-24.0 -18.0)">
+<g shape-rendering="crispEdges">
+<rect x="20" y="0" width="8" height="4" fill="#f06bb0"/>
+<rect x="4" y="4" width="4" height="4" fill="#f06bb0"/>
+<rect x="16" y="4" width="16" height="4" fill="#f06bb0"/>
+<rect x="40" y="4" width="4" height="4" fill="#f06bb0"/>
+<rect x="8" y="8" width="32" height="4" fill="#f06bb0"/>
+<rect x="8" y="12" width="4" height="4" fill="#f06bb0"/>
+<rect x="12" y="12" width="4" height="4" fill="#f4f1e6"/>
+<rect x="16" y="12" width="4" height="4" fill="#14122b"/>
+<rect x="20" y="12" width="8" height="4" fill="#f06bb0"/>
+<rect x="28" y="12" width="4" height="4" fill="#f4f1e6"/>
+<rect x="32" y="12" width="4" height="4" fill="#14122b"/>
+<rect x="36" y="12" width="4" height="4" fill="#f06bb0"/>
+<rect x="4" y="16" width="40" height="4" fill="#f06bb0"/>
+<rect x="4" y="20" width="4" height="4" fill="#f06bb0"/>
+<rect x="8" y="20" width="4" height="4" fill="#a83a86"/>
+<rect x="12" y="20" width="4" height="4" fill="#f06bb0"/>
+<rect x="16" y="20" width="4" height="4" fill="#a83a86"/>
+<rect x="20" y="20" width="8" height="4" fill="#f06bb0"/>
+<rect x="28" y="20" width="4" height="4" fill="#a83a86"/>
+<rect x="32" y="20" width="4" height="4" fill="#f06bb0"/>
+<rect x="36" y="20" width="4" height="4" fill="#a83a86"/>
+<rect x="40" y="20" width="4" height="4" fill="#f06bb0"/>
+<rect x="4" y="24" width="40" height="4" fill="#f06bb0"/>
+<rect x="4" y="28" width="4" height="4" fill="#f06bb0"/>
+<rect x="16" y="28" width="4" height="4" fill="#a83a86"/>
+<rect x="28" y="28" width="4" height="4" fill="#a83a86"/>
+<rect x="40" y="28" width="4" height="4" fill="#f06bb0"/>
+<rect x="16" y="32" width="4" height="4" fill="#a83a86"/>
+<rect x="28" y="32" width="4" height="4" fill="#a83a86"/>
+</g>
+</g><text x="354" y="130" font-size="13" fill="#b9b6d8" text-anchor="middle" >1. képkocka</text><text x="466" y="130" font-size="13" fill="#b9b6d8" text-anchor="middle" >2. képkocka</text><text x="410" y="168" font-size="16" fill="#16233d" text-anchor="middle" font-weight="600" font-family="Consolas, DejaVu Sans Mono, monospace">catcher.tres</text><text x="410" y="191" font-size="15" fill="#5b6577" text-anchor="middle" >20 pont, a két középső sor</text><rect x="548" y="18" width="252" height="124" rx="10" fill="#14122b"/><g transform="translate(618 72) rotate(0) scale(2 2) translate(-24.0 -18.0)">
+<g shape-rendering="crispEdges">
+<rect x="16" y="0" width="16" height="4" fill="#6fd8f0"/>
+<rect x="12" y="4" width="4" height="4" fill="#6fd8f0"/>
+<rect x="16" y="4" width="4" height="4" fill="#f4f1e6"/>
+<rect x="20" y="4" width="16" height="4" fill="#6fd8f0"/>
+<rect x="8" y="8" width="4" height="4" fill="#6fd8f0"/>
+<rect x="12" y="8" width="4" height="4" fill="#f4f1e6"/>
+<rect x="16" y="8" width="4" height="4" fill="#6fd8f0"/>
+<rect x="20" y="8" width="4" height="4" fill="#14122b"/>
+<rect x="24" y="8" width="4" height="4" fill="#6fd8f0"/>
+<rect x="28" y="8" width="4" height="4" fill="#14122b"/>
+<rect x="32" y="8" width="8" height="4" fill="#6fd8f0"/>
+<rect x="8" y="12" width="32" height="4" fill="#6fd8f0"/>
+<rect x="0" y="16" width="4" height="4" fill="#2f9e55"/>
+<rect x="4" y="16" width="40" height="4" fill="#6fe07a"/>
+<rect x="44" y="16" width="4" height="4" fill="#2f9e55"/>
+<rect x="0" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="4" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="8" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="12" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="16" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="20" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="24" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="28" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="32" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="36" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="40" y="20" width="8" height="4" fill="#6fe07a"/>
+<rect x="4" y="24" width="8" height="4" fill="#2f9e55"/>
+<rect x="12" y="24" width="24" height="4" fill="#6fe07a"/>
+<rect x="36" y="24" width="8" height="4" fill="#2f9e55"/>
+<rect x="12" y="28" width="4" height="4" fill="#2f9e55"/>
+<rect x="32" y="28" width="4" height="4" fill="#2f9e55"/>
+<rect x="8" y="32" width="4" height="4" fill="#2f9e55"/>
+<rect x="36" y="32" width="4" height="4" fill="#2f9e55"/>
+</g>
+</g><g transform="translate(730 72) rotate(0) scale(2 2) translate(-24.0 -18.0)">
+<g shape-rendering="crispEdges">
+<rect x="16" y="0" width="16" height="4" fill="#6fd8f0"/>
+<rect x="12" y="4" width="4" height="4" fill="#6fd8f0"/>
+<rect x="16" y="4" width="4" height="4" fill="#f4f1e6"/>
+<rect x="20" y="4" width="16" height="4" fill="#6fd8f0"/>
+<rect x="8" y="8" width="4" height="4" fill="#6fd8f0"/>
+<rect x="12" y="8" width="4" height="4" fill="#f4f1e6"/>
+<rect x="16" y="8" width="4" height="4" fill="#6fd8f0"/>
+<rect x="20" y="8" width="4" height="4" fill="#14122b"/>
+<rect x="24" y="8" width="4" height="4" fill="#6fd8f0"/>
+<rect x="28" y="8" width="4" height="4" fill="#14122b"/>
+<rect x="32" y="8" width="8" height="4" fill="#6fd8f0"/>
+<rect x="8" y="12" width="32" height="4" fill="#6fd8f0"/>
+<rect x="0" y="16" width="4" height="4" fill="#2f9e55"/>
+<rect x="4" y="16" width="40" height="4" fill="#6fe07a"/>
+<rect x="44" y="16" width="4" height="4" fill="#2f9e55"/>
+<rect x="0" y="20" width="8" height="4" fill="#6fe07a"/>
+<rect x="8" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="12" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="16" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="20" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="24" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="28" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="32" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="36" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="40" y="20" width="4" height="4" fill="#ffd23f"/>
+<rect x="44" y="20" width="4" height="4" fill="#6fe07a"/>
+<rect x="4" y="24" width="8" height="4" fill="#2f9e55"/>
+<rect x="12" y="24" width="24" height="4" fill="#6fe07a"/>
+<rect x="36" y="24" width="8" height="4" fill="#2f9e55"/>
+<rect x="12" y="28" width="4" height="4" fill="#2f9e55"/>
+<rect x="32" y="28" width="4" height="4" fill="#2f9e55"/>
+<rect x="12" y="32" width="4" height="4" fill="#2f9e55"/>
+<rect x="32" y="32" width="4" height="4" fill="#2f9e55"/>
+</g>
+</g><text x="618" y="130" font-size="13" fill="#b9b6d8" text-anchor="middle" >1. képkocka</text><text x="730" y="130" font-size="13" fill="#b9b6d8" text-anchor="middle" >2. képkocka</text><text x="674" y="168" font-size="16" fill="#16233d" text-anchor="middle" font-weight="600" font-family="Consolas, DejaVu Sans Mono, monospace">saucer.tres</text><text x="674" y="191" font-size="15" fill="#5b6577" text-anchor="middle" >10 pont, a két alsó sor</text></svg>
