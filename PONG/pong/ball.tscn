@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://5tfjrskuemak"]
+
+[ext_resource type="Script" uid="uid://d1km145jsrqoi" path="res://Ball.cs" id="1"]
+[ext_resource type="AudioStream" uid="uid://uqg1abvqk0m1" path="res://sounds/hit.wav" id="2"]
+
+[sub_resource type="RectangleShape2D" id="s"]
+
+[node name="Ball" type="CharacterBody2D" unique_id=618136481]
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2121810953]
+shape = SubResource("s")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=400930771]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1921127808]
+stream = ExtResource("2")

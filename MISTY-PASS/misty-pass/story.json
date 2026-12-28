@@ -1,0 +1,134 @@
+{
+  "pass": {
+    "title": "A hágó lábánál",
+    "image": "pass",
+    "text": "Esteledik. A fogadó ablakában gyertya ég, mögötte a hágóút a ködbe vész. A táskádban lepecsételt levél lapul: hajnalra Sólyomvárra kell érnie. Azt mondták, ne kérdezz semmit. Azt is mondták, hogy ne nyisd ki.",
+    "choices": [
+      { "text": "Bemész a fogadóba.", "target": "inn" },
+      { "text": "Nekivágsz az útnak.", "target": "crossroads" }
+    ]
+  },
+
+  "inn": {
+    "title": "A Három Varjú",
+    "image": "inn",
+    "text": "A fogadós végigmér, és törli tovább a kupát.\n– A hágón át, éjszaka? Lámpás nélkül el se indulj. És ha a hídnál megállítanak, ne alkudozz: fizess.",
+    "choices": [
+      { "text": "Elkéred a falról a lámpást.", "target": "lantern", "gives": "lámpás" },
+      { "text": "Fát vágsz egy ezüstpénzért.", "target": "firewood", "gives": "ezüstpénz" },
+      { "text": "Kilépsz a ködbe.", "target": "crossroads" }
+    ]
+  },
+
+  "lantern": {
+    "title": "A lámpás",
+    "image": "inn",
+    "text": "A fogadós leakasztja a falról, és megtörli az üvegét.\n– Ezt még senki nem hozta vissza – mondja. – Légy te az első.",
+    "choices": [
+      { "text": "Megígéred, és visszaülsz a tűzhöz.", "target": "inn" },
+      { "text": "Kilépsz a ködbe.", "target": "crossroads" }
+    ]
+  },
+
+  "firewood": {
+    "title": "A fásszín",
+    "image": "inn",
+    "text": "Egy óra, két tucat hasáb és három vízhólyag. A fogadós egy ezüstpénzt csúsztat eléd.\n– Vigyázz rá – mondja. – Odafent van, aki többre becsüli, mint te.",
+    "choices": [
+      { "text": "Zsebre teszed, és visszaülsz a tűzhöz.", "target": "inn" },
+      { "text": "Kilépsz a ködbe.", "target": "crossroads" }
+    ]
+  },
+
+  "crossroads": {
+    "title": "Az elágazás",
+    "image": "crossroads",
+    "text": "Az út kettéválik. Balra egy barlang szája sötétlik, jobbról víz zúgását hozza a szél. A köd fölött egy pillanatra fény villan: Sólyomvár tornya. Légvonalban egészen közel van.",
+    "choices": [
+      { "text": "Bemész a barlangba.", "target": "cave", "needs": "lámpás" },
+      { "text": "Elindulsz a víz zúgása felé.", "target": "bridge" },
+      { "text": "Letérsz az útról, toronyiránt.", "target": "lost" },
+      { "text": "Visszafordulsz a fogadóhoz.", "target": "inn" }
+    ]
+  },
+
+  "bridge": {
+    "title": "A híd",
+    "image": "bridge",
+    "text": "A kötélhíd előtt troll ül, és a körmét piszkálja.\n– Egy ezüst – mondja, és fel se néz.",
+    "choices": [
+      { "text": "Fizetsz.", "target": "ledge", "takes": "ezüstpénz" },
+      { "text": "Megpróbálsz elosonni mellette.", "target": "caught" },
+      { "text": "Visszamész az elágazáshoz.", "target": "crossroads" }
+    ]
+  },
+
+  "caught": {
+    "title": "A híd, másodszor",
+    "image": "bridge",
+    "text": "Megreccsen alattad egy deszka. A troll felsóhajt, a gallérodnál fogva felemel, és visszatesz az út közepére.\n– Egy ezüst – mondja.",
+    "choices": [
+      { "text": "Leporolod magad.", "target": "bridge" }
+    ]
+  },
+
+  "cave": {
+    "title": "A barlang",
+    "image": "cave",
+    "text": "A lámpás fényében ezer apró szem csillan: denevérek. A járat túlsó végéről hideg, tiszta levegő jön.",
+    "choices": [
+      { "text": "Letakarod a lámpást, és lábujjhegyen mész tovább.", "target": "ledge" },
+      { "text": "Rájuk kiáltasz, hátha elrepülnek.", "target": "swarm", "takes": "lámpás" }
+    ]
+  },
+
+  "swarm": {
+    "title": "Szárnyak",
+    "image": "swarm",
+    "text": "Elrepülnek. Mind egyszerre, és feléd. Mire kitapogatod a kijáratot, a lámpásod valahol a barlang mélyén hever.",
+    "choices": [
+      { "text": "Visszabotorkálsz az elágazáshoz.", "target": "crossroads" }
+    ]
+  },
+
+  "ledge": {
+    "title": "A szirt",
+    "image": "ledge",
+    "text": "A köd fölé értél. Szemben, szinte karnyújtásnyira, Sólyomvár tornya áll. Köztetek szakadék, fölötte egy kidőlt fenyő.",
+    "choices": [
+      { "text": "Átegyensúlyozol a fenyőn.", "target": "gate" },
+      { "text": "Inkább visszafordulsz.", "target": "crossroads" }
+    ]
+  },
+
+  "gate": {
+    "title": "Sólyomvár kapuja",
+    "image": "gate",
+    "text": "A kapu résnyire nyitva áll, a résben egy öreg mágus, kezében gyertya.\n– Hoztál nekem valamit – mondja. Nem kérdezi.",
+    "choices": [
+      { "text": "Átadod a levelet.", "target": "delivered" },
+      { "text": "Hátrébb lépsz, és feltöröd a pecsétet.", "target": "opened" }
+    ]
+  },
+
+  "delivered": {
+    "title": "A tanítvány",
+    "image": "gate",
+    "text": "A mágus megnézi az ép pecsétet, és elmosolyodik.\n– Egyetlen mondat áll benne. Aki felbontatlanul elhozza, azt vegyem fel tanítványnak. Gyere be, hideg van.",
+    "choices": []
+  },
+
+  "opened": {
+    "title": "A levél",
+    "image": "letter",
+    "text": "Egyetlen mondat áll benne: „Ha felbontatlanul hozta el, vedd fel tanítványnak.” Mire felnézel, a kapu már csukva van.",
+    "choices": []
+  },
+
+  "lost": {
+    "title": "A köd",
+    "image": "fog",
+    "text": "A köd beenged, aztán becsukódik mögötted. Egy órája még tudtad, merre van a torony. Most már azt sem tudod, merre van az út. A levél sosem ér Sólyomvárra.",
+    "choices": []
+  }
+}

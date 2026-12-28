@@ -1,0 +1,21 @@
+{
+  "wizard": {
+    "name": "Varázsló",
+    "abilities": { "erő": 8, "ügyesség": 12, "állóképesség": 14, "intelligencia": 17, "bölcsesség": 14, "karizma": 10 }
+  },
+
+  "rogue": {
+    "name": "Zsivány",
+    "abilities": { "erő": 12, "ügyesség": 17, "állóképesség": 14, "intelligencia": 14, "bölcsesség": 10, "karizma": 8 }
+  },
+
+  "fighter": {
+    "name": "Harcos",
+    "abilities": { "erő": 17, "ügyesség": 14, "állóképesség": 14, "intelligencia": 8, "bölcsesség": 10, "karizma": 12 }
+  },
+
+  "cleric": {
+    "name": "Pap",
+    "abilities": { "erő": 14, "ügyesség": 8, "állóképesség": 13, "intelligencia": 10, "bölcsesség": 17, "karizma": 13 }
+  }
+}

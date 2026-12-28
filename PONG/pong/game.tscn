@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://bicxgpw7nxn0u"]
+
+[ext_resource type="Script" uid="uid://c6bmsjbtk81uh" path="res://Game.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://d4j7xe1qi3tfu" path="res://paddle.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://5tfjrskuemak" path="res://ball.tscn" id="3"]
+[ext_resource type="AudioStream" uid="uid://cdw8jkkxscuyy" path="res://sounds/score.wav" id="4"]
+[ext_resource type="FontFile" uid="uid://q2gqoxykjloc" path="res://fonts/PressStart2P.ttf" id="5"]
+
+[sub_resource type="RectangleShape2D" id="w"]
+size = Vector2(1152, 24)
+
+[node name="Game" type="Node2D" unique_id=1336614533]
+script = ExtResource("1")
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=1527896720]
+position = Vector2(576, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=1259657619]
+shape = SubResource("w")
+
+[node name="ColorRect" type="ColorRect" parent="TopWall" unique_id=301596289]
+offset_left = -576.0
+offset_top = -12.0
+offset_right = 576.0
+offset_bottom = 12.0
+color = Color(0.41960785, 0.45490196, 0.53333336, 1)
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=17044242]
+position = Vector2(576, 636)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=770867976]
+shape = SubResource("w")
+
+[node name="ColorRect" type="ColorRect" parent="BottomWall" unique_id=346598992]
+offset_left = -576.0
+offset_top = -12.0
+offset_right = 576.0
+offset_bottom = 12.0
+color = Color(0.41960785, 0.45490196, 0.53333336, 1)
+
+[node name="LeftPaddle" parent="." unique_id=2030715339 node_paths=PackedStringArray("_followedBall") instance=ExtResource("2")]
+modulate = Color(0.36078432, 0.8392157, 0.78039217, 1)
+position = Vector2(48, 324)
+_followedBall = NodePath("../Ball")
+
+[node name="RightPaddle" parent="." unique_id=378716551 node_paths=PackedStringArray("_followedBall") instance=ExtResource("2")]
+modulate = Color(1, 0.65882355, 0.3019608, 1)
+position = Vector2(1104, 324)
+_upAction = &"right_up"
+_downAction = &"right_down"
+_followedBall = NodePath("../Ball")
+
+[node name="Ball" parent="." unique_id=1198245385 instance=ExtResource("3")]
+position = Vector2(576, 324)
+
+[node name="ScoreSound" type="AudioStreamPlayer" parent="." unique_id=1997175955]
+stream = ExtResource("4")
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=1191935981]
+
+[node name="LeftScoreLabel" type="Label" parent="Hud" unique_id=643656922]
+unique_name_in_owner = true
+offset_left = 376.0
+offset_top = 60.0
+offset_right = 476.0
+offset_bottom = 130.0
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 2
+
+[node name="RightScoreLabel" type="Label" parent="Hud" unique_id=299380136]
+unique_name_in_owner = true
+offset_left = 676.0
+offset_top = 60.0
+offset_right = 776.0
+offset_bottom = 130.0
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 64
+text = "0"
+
+[node name="MessageLabel" type="Label" parent="Hud" unique_id=354950511]
+unique_name_in_owner = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -180.0
+offset_bottom = -90.0
+theme_override_colors/font_outline_color = Color(0.05882353, 0.07058824, 0.09803922, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 24
+text = "Szóköz: adogatás"
+horizontal_alignment = 1

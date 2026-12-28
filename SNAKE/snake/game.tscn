@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://br6tbd72k5yvd"]
+
+[ext_resource type="Script" uid="uid://60uh3rcw1j6q" path="res://Game.cs" id="1"]
+[ext_resource type="Script" uid="uid://c61ljjyn6iwty" path="res://Board.cs" id="2"]
+[ext_resource type="Resource" uid="uid://n46gngi1iqbr" path="res://skins/display.tres" id="3"]
+[ext_resource type="FontFile" uid="uid://dm7im5pv53qrb" path="res://fonts/Jersey10.ttf" id="4"]
+[ext_resource type="AudioStream" uid="uid://qmsf8xa7jti2" path="res://sounds/eat.wav" id="5"]
+[ext_resource type="AudioStream" uid="uid://c83j6lk1hrnc3" path="res://sounds/crash.wav" id="6"]
+[ext_resource type="AudioStream" uid="uid://bfafgobassfy0" path="res://sounds/record.wav" id="7"]
+[ext_resource type="Resource" uid="uid://ckfnotikjaddw" path="res://skins/ducks.tres" id="8"]
+
+[sub_resource type="StyleBoxFlat" id="p"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 20.0
+bg_color = Color(0.7372549, 0.79607844, 0.5529412, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.16862746, 0.22745098, 0.10980392, 1)
+
+[node name="Game" type="Node2D" unique_id=1897225199]
+script = ExtResource("1")
+_skins = [ExtResource("3"), ExtResource("8")]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1663785189]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.7372549, 0.79607844, 0.5529412, 1)
+
+[node name="Board" type="Node2D" parent="." unique_id=1945068173]
+position = Vector2(36, 72)
+script = ExtResource("2")
+
+[node name="StepTimer" type="Timer" parent="." unique_id=1645421235]
+wait_time = 0.16
+
+[node name="EatSound" type="AudioStreamPlayer" parent="." unique_id=1690658367]
+stream = ExtResource("5")
+
+[node name="CrashSound" type="AudioStreamPlayer" parent="." unique_id=593919392]
+stream = ExtResource("6")
+
+[node name="RecordSound" type="AudioStreamPlayer" parent="." unique_id=688212407]
+stream = ExtResource("7")
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=1164176982]
+
+[node name="ScoreLabel" type="Label" parent="Hud" unique_id=1005416327]
+unique_name_in_owner = true
+offset_left = 36.0
+offset_top = 8.0
+offset_right = 336.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.16862746, 0.22745098, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 48
+text = "PONT 000"
+vertical_alignment = 1
+
+[node name="BestLabel" type="Label" parent="Hud" unique_id=2045287134]
+unique_name_in_owner = true
+offset_left = 816.0
+offset_top = 8.0
+offset_right = 1116.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.16862746, 0.22745098, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 48
+text = "REKORD 000"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MessagePanel" type="PanelContainer" parent="Hud" unique_id=1971307105]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 140)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -70.0
+offset_right = 200.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("p")
+
+[node name="MessageLabel" type="Label" parent="Hud/MessagePanel" unique_id=221504352]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16862746, 0.22745098, 0.10980392, 1)
+theme_override_fonts/font = ExtResource("4")
+theme_override_font_sizes/font_size = 48
+text = "Nyilak: fordulás
+Szóköz: indulás"
+horizontal_alignment = 1
+vertical_alignment = 1

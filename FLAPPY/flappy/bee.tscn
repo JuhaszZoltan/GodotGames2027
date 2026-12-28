@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bn3nrctfc0ts0"]
+
+[ext_resource type="Script" uid="uid://d33u02srkk88f" path="res://Bee.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://dks5tdq4ppb0o" path="res://images/bee-1.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://bols6m0osadcu" path="res://images/bee-2.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://b01ugmmy4dobp" path="res://images/bee-3.svg" id="4"]
+[ext_resource type="AudioStream" uid="uid://b0ltuoix1xo2x" path="res://sounds/flap.wav" id="5"]
+[ext_resource type="AudioStream" uid="uid://dp82wlgu5jaq3" path="res://sounds/crash.wav" id="6"]
+
+[sub_resource type="CircleShape2D" id="c"]
+radius = 24.0
+
+[sub_resource type="SpriteFrames" id="s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 16.0
+}]
+
+[node name="Bee" type="CharacterBody2D" unique_id=233638913]
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=223441920]
+shape = SubResource("c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=172878191]
+sprite_frames = SubResource("s")
+autoplay = "default"
+
+[node name="FlapSound" type="AudioStreamPlayer" parent="." unique_id=1692538621]
+stream = ExtResource("5")
+
+[node name="CrashSound" type="AudioStreamPlayer" parent="." unique_id=976882143]
+stream = ExtResource("6")

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+<g shape-rendering="crispEdges">
+<rect x="6" y="3" width="12" height="3" fill="#d3f0f8"/>
+<rect x="3" y="6" width="3" height="3" fill="#d3f0f8"/>
+<rect x="9" y="6" width="12" height="3" fill="#ffd447"/>
+<rect x="0" y="9" width="3" height="3" fill="#d3f0f8"/>
+<rect x="6" y="9" width="3" height="3" fill="#ffd447"/>
+<rect x="9" y="9" width="6" height="3" fill="#e8ae22"/>
+<rect x="15" y="9" width="6" height="3" fill="#ffd447"/>
+<rect x="21" y="9" width="9" height="3" fill="#ffe58a"/>
+<rect x="3" y="12" width="3" height="3" fill="#e8ae22"/>
+<rect x="6" y="12" width="12" height="3" fill="#ffd447"/>
+<rect x="18" y="12" width="9" height="3" fill="#ffe58a"/>
+<rect x="27" y="12" width="3" height="3" fill="#2a2117"/>
+<rect x="30" y="12" width="3" height="3" fill="#ffe58a"/>
+<rect x="3" y="15" width="6" height="3" fill="#e8ae22"/>
+<rect x="9" y="15" width="9" height="3" fill="#ffd447"/>
+<rect x="18" y="15" width="12" height="3" fill="#ffe58a"/>
+<rect x="30" y="15" width="6" height="3" fill="#f2792b"/>
+<rect x="3" y="18" width="6" height="3" fill="#e8ae22"/>
+<rect x="9" y="18" width="9" height="3" fill="#ffd447"/>
+<rect x="18" y="18" width="12" height="3" fill="#ffe58a"/>
+<rect x="30" y="18" width="6" height="3" fill="#f2792b"/>
+<rect x="3" y="21" width="3" height="3" fill="#e8ae22"/>
+<rect x="6" y="21" width="12" height="3" fill="#ffd447"/>
+<rect x="18" y="21" width="9" height="3" fill="#ffe58a"/>
+<rect x="27" y="21" width="3" height="3" fill="#2a2117"/>
+<rect x="30" y="21" width="3" height="3" fill="#ffe58a"/>
+<rect x="0" y="24" width="3" height="3" fill="#d3f0f8"/>
+<rect x="6" y="24" width="3" height="3" fill="#ffd447"/>
+<rect x="9" y="24" width="6" height="3" fill="#e8ae22"/>
+<rect x="15" y="24" width="6" height="3" fill="#ffd447"/>
+<rect x="21" y="24" width="9" height="3" fill="#ffe58a"/>
+<rect x="3" y="27" width="3" height="3" fill="#d3f0f8"/>
+<rect x="9" y="27" width="12" height="3" fill="#ffd447"/>
+<rect x="6" y="30" width="12" height="3" fill="#d3f0f8"/>
+</g>
+</svg>

@@ -1,0 +1,50 @@
+# Godot C#-ban, kis játékokon át
+
+Jegyzet kezdőknek: minden fejezet egy kész kis játék, más műfajban és más hangulatban. A Godotot nulláról tanítja, az alapszintű C#-ot ismertnek veszi. Godot 4.8 (.NET), Windows.
+
+Minden játéknak saját mappája van. Benne a fejezet szövege (`.md`), a képei (`img`) és a kész Godot-projekt. A Godotban a projektet a Project Manager **Import** gombjával nyitod meg, a benne lévő `project.godot` fájlt kiválasztva.
+
+**Verzió:** 0.5 (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** a jegyzet [CC BY-NC-SA 4.0](LICENSE), a játékok kódja [MIT](LICENSE-CODE)
+
+A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
+
+| # | Fejezet | Mappa | Állapot |
+|---|---|---|---|
+| | **I. Első lépések** | | |
+| 0 | [Bevezető: az első Godot-projekt](FIRST-STEPS/first-steps.md) | `FIRST-STEPS` | kész |
+| 1 | [A Ködhágó: lapozgatós kalandkönyv](MISTY-PASS/misty-pass.md) | `MISTY-PASS` | kész |
+| 2 | [Pong: az első igazi játék](PONG/pong.md) | `PONG` | kész |
+| 3 | [Flappy: dongó a ceruzák között](FLAPPY/flappy.md) | `FLAPPY` | kész |
+| 4 | [Snake: a világ rácsra kerül](SNAKE/snake.md) | `SNAKE` | kész |
+| 5 | [A Ködhágó 2.: hős és kocka](MISTY-PASS-2/misty-pass-2.md) | `MISTY-PASS-2` | kész |
+| | **II. Klasszikusok, kicsit nagyobban** | | |
+| 6 | Space Invaders-klón | | terv |
+| 7 | Aknakereső | | terv |
+| 8 | Túlélő aréna | | terv |
+| 9 | Pingvines Sokoban | | terv |
+| 10 | A Ködhágó 3.: harc és zsákmány | | terv |
+| | **III. Nagyobb falatok** | | |
+| 11 | Match-3 | | terv |
+| 12 | Tower defense | | terv |
+| 13 | Pakliépítős kártyajáték | | terv |
+| 14 | A Ködhágó 4.: a barlang mélye | | terv |
+
+## Felhasznált anyagok
+
+- **`icon.svg`** (minden projektben): a Godot Engine logója, © 2017 Andrea Calabró, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **EB Garamond** (`MISTY-PASS`, `MISTY-PASS-2`): betűtípus, © 2017 The EB Garamond Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
+- **Press Start 2P** (`PONG`): betűtípus, © 2012 The Press Start 2P Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
+- **Titan One** (`FLAPPY`): betűtípus, © 2011 Rodrigo Fuenzalida, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
+- **Jersey 10** (`SNAKE`): betűtípus, © 2023 The Soft Type Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
+- **SRD 5.2.1** (`MISTY-PASS-2`): a kasztok, a képességek és a próbák szabályai, egyszerűsítve és magyarra fordítva. This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+- Minden más rajz, hang és szöveg (a Ködhágó története és jelenetképei, a Flappy és a Snake rajzai, a Pong, a Flappy és a Snake hangjai) ehhez a jegyzethez készült.
+
+## Közreműködők
+
+Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/).
+
+## Licenc
+
+- **A jegyzet szövege, ábrái és a játékok saját rajzai, hangjai:** [Creative Commons Nevezd meg! – Ne add el! – Így add tovább! 4.0 Nemzetközi](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu) (CC BY-NC-SA 4.0). A teljes szöveg a [LICENSE](LICENSE) fájlban van.
+- **A játékok kódja** (a projektmappák C#-fájljai és scene-jei): MIT, a szövege a [LICENSE-CODE](LICENSE-CODE) fájlban van. A saját játékodhoz szabadon felhasználhatod.
+- A fent felsorolt idegen anyagokra a saját licencük érvényes.

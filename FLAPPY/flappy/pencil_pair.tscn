@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cylatve1ocgx1"]
+
+[ext_resource type="Script" uid="uid://h4mxqiylhlw8" path="res://PencilPair.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://i83ns3hqigrp" path="res://images/pencil-red.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://byp7a0y7o3pea" path="res://images/pencil-green.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://d167synfs3lfa" path="res://images/pencil-blue.svg" id="4"]
+[ext_resource type="Texture2D" uid="uid://b41pql3bupfuk" path="res://images/pencil-orange.svg" id="5"]
+
+[sub_resource type="RectangleShape2D" id="p"]
+size = Vector2(84, 420)
+
+[sub_resource type="RectangleShape2D" id="g"]
+size = Vector2(10, 200)
+
+[node name="PencilPair" type="Node2D" unique_id=389432755]
+script = ExtResource("1")
+_textures = [ExtResource("4"), ExtResource("3"), ExtResource("5"), ExtResource("2")]
+
+[node name="TopPencil" type="Area2D" parent="." unique_id=131064872]
+position = Vector2(0, -310)
+
+[node name="Sprite2D" type="Sprite2D" parent="TopPencil" unique_id=631786988]
+texture = ExtResource("2")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPencil" unique_id=263052127]
+shape = SubResource("p")
+
+[node name="BottomPencil" type="Area2D" parent="." unique_id=987730615]
+position = Vector2(0, 310)
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomPencil" unique_id=1633029244]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomPencil" unique_id=1972224674]
+shape = SubResource("p")
+
+[node name="Gate" type="Area2D" parent="." unique_id=562889985]
+position = Vector2(43, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate" unique_id=611143180]
+shape = SubResource("g")

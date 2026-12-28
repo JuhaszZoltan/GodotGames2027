@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dchetb4oi7gbm"]
+
+[ext_resource type="Texture2D" uid="uid://cd638vwnhuoob" path="res://icon.svg" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://cr5bf1dp0ixcw" path="res://Robot.cs" id="2_h2yge"]
+
+[node name="Main" type="Node2D" unique_id=110274866]
+
+[node name="Robot" type="Sprite2D" parent="." unique_id=891163057]
+position = Vector2(576, 324)
+texture = ExtResource("1_0xm2m")
+script = ExtResource("2_h2yge")

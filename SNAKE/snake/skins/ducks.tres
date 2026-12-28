@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BoardSkin" format=3 uid="uid://ckfnotikjaddw"]
+
+[ext_resource type="Script" uid="uid://cnd1w8wbhldmt" path="res://BoardSkin.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://vgfx4iu8pvux" path="res://images/duckling.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://cw5rxq75odsjt" path="res://images/mother-duck.svg" id="3"]
+[ext_resource type="AudioStream" uid="uid://bxgxf3h1es0s" path="res://sounds/peep.wav" id="4"]
+
+[resource]
+script = ExtResource("1")
+Title = "Kacsamama"
+BackgroundColor = Color(0.6627451, 0.8627451, 0.9254902, 1)
+CellColor = Color(0.5764706, 0.8117647, 0.89411765, 1)
+InkColor = Color(0.09019608, 0.26666668, 0.36078432, 1)
+ShadowColor = Color(0.43529412, 0.7019608, 0.8, 1)
+FoodTexture = ExtResource("2")
+HeadTexture = ExtResource("3")
+BodyTexture = ExtResource("2")
+EatSound = ExtResource("4")

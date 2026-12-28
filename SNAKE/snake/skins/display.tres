@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BoardSkin" format=3 uid="uid://n46gngi1iqbr"]
+
+[ext_resource type="Script" uid="uid://cnd1w8wbhldmt" path="res://BoardSkin.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://npdk86kutu50" path="res://images/apple.svg" id="2"]
+[ext_resource type="AudioStream" uid="uid://qmsf8xa7jti2" path="res://sounds/eat.wav" id="3"]
+
+[resource]
+script = ExtResource("1")
+Title = "Kijelző"
+BackgroundColor = Color(0.7372549, 0.79607844, 0.5529412, 1)
+CellColor = Color(0.70980394, 0.76862746, 0.5254902, 1)
+InkColor = Color(0.16862746, 0.22745098, 0.10980392, 1)
+ShadowColor = Color(0.62352943, 0.68235296, 0.4627451, 1)
+FoodTexture = ExtResource("2")
+EatSound = ExtResource("3")
