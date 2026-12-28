@@ -46,7 +46,7 @@ A `Garden` a szabályokat ismeri. Nem node, nincs képe, nem ismeri a Godotot se
 
 1. **Project Name:** `SleepingHedgehogs`, **Renderer:** **Compatibility**.
 2. A mintaprojektből másold át az `images`, a `fonts` és a `sounds` mappát, meg a `garden_theme.tres` fájlt.
-3. **Project Settings > Display > Window**: a **Mode** legyen **canvas_items**, az **Aspect** **expand**.
+3. **Project Settings > Display > Window**: a **Stretch > Mode** legyen **canvas_items**, a **Stretch > Aspect** **expand**.
 4. **Project Settings > GUI > Theme**: a **Custom** mezőbe húzd be a `garden_theme.tres` fájlt.
 
 A Ködhágóban a gyökér node kapta a témát. Itt az egész projekt: minden felirat és gomb ilyen lesz, akkor is, ha kódból születik. Ha kíváncsi vagy, mi van benne, kattints rá duplán.

@@ -49,7 +49,7 @@ A dobban 56 zokni van, és mindegyiknek két élete. Van a szabályok zoknija, a
 
 1. **Project Name:** `SockLaundry`, **Renderer:** **Compatibility**.
 2. A mintaprojektből másold át az `images`, a `fonts` és a `sounds` mappát, meg a `laundry_theme.tres` és az `orders.json` fájlt.
-3. **Project Settings > Display > Window**: a **Mode** **canvas_items**, az **Aspect** **expand**.
+3. **Project Settings > Display > Window**: a **Stretch > Mode** **canvas_items**, a **Stretch > Aspect** **expand**.
 4. **GUI > Theme**: a **Custom** mezőbe a `laundry_theme.tres`.
 5. Új scene, a gyökere **User Interface**, a neve `Game`. Mentsd el: `game.tscn`. Ez a főscene.
 6. Alá egy `TextureRect`, a neve `Room`, a **Texture** a `room.svg`. Az **Expand Mode** **Ignore Size**, a **Stretch Mode** **Keep Aspect Covered**, az anchor menüben **Full Rect**.
@@ -312,7 +312,7 @@ Futtasd!
 
 ![Esnek a zoknik](img/falling.png)
 
-**Mire jó a mag?** Az **Output** panelen minden indításkor ott egy szám. Ha a `Game` **Seed** mezőjébe beírod, pontosan ugyanazokat a zoknikat kapod, ugyanabban a sorrendben. Próbáld ki a `7`-et kétszer egymás után. Hibakeresésnél ez aranyat ér. Ha egy játékos azt írja, hogy a 1187785674-es mosásnál elakadt, te is meg tudod nézni.
+**Mire jó a mag?** Az **Output** panelen minden indításkor ott egy szám. Ha a `Game` **Seed** mezőjébe beírod, pontosan ugyanazokat a zoknikat kapod, ugyanabban a sorrendben. Próbáld ki a `7`-et kétszer egymás után. Hibakeresésnél ez aranyat ér. Ha egy játékos azt írja, hogy az 1187785674-es mosásnál elakadt, te is meg tudod nézni.
 
 > **A `StartOrder` egyelőre túlzás**, hiszen rendelésünk még nincs. A 11.7. pontban lesz, és akkor már nem kell átnevezni.
 
@@ -510,6 +510,7 @@ private bool AreSame(Vector2I a, Vector2I b)
 
 - **Egy sor helyek tömbje**, tehát a `FindLines` tömbök listáját adja vissza. A `[.. ]` belsejében lévő `Select` sorolja fel a helyeket az elejétől.
 - **Az `AreSame`** a dobon kívüli helyre mindig azt mondja, hogy nem egyforma. A `CountSame` ciklusa ezért magától megáll a szélén, és nem kell mindenhol azt figyelni, hogy ki ne lógjunk.
+- **A `SelectMany`** a sorok listájából egyetlen hosszú felsorolást készít: az első sor helyei, aztán a másodiké, és így tovább.
 - **Miért kell az `if` a `Remove` ciklusában?** Mert egy zokni egyszerre lehet vízszintes és függőleges sorban is, például a sarokban. Másodszorra ott már `null` van, és nem szabad kétszer beleszámolni.
 
 ### Eltűnni szépen
@@ -987,7 +988,7 @@ public partial class Counter : Control
 }
 ```
 
-Fordíts, és húzd az `order_row.tscn` fájlt az **Order Row Scene** mezőbe.
+Fordíts, és húzd az `order_row.tscn` fájlt az **Order Row Scene** mezőbe. Aztán egy **F6**: a pult egyedül is elindul. Ödön még nem kér semmit, de ha hiba van benne, most derüljön ki, amíg csak ez az egy scene lehet a hibás.
 
 **Honnan tudja a pult, hogyan néz ki egy boldog Bruno?** Minden megrendelőnek két képe van: `bruno.svg` és `bruno-happy.svg`. A JSON-ban csak az első neve áll, a másodikat a `Game` rakja össze. Kilencedik rendelést tehát kód nélkül is felvehetsz: két kép és tíz sor JSON.
 
@@ -1016,6 +1017,7 @@ private const int SpinMinutes = 3;
 ```csharp
 private Counter _counter;
 private Label _timeLabel;
+private Button _spinButton;
 private Basket _basket;
 private int _orderIndex;
 private int _minutes;
@@ -1030,12 +1032,13 @@ public override void _Ready()
     _drum = GetNode<Drum>("%Drum");
     _counter = GetNode<Counter>("Counter");
     _timeLabel = GetNode<Label>("%TimeLabel");
+    _spinButton = GetNode<Button>("%SpinButton");
     _hintTimer = GetNode<Timer>("HintTimer");
 
     _drum.Dragged += OnDrumDragged;
     _counter.NextPressed += OnCounterNextPressed;
     _hintTimer.Timeout += OnHintTimerTimeout;
-    GetNode<Button>("%SpinButton").Pressed += OnSpinButtonPressed;
+    _spinButton.Pressed += OnSpinButtonPressed;
 
     Order.Load();
 
@@ -1114,6 +1117,7 @@ private void OnCounterNextPressed()
 private void ShowProgress()
 {
     _timeLabel.Text = $"0:{_minutes:00}";
+    _spinButton.Disabled = _minutes <= SpinMinutes;
     _counter.ShowMissing(_basket.Missing);
 }
 ```
@@ -1163,13 +1167,15 @@ private async void OnSpinButtonPressed()
 
     _isBusy = true;
     _hintTimer.Stop();
-    _minutes = Math.Max(0, _minutes - SpinMinutes);
+    _minutes -= SpinMinutes;
     ShowProgress();
 
     await Spin();
     EndTurn();
 }
 ```
+
+Az utolsó három percben a gomb kikapcsol, erről a `ShowProgress` gondoskodik. Aki ott pörgetne, az egyetlen kattintással elveszítené a rendelést, és ezt senki sem akarja. Ha elfogynak a cserék, a gép ilyenkor is magától pörget, ingyen.
 
 Futtasd, és nyisd ki a mosodát!
 
@@ -1203,14 +1209,13 @@ public List<Sock> Remove(List<Vector2I[]> lines)
     foreach (Vector2I[] line in lines)
     {
         Sock middle = this[line[line.Length / 2]];
-        bool leavesBubble = line.Length > 3 && !middle.HasBubble;
 
-        if (leavesBubble)
+        if (line.Length > 3 && !middle.HasBubble)
         {
             bubbles.Add(middle);
         }
 
-        foreach (Vector2I place in line.Where(place => !leavesBubble || this[place] != middle))
+        foreach (Vector2I place in line)
         {
             waiting.Enqueue(place);
         }
@@ -1220,7 +1225,7 @@ public List<Sock> Remove(List<Vector2I[]> lines)
     {
         Sock sock = this[place];
 
-        if (sock is null)
+        if (sock is null || bubbles.Contains(sock))
         {
             continue;
         }
@@ -1254,7 +1259,7 @@ private IEnumerable<Vector2I> GetNeighbors(Vector2I place)
 Egy buborék elérhet egy másik buborékot, az egy harmadikat, és így tovább. Hogyan ne felejtsünk ki egyet sem? Az aknakeresőben a mező saját magát hívta meg a szomszédaira. Itt egy **sor** áll a pult előtt: a `Queue`. Aki bekerül, a végére áll, és mindig az első következik. Ha buborékos, a szomszédait is odaküldi a sor végére. Amikor nincs több várakozó, kész vagyunk.
 
 - **Ha valaki kétszer áll sorba**, másodszorra a helyén már `null` van, és a `continue` továbblép. Emiatt nem kergethetik egymást a buborékok a végtelenségig.
-- **A `leavesBubble`** csak akkor igaz, ha a sor háromnál hosszabb, és a közepén még nincs buborék. A középső ilyenkor kimarad a sorból, és a legvégén kapja meg a buborékját.
+- **A `bubbles`** azok listája, akik most kapnak buborékot: a háromnál hosszabb sorok közepe, ha ott még nincs. Ők is beállnak a sorba, de a `Contains` mindig átugorja őket. Akkor is a dobban maradnak, ha egy másik sor keresztezi őket, vagy ha eléri őket egy régebbi buborék. A legszebb húzásért járjon a legtöbb.
 - **A `LengthSquared() is 1 or 2`**: a négy oldalszomszéd távolságának négyzete 1, a négy sarokszomszédé 1 + 1 = 2. Négyzetgyököt vonni ehhez fölösleges.
 
 A képe:
@@ -1408,7 +1413,7 @@ Mit olvasok ki belőle?
 - **A figyelmes mindig jobb.** Ha a két szám egyforma lenne, mindegy volna, mit csinálsz, és akkor minek játszani?
 - **Senki sem reménytelen.** A kapkodó is megnyeri legalább minden második mosást, és aki veszít, az újra próbálhatja.
 
-A perceket így kaptam: addig igazítottam őket, amíg a figyelmes hetven és kilencven százalék közé nem ért. Csak Ödönnél voltam engedékenyebb. Te okosabb vagy a robotnál, hiszen ő a buborékokat nem gyűjti, és a láncreakciókat sem látja előre.
+A perceket így kaptam: addig igazítottam őket, amíg a figyelmes hetven és kilencven százalék közé nem ért. Az eleje legyen könnyű, ezért áll Ödön és Lujza néni a felső határon. Te okosabb vagy a robotnál, hiszen ő a buborékokat nem gyűjti, és a láncreakciókat sem látja előre.
 
 > **Az első változat egy percnél is tovább futott.** A `FindMoves` minden próbacsere után az egész dobot átnézte, a `FindLines` segítségével. Játék közben ezt észre sem venni, mert ott egyetlen egyszer fut le. A mérésben viszont százezerszer. Ezért lett az `IsInLine`, amely csak a megmozdult zokni sorát és oszlopát nézi. Először legyen jó, és csak azután gyors, ha kiderül, hogy lassú.
 
@@ -1568,7 +1573,7 @@ Nyolc rendelés, egy műszak. Egy zokni hiányzik. Mindig hiányzik egy.
 3. Ötös sorért járjon több: a buborékja vigye el az egész sort *és* az egész oszlopot. Mit kell tudnia ehhez a `Sock` osztálynak?
 4. Írj harmadik robotot, a **buborékvadászt**, aki a négyes sorokat keresi. Jobb lesz, mint a figyelmes?
 5. A centrifuga ára három perc. Mennyi lenne, ha a játékos még éppen megnyomná? Honnan tudhatnád meg?
-6. Vegyél fel egy kilencedik megrendelőt az `orders.json` fájlba. Kód nem kell hozzá, legfeljebb két rajz.
+6. Vegyél fel egy kilencedik megrendelőt az `orders.json` fájlba. Kód nem kell hozzá, legfeljebb két rajz. A cédulára három sor fér, ennél többfélét ne kérjen.
 
 ## Ellenőrizd
 
@@ -1587,7 +1592,7 @@ Nyolc rendelés, egy műszak. Egy zokni hiányzik. Mindig hiányzik egy.
 
 | Tünet | Valószínű ok | Megoldás |
 |---|---|---|
-| A zoknik látszanak, de nem lehet húzni őket. | A `Glass` vagy a `ChainLabel` megfogja a kattintást. | **Mouse > Filter: Ignore** mindkettőn. |
+| A zoknik látszanak, de nem lehet húzni őket. | A `Glass` megfogja a kattintást. | **Mouse > Filter: Ignore**. |
 | Az első húzás működik, a többi nem. | Az `_isBusy` igaz maradt. | Minden út végén kell az `EndTurn();`. |
 | A zoknik a gép tetején át esnek be. | A `Drum` nem vágja le, ami kilóg. | **Layout > Clip Contents** a `drum.tscn` gyökerén. |
 | Egyetlen zokni sincs a dobban, és `NullReferenceException` jön az `AddView` metódusból. | Üres a **Sock Scene**. | Húzd bele a `sock.tscn` fájlt, a `drum.tscn` scene-ben. |

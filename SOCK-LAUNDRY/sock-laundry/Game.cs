@@ -14,6 +14,7 @@ public partial class Game : Control
     private Drum _drum;
     private Counter _counter;
     private Label _timeLabel;
+    private Button _spinButton;
     private Label _chainLabel;
     private Timer _hintTimer;
     private AudioStreamPlayer _swapSound;
@@ -36,6 +37,7 @@ public partial class Game : Control
         _drum = GetNode<Drum>("%Drum");
         _counter = GetNode<Counter>("Counter");
         _timeLabel = GetNode<Label>("%TimeLabel");
+        _spinButton = GetNode<Button>("%SpinButton");
         _chainLabel = GetNode<Label>("%ChainLabel");
         _hintTimer = GetNode<Timer>("HintTimer");
         _swapSound = GetNode<AudioStreamPlayer>("SwapSound");
@@ -48,7 +50,7 @@ public partial class Game : Control
         _drum.Dragged += OnDrumDragged;
         _counter.NextPressed += OnCounterNextPressed;
         _hintTimer.Timeout += OnHintTimerTimeout;
-        GetNode<Button>("%SpinButton").Pressed += OnSpinButtonPressed;
+        _spinButton.Pressed += OnSpinButtonPressed;
 
         Order.Load();
 
@@ -171,7 +173,7 @@ public partial class Game : Control
 
         _isBusy = true;
         _hintTimer.Stop();
-        _minutes = Math.Max(0, _minutes - SpinMinutes);
+        _minutes -= SpinMinutes;
         ShowProgress();
 
         await Spin();
@@ -212,6 +214,7 @@ public partial class Game : Control
     private void ShowProgress()
     {
         _timeLabel.Text = $"0:{_minutes:00}";
+        _spinButton.Disabled = _minutes <= SpinMinutes;
         _counter.ShowMissing(_basket.Missing);
     }
 

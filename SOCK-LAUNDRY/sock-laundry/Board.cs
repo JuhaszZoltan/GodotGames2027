@@ -77,14 +77,13 @@ public class Board
         foreach (Vector2I[] line in lines)
         {
             Sock middle = this[line[line.Length / 2]];
-            bool leavesBubble = line.Length > 3 && !middle.HasBubble;
 
-            if (leavesBubble)
+            if (line.Length > 3 && !middle.HasBubble)
             {
                 bubbles.Add(middle);
             }
 
-            foreach (Vector2I place in line.Where(place => !leavesBubble || this[place] != middle))
+            foreach (Vector2I place in line)
             {
                 waiting.Enqueue(place);
             }
@@ -94,7 +93,7 @@ public class Board
         {
             Sock sock = this[place];
 
-            if (sock is null)
+            if (sock is null || bubbles.Contains(sock))
             {
                 continue;
             }

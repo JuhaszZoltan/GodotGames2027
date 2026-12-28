@@ -47,7 +47,7 @@ A két zöld doboz nem node. A `Level` a pálya, a `Board` a szabályok, és egy
 
 1. **Project Name:** `RunawayEggs`, **Renderer:** **Compatibility**.
 2. A mintaprojektből másold át az `images`, a `fonts` és a `sounds` mappát, meg az `ice_theme.tres` és a `levels.txt` fájlt.
-3. **Project Settings > Display > Window**: a **Mode** **canvas_items**, az **Aspect** **expand**.
+3. **Project Settings > Display > Window**: a **Stretch > Mode** **canvas_items**, a **Stretch > Aspect** **expand**.
 4. **GUI > Theme**: a **Custom** mezőbe az `ice_theme.tres`.
 5. **Rendering > Environment**: a **Default Clear Color** `2f6f92`. Ez a tenger színe, ha valahová nem jutna hullám.
 6. Az **Input Map** fülön nyolc művelet: `move_left`, `move_right`, `move_up`, `move_down` (nyilak és **WASD**), `undo` (**Z** és **Backspace**), `restart` (**R**), `menu` (**Escape**), `next` (**Enter** és **Space**).
