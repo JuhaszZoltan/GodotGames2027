@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://djmotrtkap7je"]
+
+[ext_resource type="Script" uid="uid://iq5iqtlyyr3a" path="res://Badge.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://b4c2w7yn1b2i0" path="res://images/cover.svg" id="2"]
+
+[node name="Badge" type="HBoxContainer" unique_id=1290831928]
+offset_right = 66.0
+offset_bottom = 36.0
+theme_override_constants/separation = 4
+script = ExtResource("1")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=297027720]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="." unique_id=384383638]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "5"

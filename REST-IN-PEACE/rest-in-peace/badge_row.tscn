@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cdq5ccvdsrry7"]
+
+[ext_resource type="Script" uid="uid://btkxl5j4oaclk" path="res://BadgeRow.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://djmotrtkap7je" path="res://badge.tscn" id="2"]
+
+[node name="BadgeRow" type="HBoxContainer" unique_id=1419818434]
+offset_right = 200.0
+offset_bottom = 36.0
+theme_override_constants/separation = 12
+script = ExtResource("1")
+_badgeScene = ExtResource("2")

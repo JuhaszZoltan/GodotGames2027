@@ -1,0 +1,130 @@
+[
+  {
+    "id": "skeleton",
+    "name": "Csontos úr",
+    "complaint": "Hiányzik egy csontja. Már kétszer átszámolta.",
+    "stamina": 32,
+    "place": "Grave",
+    "moves": [
+      { "name": "Zörög", "effects": [ { "type": "drain", "amount": 7 } ] },
+      {
+        "name": "Kezet nyújt",
+        "effects": [ { "type": "drain", "amount": 3 }, { "type": "cover", "amount": 6 } ]
+      },
+      { "name": "Rád esik", "effects": [ { "type": "drain", "amount": 10 } ] }
+    ]
+  },
+  {
+    "id": "bone-dog",
+    "name": "Morzsi",
+    "complaint": "Megtalálta a hiányzó csontot, és nem adja.",
+    "stamina": 26,
+    "place": "Grave",
+    "moves": [
+      { "name": "Ugat", "effects": [ { "type": "drain", "amount": 3, "times": 3 } ] },
+      {
+        "name": "Visszahozza",
+        "effects": [ { "type": "drain", "amount": 5 }, { "type": "status", "status": "Confused", "amount": 1 } ]
+      },
+      {
+        "name": "Vakaródzik",
+        "effects": [ { "type": "cover", "amount": 4 }, { "type": "status", "status": "Confident", "amount": 1 } ]
+      }
+    ]
+  },
+  {
+    "id": "sheet-ghost",
+    "name": "Lepedős",
+    "complaint": "Túl forrón mosták. Azóta kilóg a lába.",
+    "stamina": 28,
+    "place": "Grave",
+    "moves": [
+      {
+        "name": "Huhog",
+        "effects": [ { "type": "drain", "amount": 5 }, { "type": "junk", "card": "goosebumps", "count": 1 } ]
+      },
+      { "name": "Átmegy rajtad", "effects": [ { "type": "drain", "amount": 9 } ] },
+      {
+        "name": "Sóhajt",
+        "effects": [ { "type": "status", "status": "Confused", "amount": 2 }, { "type": "cover", "amount": 5 } ]
+      }
+    ]
+  },
+  {
+    "id": "sleepwalker",
+    "name": "Holdkóros Gizi",
+    "complaint": "Alszik, csak nem jó helyen.",
+    "stamina": 42,
+    "place": "Grave",
+    "moves": [
+      {
+        "name": "Csoszog",
+        "effects": [ { "type": "drain", "amount": 4 }, { "type": "status", "status": "Confident", "amount": 1 } ]
+      },
+      { "name": "Átölel", "effects": [ { "type": "drain", "amount": 12 } ] },
+      { "name": "Horkol", "effects": [ { "type": "cover", "amount": 8 } ] }
+    ]
+  },
+  {
+    "id": "headless-rider",
+    "name": "A Fejetlen Lovas",
+    "complaint": "Letette valahová. Ugyanott van, ahol a szemüvege.",
+    "stamina": 62,
+    "place": "Monument",
+    "moves": [
+      { "name": "Körbevágtat", "effects": [ { "type": "drain", "amount": 6, "times": 2 } ] },
+      {
+        "name": "Rád néz. Szerinte.",
+        "effects": [
+          { "type": "status", "status": "Confused", "amount": 2 },
+          { "type": "status", "status": "Yawning", "amount": 2 }
+        ]
+      },
+      { "name": "Odadobja a tököt", "effects": [ { "type": "drain", "amount": 16 } ] }
+    ]
+  },
+  {
+    "id": "opera-ghost",
+    "name": "A Díva",
+    "complaint": "Az utolsó előadás elmaradt. Most pótolja.",
+    "stamina": 66,
+    "place": "Monument",
+    "moves": [
+      {
+        "name": "Beénekel",
+        "effects": [ { "type": "drain", "amount": 5 }, { "type": "status", "status": "Confident", "amount": 2 } ]
+      },
+      {
+        "name": "Magas C",
+        "effects": [ { "type": "drain", "amount": 13 }, { "type": "junk", "card": "goosebumps", "count": 1 } ]
+      },
+      { "name": "Meghajol", "effects": [ { "type": "cover", "amount": 12 } ] }
+    ]
+  },
+  {
+    "id": "count",
+    "name": "A Gróf",
+    "complaint": "1742 óta nem hunyta le a szemét. A koporsóban nyikorog egy rugó.",
+    "stamina": 130,
+    "place": "Crypt",
+    "moves": [
+      {
+        "name": "Forgolódik",
+        "effects": [ { "type": "cover", "amount": 12 }, { "type": "drain", "amount": 6 } ]
+      },
+      { "name": "Köpenyt suhogtat", "effects": [ { "type": "drain", "amount": 15 } ] },
+      {
+        "name": "Siránkozik",
+        "effects": [
+          { "type": "status", "status": "Confused", "amount": 2 },
+          { "type": "junk", "card": "goosebumps", "count": 2 }
+        ]
+      },
+      { "name": "Denevéreket enged ki", "effects": [ { "type": "drain", "amount": 3, "times": 4 } ] },
+      {
+        "name": "Kinyitja a koporsót",
+        "effects": [ { "type": "status", "status": "Confident", "amount": 2 }, { "type": "drain", "amount": 8 } ]
+      }
+    ]
+  }
+]

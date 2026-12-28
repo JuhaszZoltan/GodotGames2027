@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://d1ts6orfovkwi"]
+
+[ext_resource type="Script" uid="uid://cpxnfbkm3t2nd" path="res://MapScreen.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://ccag7w2owaoxa" path="res://images/guard.svg" id="2"]
+[ext_resource type="PackedScene" uid="uid://djmotrtkap7je" path="res://badge.tscn" id="3"]
+
+[node name="MapScreen" type="ColorRect" unique_id=620100981]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.07, 0.18, 0.6)
+script = ExtResource("1")
+_pathColor = Color(0.72, 0.76, 0.92, 1)
+_walkedColor = Color(0.95, 0.776, 0.353, 1)
+
+[node name="Places" type="Control" parent="." unique_id=75954030]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Guard" type="TextureRect" parent="." unique_id=254655392]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 240.0
+offset_right = 84.0
+offset_bottom = 324.0
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Courage" parent="." unique_id=1195098075 instance=ExtResource("3")]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 24.0
+offset_right = 158.0
+offset_bottom = 60.0
+
+[node name="DeckButton" type="Button" parent="." unique_id=1101890928]
+layout_mode = 0
+offset_left = 916.0
+offset_top = 20.0
+offset_right = 1124.0
+offset_bottom = 66.0
+text = "A paklid: 10 lap"

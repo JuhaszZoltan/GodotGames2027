@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://ck1ww8am2otuq"]
+
+[ext_resource type="Script" uid="uid://vv3kfe5ab6y5" path="res://CardChoice.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://dy3oawnxslqwq" path="res://card_view.tscn" id="2"]
+
+[node name="CardChoice" type="ColorRect" unique_id=1277277051]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.14, 0.85)
+script = ExtResource("1")
+_cardScene = ExtResource("2")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=566346450]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 76.0
+offset_top = 36.0
+offset_right = 1076.0
+offset_bottom = 96.0
+theme_type_variation = &"TitleLabel"
+text = "Melyik legyen?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=2074616355]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 100.0
+offset_right = 1096.0
+offset_bottom = 550.0
+horizontal_scroll_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="Scroll" unique_id=176457894]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_bottom = 10
+
+[node name="CardRow" type="HFlowContainer" parent="Scroll/Margin" unique_id=1668988632]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 22
+theme_override_constants/v_separation = 22
+alignment = 1
+
+[node name="SkipButton" type="Button" parent="." unique_id=482195473]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 446.0
+offset_top = 574.0
+offset_right = 706.0
+offset_bottom = 624.0
+text = "Egyiket sem"

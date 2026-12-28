@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dy3oawnxslqwq"]
+
+[ext_resource type="Script" uid="uid://g88g3etvif75" path="res://CardView.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://ch180yy3m8pv" path="res://cards/frame-basic.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://dl2rxt2nkfa5u" path="res://cards/hush.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://bynsmxi03bjv1" path="res://images/oil.svg" id="4"]
+
+[node name="CardView" type="Control" unique_id=1229761920]
+custom_minimum_size = Vector2(152, 212)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 152.0
+offset_bottom = 212.0
+pivot_offset = Vector2(76, 212)
+script = ExtResource("1")
+_changedColor = Color(0.541, 0.169, 0.761, 1)
+
+[node name="Front" type="Control" parent="." unique_id=1198516402]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(76, 212)
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="Front" unique_id=2092757724]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+
+[node name="Picture" type="TextureRect" parent="Front" unique_id=1934160666]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 34.0
+offset_right = 144.0
+offset_bottom = 119.0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+
+[node name="NameLabel" type="Label" parent="Front" unique_id=1181922007]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 144.0
+offset_bottom = 33.0
+theme_type_variation = &"TitleLabel"
+theme_override_font_sizes/font_size = 17
+text = "Csitt!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OilDrop" type="TextureRect" parent="Front" unique_id=1638189114]
+layout_mode = 0
+offset_left = -8.0
+offset_top = 22.0
+offset_right = 32.0
+offset_bottom = 66.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OilLabel" type="Label" parent="Front" unique_id=1386096644]
+layout_mode = 0
+offset_left = -8.0
+offset_top = 29.0
+offset_right = 32.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(0.09, 0.1, 0.18, 1)
+theme_override_font_sizes/font_size = 22
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EffectLabel" type="RichTextLabel" parent="Front" unique_id=1453493846]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 121.0
+offset_right = 142.0
+offset_bottom = 181.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.09, 0.1, 0.18, 1)
+theme_override_constants/line_separation = -4
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 17
+bbcode_enabled = true
+text = "Álmosítás: [b]6[/b]"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="NoteLabel" type="Label" parent="Front" unique_id=265698519]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 176.0
+offset_right = 140.0
+offset_bottom = 206.0
+theme_override_colors/font_color = Color(0.38, 0.36, 0.42, 1)
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 12
+text = "Suttogva, de határozottan."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

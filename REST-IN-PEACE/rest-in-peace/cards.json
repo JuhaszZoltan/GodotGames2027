@@ -1,0 +1,156 @@
+[
+  {
+    "id": "hush",
+    "name": "Csitt!",
+    "oil": 1,
+    "note": "Suttogva, de határozottan.",
+    "effects": [ { "type": "drain", "amount": 6 } ],
+    "rarity": "Basic"
+  },
+  {
+    "id": "blanket",
+    "name": "Takaró",
+    "oil": 1,
+    "note": "A fejedre is húzhatod.",
+    "effects": [ { "type": "cover", "amount": 5 } ],
+    "rarity": "Basic"
+  },
+  {
+    "id": "big-yawn",
+    "name": "Nagy ásítás",
+    "oil": 2,
+    "note": "Ragadós.",
+    "effects": [ { "type": "drain", "amount": 8 }, { "type": "status", "status": "Yawning", "amount": 2 } ],
+    "rarity": "Basic"
+  },
+  {
+    "id": "lullaby",
+    "name": "Altatódal",
+    "oil": 1,
+    "note": "Hamisan is hat.",
+    "effects": [ { "type": "status", "status": "Lullaby", "amount": 4 } ]
+  },
+  {
+    "id": "sheep",
+    "name": "Bárányszámolás",
+    "oil": 1,
+    "note": "Háromnál még senki sem jutott tovább.",
+    "effects": [ { "type": "drain", "amount": 3, "times": 3 } ]
+  },
+  {
+    "id": "cocoa",
+    "name": "Kakaó",
+    "oil": 0,
+    "note": "Két bögrével. Az egyik a tiéd.",
+    "effects": [ { "type": "drain", "amount": 3 }, { "type": "draw", "count": 1 } ]
+  },
+  {
+    "id": "quilt",
+    "name": "Dunyha",
+    "oil": 2,
+    "note": "Alóla minden kísértet lepedő.",
+    "effects": [ { "type": "cover", "amount": 14 } ]
+  },
+  {
+    "id": "shovel",
+    "name": "Ásó",
+    "oil": 2,
+    "note": "Nem ütsz vele. Csak felmutatod.",
+    "effects": [ { "type": "drain", "amount": 16 } ]
+  },
+  {
+    "id": "bedtime-story",
+    "name": "Esti mese",
+    "oil": 2,
+    "note": "A végét sosem hallja senki.",
+    "effects": [ { "type": "drain", "amount": 7 }, { "type": "status", "status": "Lullaby", "amount": 4 } ]
+  },
+  {
+    "id": "teddy",
+    "name": "Plüssmackó",
+    "oil": 0,
+    "note": "Jobb félni kettesben.",
+    "effects": [ { "type": "cover", "amount": 6 } ],
+    "isOnce": true
+  },
+  {
+    "id": "deep-breath",
+    "name": "Mély levegő",
+    "oil": 1,
+    "note": "Be. És ki.",
+    "effects": [ { "type": "cover", "amount": 6 }, { "type": "draw", "count": 2 } ]
+  },
+  {
+    "id": "flashlight",
+    "name": "Zseblámpa",
+    "oil": 0,
+    "note": "Az állad alá. Most te ijesztgetsz.",
+    "effects": [ { "type": "oil", "amount": 2 } ],
+    "isOnce": true
+  },
+  {
+    "id": "awkward-question",
+    "name": "Kínos kérdés",
+    "oil": 1,
+    "note": "„És önnel mi történt?”",
+    "effects": [ { "type": "drain", "amount": 3 }, { "type": "status", "status": "Confused", "amount": 2 } ]
+  },
+  {
+    "id": "warm-socks",
+    "name": "Meleg zokni",
+    "oil": 1,
+    "note": "Bátorság bokáig.",
+    "effects": [ { "type": "status", "status": "Cozy", "amount": 4 } ],
+    "rarity": "Rare",
+    "isOnce": true
+  },
+  {
+    "id": "pep-talk",
+    "name": "Biztatás",
+    "oil": 1,
+    "note": "„Te vagy itt az egyetlen élő szakember.”",
+    "effects": [ { "type": "status", "status": "Confident", "amount": 3 } ],
+    "rarity": "Rare",
+    "isOnce": true
+  },
+  {
+    "id": "choir",
+    "name": "Egész kórus",
+    "oil": 2,
+    "note": "Alt, szoprán, kuvik.",
+    "effects": [ { "type": "status", "status": "Lullaby", "amount": 7 } ],
+    "rarity": "Rare"
+  },
+  {
+    "id": "dead-silence",
+    "name": "Néma csend",
+    "oil": 3,
+    "note": "Hallod? Na ugye.",
+    "effects": [ { "type": "drain", "amount": 30 } ],
+    "rarity": "Rare"
+  },
+  {
+    "id": "grandmas-pillow",
+    "name": "Nagymama párnája",
+    "oil": 2,
+    "note": "Levendulaszagú.",
+    "effects": [ { "type": "cover", "amount": 11 }, { "type": "status", "status": "Yawning", "amount": 2 } ],
+    "rarity": "Rare"
+  },
+  {
+    "id": "night-shift",
+    "name": "Második műszak",
+    "oil": 1,
+    "note": "Erről nem volt szó.",
+    "effects": [ { "type": "draw", "count": 3 }, { "type": "oil", "amount": 2 } ],
+    "rarity": "Rare",
+    "isOnce": true
+  },
+  {
+    "id": "goosebumps",
+    "name": "Libabőr",
+    "note": "Majd elmúlik.",
+    "effects": [],
+    "rarity": "Junk"
+  }
+]

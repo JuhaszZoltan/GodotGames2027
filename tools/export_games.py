@@ -30,6 +30,7 @@ GAMES = {
     "RUNAWAY-EGGS/runaway-eggs": ("RunawayEggs", "Elgurult a tojás!", "Nyilak vagy WASD: lépés. Z: vissza. R: elölről. Esc: pályák."),
     "SOCK-LAUNDRY/sock-laundry": ("SockLaundry", "Három láb, három zokni", "Egér: húzd a zoknit a szomszédja helyére."),
     "EAT-SOME-MORE/eat-some-more": ("EatSomeMore", "Egyél még!", "Bal gomb: kártya, mező, nagymama. Jobb gomb: mégsem."),
+    "REST-IN-PEACE/rest-in-peace": ("RestInPeace", "Nyugodj már békében!", "Egér: a lapot felfelé húzva játszod ki. A jelvények és a lapok fölött megállva magyarázat jelenik meg."),
 }
 
 SRD = ("Szabályok: This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the "
@@ -110,8 +111,8 @@ def export(folder, version, work):
 
     shutil.copytree(GAMES_DIR / "licenses", package / "licenses")
     shutil.copy(project / "LICENSE-CODE", package / "licenses")
-    for font_license in project.glob("fonts/OFL.txt"):
-        shutil.copy(font_license, package / "licenses/font-ofl.txt")
+    for font_license in project.glob("fonts/OFL*.txt"):
+        shutil.copy(font_license, package / f"licenses/font-{font_license.name.lower()}")
     readme = README.format(name=name, title=title, version=version, controls=controls,
                            srd=SRD if name == "MistyPass" else "")
     (package / "readme.txt").write_text(readme.replace("\r\n", "\n"), encoding="utf-8", newline="\r\n")

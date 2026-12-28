@@ -1,0 +1,22 @@
+[
+  { "id": 0, "hour": 22, "kind": "Grave", "next": [2, 3] },
+  { "id": 1, "hour": 22, "kind": "Grave", "next": [3, 4] },
+  { "id": 2, "hour": 23, "kind": "Grave", "next": [5, 6] },
+  { "id": 3, "hour": 23, "kind": "Grave", "next": [5, 7] },
+  { "id": 4, "hour": 23, "kind": "Grave", "next": [6, 7] },
+  { "id": 5, "hour": 0, "kind": "Grave", "next": [8, 9] },
+  { "id": 6, "hour": 0, "kind": "Bench", "next": [8, 10] },
+  { "id": 7, "hour": 0, "kind": "Grave", "next": [9, 10] },
+  { "id": 8, "hour": 1, "kind": "Monument", "next": [11, 12] },
+  { "id": 9, "hour": 1, "kind": "Grave", "next": [11, 13] },
+  { "id": 10, "hour": 1, "kind": "Monument", "next": [12, 13] },
+  { "id": 11, "hour": 2, "kind": "Grave", "next": [14, 15] },
+  { "id": 12, "hour": 2, "kind": "Bench", "next": [14, 16] },
+  { "id": 13, "hour": 2, "kind": "Grave", "next": [15, 16] },
+  { "id": 14, "hour": 3, "kind": "Monument", "next": [17] },
+  { "id": 15, "hour": 3, "kind": "Grave", "next": [17, 18] },
+  { "id": 16, "hour": 3, "kind": "Grave", "next": [18] },
+  { "id": 17, "hour": 4, "kind": "Bench", "next": [19] },
+  { "id": 18, "hour": 4, "kind": "Bench", "next": [19] },
+  { "id": 19, "hour": 5, "kind": "Crypt", "next": [] }
+]
