@@ -3,13 +3,15 @@ using Godot;
 /// <summary>Szövegbuborék: felbukkan, kicsit emelkedik, aztán eltűnik.</summary>
 public partial class Bubble : PanelContainer
 {
+    private static PackedScene _scene;
+
     [Export] private double _time = 1.6;
 
     /// <summary>A beszélő feje fölött megjelenik valamelyik mondása.</summary>
     public static void Say(Node2D speaker, string[] sayings)
     {
-        PackedScene scene = GD.Load<PackedScene>("res://bubble.tscn");
-        Bubble bubble = scene.Instantiate<Bubble>();
+        _scene ??= GD.Load<PackedScene>("res://bubble.tscn");
+        Bubble bubble = _scene.Instantiate<Bubble>();
         bubble.GetNode<Label>("Label").Text = sayings[GD.RandRange(0, sayings.Length - 1)];
         speaker.AddChild(bubble);
     }

@@ -57,11 +57,31 @@ Nézd meg az alsó sort! A `Grandma` megkeresi, ki van a közelében, és elhaj�
 
 ## 12.3. A falu
 
-### Az út
+### A rét
 
 1. Új scene, a gyökere **2D Scene**, a neve `Village`. Mentsd el: `village.tscn`.
 2. Alá egy `Sprite2D`, a neve `Meadow`, a **Texture** a `meadow.svg`. Az **Offset > Centered** kikapcsolva, az **Ordering > Z Index** `-2`.
-3. Még egy gyerek: `Path2D`, a neve `Road`. Az **Inspector** panelen már van benne egy üres `Curve2D`.
+3. Még egy gyerek: `Node2D`, a neve `Decorations`. Alá `Sprite2D` node-ok:
+
+| Node | Texture | Position | Offset > Offset |
+|---|---|---|---|
+| `Pantry` | `pantry.svg` | `1052`, `192` | `0`, `-90` |
+| `BusStop` | `bus.svg` | `98`, `96` | `0`, `-40` |
+| `PlumTree`, `PlumTree2`, `PlumTree3` | `plum-tree.svg` | `48`, `344`; `864`, `120`; `928`, `152` | `0`, `-46` |
+| `Well` | `well.svg` | `736`, `120` | `0`, `-39` |
+| `Haystack`, `Haystack2` | `haystack.svg` | `800`, `80`; `480`, `472` | `0`, `-31` |
+| `Pond` | `pond.svg` | `288`, `72` | `0`, `-26` |
+| `Sunflowers`, `Sunflowers2`, `Sunflowers3` | `sunflowers.svg` | `1120`, `344`; `1120`, `472`; `32`, `472` | `0`, `-34` |
+
+A fákat és a virágokat **Ctrl+D**-vel másold.
+
+Miért kell mindegyiknek **Offset**? Mert a képet feljebb tolja, és így a node helye nem a fa közepén lesz, hanem a tövében. Erre épül a következő beállítás. A `Village` és a `Decorations` node-on is kapcsold be: **Ordering > Y Sort Enabled**.
+
+Az **Y Sort** a gyerekeket az `y` értékük szerint rajzolja ki. Akinek lejjebb van a lába, az van közelebb hozzánk, tehát ő takarja a másikat. A `Decorations` azért kell a listára, mert különben az egész egyetlen tömbként menne a sorba. Így viszont a fák, a vendégek és később a nagymamák is egy közös sorban állnak majd, és nem kell azon gondolkodni, ki kerüljön kinek a mellkasa elé.
+
+### Az út
+
+A buszt és a spájzt már látod. A kettőt egy út köti össze. A `Village` alá, a `Decorations` után egy `Path2D`, a neve `Road`, és ezen is kapcsold be az **Y Sort Enabled** mezőt. Az **Inspector** panelen már van benne egy üres `Curve2D`.
 
 A nézet fölött új gombok jelentek meg. Válaszd az **Add Point (in empty space)** eszközt, és kattints hétszer: a busztól a spájzig, hullámvonalban. Az út egyelőre szögletes, mint egy félig összecsukott colstok. Vissza a **Select Points** eszközhöz, aztán tartsd nyomva a **Shift**et, és húzd el valamelyik pontot. A pont a helyén marad, de két fogantyú nő belőle, és az út kikerekedik.
 
@@ -85,7 +105,7 @@ Az **In** és az **Out** a ponthoz képest értendő: innen érkezik, és arra i
 
 ### Hogy látsszon is
 
-A `Path2D` a játékban láthatatlan. Rajzoljunk rá két vonalat, egy szélesebb sötétet, és fölé egy keskenyebb világosat. A `Meadow` alá (testvérnek, a `Road` elé) két `Line2D` kerül:
+A `Path2D` a játékban láthatatlan. Rajzoljunk rá két vonalat, egy szélesebb sötétet, és fölé egy keskenyebb világosat. A `Meadow` után, a `Decorations` elé két `Line2D` kerül, testvérnek:
 
 | Tulajdonság | `RoadEdge` | `RoadSurface` |
 |---|---|---|
@@ -113,27 +133,7 @@ public partial class Village : Node2D
 }
 ```
 
-A `GetBakedPoints` „kisütve” adja az utat: ötképpontonként egy pont, annyi, hogy egyenes szakaszokból is gömbölyűnek látsszon. Ha később arrébb húzod az utat, a két vonal megy utána.
-
-### Ami mellette van
-
-A `Village` alá egy `Node2D`, a neve `Decorations`. Alá `Sprite2D` node-ok:
-
-| Node | Texture | Position | Offset > Offset |
-|---|---|---|---|
-| `Pantry` | `pantry.svg` | `1052`, `192` | `0`, `-90` |
-| `BusStop` | `bus.svg` | `98`, `96` | `0`, `-40` |
-| `PlumTree`, `PlumTree2`, `PlumTree3` | `plum-tree.svg` | `48`, `344`; `864`, `120`; `928`, `152` | `0`, `-46` |
-| `Well` | `well.svg` | `736`, `120` | `0`, `-39` |
-| `Haystack`, `Haystack2` | `haystack.svg` | `800`, `80`; `480`, `472` | `0`, `-31` |
-| `Pond` | `pond.svg` | `288`, `72` | `0`, `-26` |
-| `Sunflowers`, `Sunflowers2`, `Sunflowers3` | `sunflowers.svg` | `1120`, `344`; `1120`, `472`; `32`, `472` | `0`, `-34` |
-
-A fákat és a virágokat **Ctrl+D**-vel másold.
-
-Miért kell mindegyiknek **Offset**? Mert a képet feljebb tolja, és így a node helye nem a fa közepén lesz, hanem a tövében. Erre épül a következő beállítás. A `Village`, a `Decorations` és a `Road` node-on is kapcsold be: **Ordering > Y Sort Enabled**.
-
-Az **Y Sort** a gyerekeket az `y` értékük szerint rajzolja ki. Akinek lejjebb van a lába, az van közelebb hozzánk, tehát ő takarja a másikat. A `Decorations` és a `Road` azért kell a listára, mert különben mindkettő egyetlen tömbként menne a sorba. Így viszont a fák, a vendégek és később a nagymamák is egy közös sorban állnak, és nem kell azon gondolkodni, ki kerüljön kinek a mellkasa elé.
+A `GetBakedPoints` „kisütve” adja az utat: legfeljebb ötképpontonként egy pont, tehát elég sűrűn ahhoz, hogy egyenes szakaszokból is gömbölyűnek látsszon. Ha később arrébb húzod az utat, a két vonal megy utána.
 
 A `game.tscn` scene-ben illeszd be a `Game` alá a `village.tscn` scene-t, és futtasd. Szép, csendes falu. Használd ki.
 
@@ -1175,13 +1175,15 @@ using Godot;
 /// <summary>Szövegbuborék: felbukkan, kicsit emelkedik, aztán eltűnik.</summary>
 public partial class Bubble : PanelContainer
 {
+    private static PackedScene _scene;
+
     [Export] private double _time = 1.6;
 
     /// <summary>A beszélő feje fölött megjelenik valamelyik mondása.</summary>
     public static void Say(Node2D speaker, string[] sayings)
     {
-        PackedScene scene = GD.Load<PackedScene>("res://bubble.tscn");
-        Bubble bubble = scene.Instantiate<Bubble>();
+        _scene ??= GD.Load<PackedScene>("res://bubble.tscn");
+        Bubble bubble = _scene.Instantiate<Bubble>();
         bubble.GetNode<Label>("Label").Text = sayings[GD.RandRange(0, sayings.Length - 1)];
         speaker.AddChild(bubble);
     }
@@ -1198,7 +1200,8 @@ public partial class Bubble : PanelContainer
 }
 ```
 
-- **A `Say` `static`**, tehát egyetlen sorból meg lehet szólalni: ki beszél, és miből válogasson. Emiatt viszont nincs hová húzni a scene-t az Inspectorban, a `GD.Load` tölti be. Ne félj tőle, a Godot megjegyzi, és másodszorra már nem olvassa be újra.
+- **A `Say` `static`**, tehát egyetlen sorból meg lehet szólalni: ki beszél, és miből válogasson. Emiatt viszont nincs hová húzni a scene-t az Inspectorban, a `GD.Load` tölti be.
+- **A `_scene ??=`** csak akkor tölt be bármit, ha a mező még üres, vagyis egyetlenegyszer. A Godot ugyan megjegyzi a betöltött scene-t, de csak addig, amíg valaki fogja. Egy helyi változó a metódus végén elengedné, és a következő mondatnál kezdődne elölről a fájl beolvasása.
 - **A `GetCombinedMinimumSize`** megmondja, mekkora lesz a buborék ezzel a szöveggel. A felével balra, a teljes magasságával feljebb toljuk, így az alja közepe marad a beszélő feje fölött.
 
 ### Margit néni
@@ -1438,6 +1441,16 @@ public partial class GrandmaGhost : Node2D
 
 A `Village` csak azt tudja, hogy van-e ott út vagy fa. Azt, hogy áll-e ott valaki, a `Game` tudja. A `GrandmaGhost` egyiküket sem ismeri: kap egy **`Func`**-ot, amely egy mezőre igent vagy nemet mond, és nem firtatja, honnan tudja.
 
+Próbáld ki, mielőtt továbbmész! A `game.tscn` scene-ben illeszd be a `Village` alá a `grandma_ghost.tscn` scene-t, és írd ezt ideiglenesen a `Game` osztály `_Ready` metódusának a végére:
+
+```csharp
+GrandmaGhost ghost = GetNode<GrandmaGhost>("GrandmaGhost");
+ghost.IsFree = _village.IsFree;
+ghost.PickUp(GrandmaKind.All[0]);
+```
+
+Futtasd, tedd félre a szívet a gombjával, és járd be az egérrel a falut. Rózsi néni követ, az úton pedig elpirul.
+
 ### Kártyák
 
 1. Új scene, a gyökere `Button`, a neve `GrandmaCard`. Mentsd el: `grandma_card.tscn`. A **Custom Minimum Size** `112` és `100`. A gyerekei:
@@ -1496,6 +1509,7 @@ private readonly Dictionary<GrandmaKind, GrandmaCard> _cards = [];
 
 ```csharp
 private string _news;
+private string _about;
 ```
 
 A metódusok:
@@ -1510,8 +1524,8 @@ public void AddCards(GrandmaKind[] kinds)
         GrandmaCard card = _cardScene.Instantiate<GrandmaCard>();
         card.SetUp(kind);
         card.Pressed += () => EmitSignal(SignalName.CardPressed, index);
-        card.MouseEntered += () => _infoLabel.Text = kind.About;
-        card.MouseExited += ShowInfo;
+        card.MouseEntered += () => ShowAbout(kind.About);
+        card.MouseExited += () => ShowAbout(null);
         GetNode("%CardRow").AddChild(card);
         _cards[kind] = card;
         ShowPrice(kind, kind.Levels[0].Price);
@@ -1542,9 +1556,16 @@ public void ShowNextBus(int index)
     ShowInfo();
 }
 
+/// <summary>Annak a kártyának a leírása, amelyik fölött az egér áll. Null: egyik fölött sem.</summary>
+private void ShowAbout(string about)
+{
+    _about = about;
+    ShowInfo();
+}
+
 private void ShowInfo()
 {
-    _infoLabel.Text = _news;
+    _infoLabel.Text = _about ?? _news;
 }
 ```
 
@@ -1556,7 +1577,7 @@ Fordíts, és húzd a `grandma_card.tscn` fájlt a **Card Scene** mezőbe.
 
 ### Vásárlás
 
-A `game.tscn` scene-ben a `Village` alá illeszd be a `grandma_ghost.tscn` scene-t. A `Game.cs` elejére `using System.Collections.Generic;` és `using System.Linq;`, az új mezők:
+A `GrandmaGhost` már a helyén van. A `Game.cs` elejére `using System.Collections.Generic;` és `using System.Linq;`, az új mezők:
 
 ```csharp
 /// <summary>Ennyivel drágább minden újabb ugyanolyan nagymama, mert féltékenyek egymásra.</summary>
@@ -1604,7 +1625,7 @@ A `Build(GrandmaKind.All[0], …)` sor eltűnt. Mostantól te építesz.
 ```csharp
 public override void _UnhandledInput(InputEvent @event)
 {
-    if (@event is not InputEventMouseButton { Pressed: true } click)
+    if (@event is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left or MouseButton.Right } click)
     {
         return;
     }
@@ -1659,7 +1680,7 @@ private void OnKitchenCardPressed(int index)
 }
 ```
 
-- **Az `_UnhandledInput`** azt a kattintást kapja meg, amely senki másnak nem kellett. A terítőre kattintva nem építesz semmit a terítő alá.
+- **Az `_UnhandledInput`** azt a kattintást kapja meg, amely senki másnak nem kellett. A kártyák és a gombok kattintásait meg sem látja. A bal és a jobb gomb kell neki, a görgő nem: a Godot szerint az is egérgomb.
 - **A `Dictionary` kulcsa a mező.** Egy mezőn egy nagymama állhat, és egy kulcsból egy lehet. A szabályt a szótár tartja be.
 - **A féltékenység.** Minden újabb Rózsi néni tizenöt dicsérettel drágább, mert ha már van egy, a másiknak külön el kell mondani, hogy az övé a jobb. Enélkül a legjobb terv az lenne, hogy a legjobb nagymamából veszel húszat, és az elég unalmas falu.
 - **Miért előbb a `ShowPrice`, és csak utána az `AddPraise`?** Mert az `AddPraise` tiltja le azokat a kártyákat, amelyekre már nem telik, és ahhoz az új árat kell tudnia.
@@ -1812,11 +1833,11 @@ public void ShowGrandma(Grandma grandma)
 
 private void ShowInfo()
 {
-    _grandmaButtons.Visible = _grandma is not null;
+    _grandmaButtons.Visible = _grandma is not null && _about is null;
 
-    if (_grandma is null)
+    if (!_grandmaButtons.Visible)
     {
-        _infoLabel.Text = _news;
+        _infoLabel.Text = _about ?? _news;
         return;
     }
 
@@ -1841,7 +1862,7 @@ private void ChangeSpeed()
 }
 ```
 
-A jobb oldali szöveg helye közös. Ha senkit sem jelöltél ki, a buszról szóló hír van ott, különben a nagymama adatai. A `ShowInfo` minden változás után újrarajzolja az egészet, és nem kell számontartani, mi volt ott előtte. A `ShowPraise` is meghívja, mert egyetlen köszönettől is kattinthatóvá válhat a **Megdicsérem**.
+A jobb oldali szöveg helye közös. Ha senkit sem jelöltél ki, a buszról szóló hír van ott, különben a nagymama adatai. Amíg az egér egy kártyán áll, annak a leírása mindkettőt megelőzi. A `ShowInfo` minden változás után újrarajzolja az egészet, és nem kell számontartani, mi volt ott előtte. A `ShowPraise` is meghívja, mert egyetlen köszönettől is kattinthatóvá válhat a **Megdicsérem**.
 
 **Az `Engine.TimeScale`** minden `delta` értékét megszorozza, és a `Tween` is hozzá igazodik. Egyetlen szám, és háromszor olyan gyorsan jönnek, esznek és köszönnek. A `% 3 + 1` körbejár: 1, 2, 3, megint 1.
 
@@ -1888,7 +1909,7 @@ _kitchen.GoHomePressed += OnKitchenGoHomePressed;
 ```csharp
 public override void _UnhandledInput(InputEvent @event)
 {
-    if (@event is not InputEventMouseButton { Pressed: true } click)
+    if (@event is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left or MouseButton.Right } click)
     {
         return;
     }
@@ -2163,7 +2184,7 @@ Jóllakott az egész megye. A mosogatásnál senki sem ér rá.
 2. Vedd ki a `Leave` metódusból a `RemoveFromGroup` sort. Mi történik a pogácsákkal?
 3. Írd át a `RoadDistance` értékét `30`-ra. Hová lehet így állni, és hogyan néz ki?
 4. A `% 3 + 1` helyett legyen öt a legnagyobb sebesség. Változik a játék eredménye?
-5. Vegyél fel egy új vendéget a `guests.json` fájlba: a **szomszédasszonyt**, aki keveset eszik, de csak receptet kér, dicséretet nem ad. Kód nem kell hozzá.
+5. Vegyél fel egy új vendéget a `guests.json` fájlba: a **szomszédasszonyt**, aki keveset eszik, de csak receptet kér, dicséretet nem ad. Kód nem kell hozzá, kép viszont igen: az `images` mappában legyen egy `.svg`, amelynek a neve a vendég `id`-je. Kezdetnek a kirándulóét is lemásolhatod.
 6. Írj negyedik célzási szabályt: *a leggyorsabbat*. Hány helyen kell hozzányúlni?
 
 ## Ellenőrizd
@@ -2194,7 +2215,7 @@ Jóllakott az egész megye. A mosogatásnál senki sem ér rá.
 | `InvalidOperationException: Sequence contains no matching element` a `GuestKind.Get` metódusban. | Elgépelt vendég a `buses.json` fájlban. | A `guest` értéke a `guests.json` egyik `id`-je legyen. |
 | Mindegyik kártya ugyanarra a hibára fut: `IndexOutOfRangeException`. | A lambda az `i`-t jegyezte meg. | Kell az `int index = i;`. |
 | Elfogytak a vendégek, de a gomb szürke marad. | Valamelyik vendég kétszer vagy egyszer sem szólt, és a `_guestCount` nem nulla. | Mindenki pontosan egyszer szóljon: vagy `Satisfied`, vagy `ReachedPantry`. |
-| A kártyára kattintva egyből épít valahová. | A kártya nem fogja meg a kattintást. | A `Build` az `_UnhandledInput` metódusban legyen, ne az `_Input`-ban. |
+| A **Megdicsérem** gombra kattintva eltűnnek a gombok, és nem történik semmi. | A kattintást a falu is megkapta, és kijelölt helyette egy üres mezőt. | A metódus neve `_UnhandledInput` legyen, ne `_Input`. |
 
 ## Ha tovább építenéd
 

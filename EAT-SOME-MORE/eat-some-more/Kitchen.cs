@@ -27,6 +27,7 @@ public partial class Kitchen : Control
     private Button _speedButton;
     private Grandma _grandma;
     private string _news;
+    private string _about;
     private int _praise;
 
     public override void _Ready()
@@ -59,8 +60,8 @@ public partial class Kitchen : Control
             GrandmaCard card = _cardScene.Instantiate<GrandmaCard>();
             card.SetUp(kind);
             card.Pressed += () => EmitSignal(SignalName.CardPressed, index);
-            card.MouseEntered += () => _infoLabel.Text = kind.About;
-            card.MouseExited += ShowInfo;
+            card.MouseEntered += () => ShowAbout(kind.About);
+            card.MouseExited += () => ShowAbout(null);
             GetNode("%CardRow").AddChild(card);
             _cards[kind] = card;
             ShowPrice(kind, kind.Levels[0].Price);
@@ -111,13 +112,20 @@ public partial class Kitchen : Control
         ShowInfo();
     }
 
+    /// <summary>Annak a kártyának a leírása, amelyik fölött az egér áll. Null: egyik fölött sem.</summary>
+    private void ShowAbout(string about)
+    {
+        _about = about;
+        ShowInfo();
+    }
+
     private void ShowInfo()
     {
-        _grandmaButtons.Visible = _grandma is not null;
+        _grandmaButtons.Visible = _grandma is not null && _about is null;
 
-        if (_grandma is null)
+        if (!_grandmaButtons.Visible)
         {
-            _infoLabel.Text = _news;
+            _infoLabel.Text = _about ?? _news;
             return;
         }
 
