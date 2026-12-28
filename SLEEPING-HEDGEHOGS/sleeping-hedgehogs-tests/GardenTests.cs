@@ -10,7 +10,7 @@ public class GardenTests
         for (int i = 0; i < 1000; i++)
         {
             Garden garden = new(Size);
-            garden.Rake(garden.Cells[0]);
+            garden.Rake(garden.Cells[i % garden.Cells.Count]);
             Assert.NotEqual(GardenState.WokenUp, garden.State);
         }
     }

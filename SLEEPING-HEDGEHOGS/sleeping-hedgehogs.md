@@ -9,6 +9,7 @@ Az aknakereső szabályai ezek, csak robbanás nincs benne. A Windowsos változa
 **C#-elemek, amelyek előkerülnek:**
 
 - [kétdimenziós tömb](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/arrays)
+- [`record`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record) és [elsődleges konstruktor](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors)
 - [`enum`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/enum)
 - [`Dictionary`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/collections)
 - [LINQ: `Where`, `Except`, `Take`, `All`, `Count`](https://learn.microsoft.com/dotnet/csharp/linq/get-started/introduction-to-linq-queries)
@@ -432,6 +433,8 @@ Ennyi. Ezt hívják **rekurziónak**.
 
 ![A Clear metódus](img/clear-flow.svg)
 
+Az ábra már a táblát is kérdezi. Azt a 7.7. pontban szúrjuk le.
+
 Minden rekurzióhoz két dolog kell:
 
 - **Megállás.** Itt kettő is van: a már tiszta mező, és a számozott mező.
@@ -441,7 +444,7 @@ Minden rekurzióhoz két dolog kell:
 
 Nézd meg a sorrendet! A metódus nem körökben terjed, hanem elindul az első szomszéd felé, onnan az első szomszédjáé felé, és megy, amíg tud. Ha elakad, visszalép egyet, és ott folytatja, ahol abbahagyta. A visszautat a **call stack** (hívási verem) jegyzi meg: ez egy lista, amelyre minden híváskor rákerül egy sor, visszatéréskor pedig lekerül róla.
 
-> **Próbáld ki, mi lesz megállás nélkül!** Vedd ki a `Clear` elejéről a `return` ágat, és kattints. A játék ablaka egyszerűen eltűnik, a kimenetben pedig ennyi áll: `Stack overflow.` Két szomszédos mező örökké egymást hívta, és betelt a verem. Innen kapta a nevét a programozók leghíresebb kérdezz-felelek oldala is.
+> **Próbáld ki, mi lesz megállás nélkül!** Vedd ki a `Clear` elejéről a `return` ágat, és kattints. A játék ablaka egyszerűen eltűnik. Ha konzolból indítottad, ott marad az utolsó üzenete: `Stack overflow.`, alatta pedig a hívások listája, `at Garden.Clear(…)`, ugyanaz a sor újra meg újra. Ez maga a megtelt verem: két szomszédos mező örökké egymást hívta. Innen kapta a nevét a programozók leghíresebb kérdezz-felelek oldala is.
 
 ### Hadd vigye a szél
 
@@ -695,8 +698,15 @@ Mindkét felirat **Custom Minimum Size** értéke `120` és `0`, a **Font Size**
 A `MessageScreen` alá egy `PanelContainer`, a neve `MessagePanel`. A **Theme Overrides > Styles > Panel** legyen új **StyleBoxFlat**: **BG Color** `f5ebd1`, **Border Width** mindenhol `4`, **Border Color** `6b4a32`, **Corner Radius** mindenhol `14`, **Content Margins** bal és jobb oldalon `36`, fent `22`, lent `28`. Bele egy `VBoxContainer`, **Separation** `16`, abba pedig:
 
 - `Label`, a neve `TitleLabel`, a **Text** `Pszt, alszanak!`, **Font Size** `44`, **Font Color** `6b3d1f`, középen
-- `Label`, a neve `MessageLabel`, a **Text** a képen látható két sor, **Font Color** `402e21`, középen
+- `Label`, a neve `MessageLabel`, a **Text** két sor (itt alább), **Font Color** `402e21`, középen
 - `HBoxContainer`, a neve `SizeButtons`, **Alignment** **Center**, **Separation** `14`
+
+A `MessageLabel` szövege:
+
+```text
+Az avar alatt sünök alszanak. Gereblyézz el mindent, csak őket ne!
+Bal gomb: gereblye. Jobb gomb: tábla. A szám a szomszédos sünöket számolja.
+```
 
 Egyedi nevet kap: `Night`, `HedgehogLabel`, `TimeLabel`, `MessageScreen`, `TitleLabel`, `MessageLabel`, `SizeButtons`.
 
@@ -949,7 +959,7 @@ public class GardenTests
         for (int i = 0; i < 1000; i++)
         {
             Garden garden = new(Size);
-            garden.Rake(garden.Cells[0]);
+            garden.Rake(garden.Cells[i % garden.Cells.Count]);
             Assert.NotEqual(GardenState.WokenUp, garden.State);
         }
     }
@@ -1001,7 +1011,7 @@ dotnet test
 Passed!  - Failed:     0, Passed:     4, Skipped:     0, Total:     4
 ```
 
-Most rontsd el szándékosan: a `HideHedgehogs` metódusban írd a `places` elé simán azt, hogy `[.. Cells]`, és futtasd újra. A teszt azonnal szól. Kattintgatva lehet, hogy tíz játék után sem tűnt volna fel.
+Most rontsd el szándékosan: a `HideHedgehogs` metódusban a `places` értéke legyen simán `[.. Cells]`, és futtasd újra. A teszt azonnal szól. Kattintgatva lehet, hogy tíz játék után sem tűnt volna fel.
 
 **Mikor éri meg?** Ha a szabály fontos, és kézzel nehéz kipróbálni. A sün kipattanását nem érdemes tesztelni, azt látni kell. A számokat igen.
 
@@ -1033,6 +1043,7 @@ Most rontsd el szándékosan: a `HideHedgehogs` metódusban írd a `places` elé
 | `NullReferenceException` a `CreateTiles` metódusban | Üres a **Tile Scene**. | Húzd rá a `tile.tscn` fájlt. |
 | `IndexOutOfRangeException` a `Tile` `_Ready` metódusában | Üres a **Leaf Piles**. | Kell bele legalább egy kép. |
 | Az ablak kattintásra eltűnik, `Stack overflow.` | A `Clear` nem áll meg. | Az elején kell az `IsRaked` vizsgálata, és az értékét még a szomszédok hívása *előtt* át kell állítani. |
+| Mindent elgereblyéztem, és mégsem ér véget. | Egy üres kupacon tábla áll, és azt a gereblye kikerüli. | Vedd le a táblát jobb gombbal, és gereblyézd el. |
 | Az avar a bal felső sarka körül fordul el. | Hiányzik a **Pivot Offset Ratio**. | `0.5` és `0.5` a `Leaves` node-on. |
 | Az üzenet mellett gereblyézni lehet. | A `MessageScreen` nem fedi le a képernyőt, vagy nem ő van legfelül. | **Full Rect**, és a fában a `CenterContainer` alatt a helye. |
 | `CS0246: The type or namespace name 'Xunit' could not be found` | A teszt a játék mappájába került. | Tedd mellé, külön mappába. |

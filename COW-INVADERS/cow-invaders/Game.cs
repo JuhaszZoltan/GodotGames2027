@@ -55,6 +55,8 @@ public partial class Game : Node2D
         _fleet.Cleared += OnFleetCleared;
         _fleet.Landed += OnFleetLanded;
         _motherShipTimer.Timeout += OnMotherShipTimerTimeout;
+
+        _tractor.SetPhysicsProcess(false);
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -67,6 +69,7 @@ public partial class Game : Node2D
         if (_state == GameState.Waiting)
         {
             _state = GameState.Playing;
+            _tractor.SetPhysicsProcess(true);
             StartNextNight();
         }
         else if (_state == GameState.GameOver)

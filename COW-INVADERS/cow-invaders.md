@@ -10,6 +10,7 @@ Az eredeti Space Invaders 1978-ban jelent meg a játéktermekben. Ötvenöt elle
 
 - [interface](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/interfaces)
 - [LINQ: `Where`, `Max`, `MaxBy`, `Cast`](https://learn.microsoft.com/dotnet/csharp/linq/get-started/introduction-to-linq-queries)
+- [mintaillesztés: `is`](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/patterns)
 - [lambda kifejezések](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/lambda-expressions)
 - [a `..` a gyűjteménykifejezésben](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/collection-expressions)
 - [`?:` feltételes operátor](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/conditional-operator) és [`?.`](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/member-access-operators)
@@ -179,7 +180,7 @@ public override void _PhysicsProcess(double delta)
 }
 ```
 
-A traktor nem maga hozza létre a kukoricát, csak jelzi: ezt lőttem ki, innen. Miért ilyen körülményes? Ha a kukorica a traktor gyereke lenne, **együtt gurulna vele**. Elengednéd balra, és a kukorica a levegőben utánad fordulna. A lövedéknek a pályán a helye, a pályáért pedig a `Game` felel.
+A traktor nem maga hozza létre a kukoricát, csak jelzi: ezt lőttem ki, innen. Miért ilyen körülményes? Ha a kukorica a traktor gyereke lenne, **együtt gurulna vele**. Elindulnál balra, és a kukorica a levegőben utánad fordulna. A lövedéknek a pályán a helye, a pályáért pedig a `Game` felel.
 
 A signal most két dolgot visz magával: a kilőtt scene-t és a helyét. A zárójelben felsorolt értékeket az `EmitSignal` is ugyanebben a sorrendben várja.
 
@@ -1143,6 +1144,8 @@ public override void _Ready()
     _fleet.InvaderShotDown += OnInvaderShotDown;
     _fleet.Cleared += OnFleetCleared;
     _fleet.Landed += OnFleetLanded;
+
+    _tractor.SetPhysicsProcess(false);
 }
 
 public override void _UnhandledInput(InputEvent @event)
@@ -1155,6 +1158,7 @@ public override void _UnhandledInput(InputEvent @event)
     if (_state == GameState.Waiting)
     {
         _state = GameState.Playing;
+        _tractor.SetPhysicsProcess(true);
         StartNextNight();
     }
     else if (_state == GameState.GameOver)
@@ -1227,6 +1231,7 @@ private void ShowMessage(string title, string text)
 }
 ```
 
+- **A `SetPhysicsProcess(false)`** a `_Ready` végén leállítja a traktort. Enélkül már az üzenet mögött is lőhetne, és elpazarolná a szalmát. Az Enter indítja el.
 - **A `StartNextNight`** kiírja, hányadik éjszaka jön, vár két másodpercet, aztán hívja a rajt. Az `await` miatt ezt sorban, egy metódusban lehet leírni. A `CreateTimer` egyszer használatos óra, node sem kell hozzá.
 - **Az `OnTractorHit`** elején már nem kell megnézni, van-e még tehén. Ha elfogytak, a játék véget ért, és többé nem jön találat.
 - **Az `EndGame`** a levegőben lévő lövéseket is törli. Különben egy eltévedt kukorica a játék vége után is lelőhetné az utolsó űrlényt, és elindulna a következő éjszaka.
@@ -1432,7 +1437,7 @@ A többit írd meg egyedül, és hasonlítsd össze a mintaprojekttel.
 1. Állítsd a **Max Corn** értékét `1`-re, aztán `10`-re. Melyikkel jobb játszani, és miért?
 2. Rajzolj másik bálát a `Shape` tömbbe. Lehet hosszabb is, csak minden `#` egy csomó.
 3. Kapcsold be a `beam.tscn` maszkjában a 2-es réteget is, és nézd egy darabig, lövés nélkül. Mi történik az űrlényekkel, és miért? Utána kapcsold vissza.
-4. Vedd ki a `TakeHit` metódusból a `RemoveFromGroup` sort, és lődd le az összes űrlényt. Hol áll meg a játék, és miért?
+4. Vedd ki a `TakeHit` metódusból a `RemoveFromGroup` sort, és lődd le az összes űrlényt. Melyik metódusban jön a hiba, és miért nem jön új éjszaka?
 5. Rajzolj egy negyedik fajtát, akár csak egy átszínezett csészealjat, és tedd be a **Rows** listába. Kell hozzá új kód?
 6. A tehenek most némán legelnek. Fél percenként bőgjön egyet valamelyik, és a kép közben ugorjon egy kicsit. Kell hozzá egy `Timer` és egy `Tween`.
 
@@ -1456,7 +1461,7 @@ A többit írd meg egyedül, és hasonlítsd össze a mintaprojekttel.
 | Néha nem lehet lőni. | A `beam.tscn` is a `corn` csoportban van. | A **Groups** fülön vedd ki belőle. |
 | `NullReferenceException` az `Invader` `_Ready` metódusában | A `Kind` üres. | Az `invader.Kind = kind;` az `AddChild` előtt legyen, és a **Rows** listában ne maradjon üres elem. |
 | `IndexOutOfRangeException` az `Invader` `_Ready` metódusában | Az egyik `.tres` fájlban üres a **Frames**. | Két kép mindháromba. |
-| `InvalidOperationException: Sequence contains no elements` | A raj üresen is lép tovább. | Kell a `Halt()` az `OnInvaderShotDown` metódusba, és a `RemoveFromGroup` a `TakeHit` metódusba. |
+| `InvalidOperationException: Sequence contains no elements` a `Step`, vagy `ArgumentOutOfRangeException` a `Fire` metódusban, újra és újra | A raj üresen is lép és lő tovább. | Kell a `Halt()` az `OnInvaderShotDown` metódusba, és a `RemoveFromGroup` a `TakeHit` metódusba. |
 | Nem jelenik meg egyetlen űrlény sem. | Üres a **Rows**, vagy a 6.12. pont után senki sem hívja az `Arrive` metódust. | Öt elem a **Rows** listába, `_fleet.Arrive(_night);` a `StartNextNight` metódusba. |
 | A pattogatott kukorica nem látszik. | Nincs `Emitting = true`, vagy üres a **Texture**. | Nézd meg a `Pop` végét és a `popcorn.tscn` beállításait. |
 | A rajzok elmosódottak. | A **Default Texture Filter** még **Linear**. | **Nearest**, a 6.2. pont 4. lépése. |
