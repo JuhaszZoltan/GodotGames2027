@@ -99,7 +99,9 @@ def export(folder, version, work):
     shutil.copy(GAMES_DIR / f"{icon}.svg", project / "icon.svg")
     settings = project / "project.godot"
     text = settings.read_text(encoding="utf-8")
-    settings.write_text(re.sub(r'config/name=".*"', f'config/name="{title}"', text), encoding="utf-8", newline="\n")
+    # A képfrissítést a V-Sync köti a monitorhoz. Ha a videokártya meghajtója kikapcsolja, a felső korlát akkor is véd.
+    text = re.sub(r'config/name=".*"', f'config/name="{title}"\nrun/max_fps=240', text)
+    settings.write_text(text, encoding="utf-8", newline="\n")
     (project / "export_presets.cfg").write_text(PRESET.format(version=version, title=title), encoding="utf-8")
 
     code, log = run("dotnet", "build", "-v", "q", cwd=project)
