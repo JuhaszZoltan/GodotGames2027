@@ -12,7 +12,7 @@ A kiadás oldaláról letölthető:
 
 - részenként egy PDF (`GodotGamesNotes…`),
 - a játékok Godot-projektjei egy zipben (`GodotGamesFiles…`),
-- és ha csak játszanál, minden játék Windowson indítható változata (`…-win-x64.zip`). Csomagold ki, és indítsd el az `.exe` fájlt, telepíteni nem kell. Digitális aláírása nincs, ezért a Windows az első indításkor rákérdez: **További információ > Futtatás mindenképpen**.
+- és ha csak játszanál, minden játék Windowson indítható változata (`…-win-x64.zip`). A Ködhágó fejezetei egyetlen játékban vannak. Csomagold ki, és indítsd el az `.exe` fájlt, telepíteni nem kell. Digitális aláírása nincs, ezért a Windows az első indításkor rákérdez: **További információ > Futtatás mindenképpen**.
 
 A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 

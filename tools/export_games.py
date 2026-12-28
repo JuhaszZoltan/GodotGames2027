@@ -2,6 +2,7 @@
 Használat: GODOT=<a Godot .NET-es változata> python3 tools/export_games.py <verzió> [játék...]
 Kell hozzá az export template (Editor > Manage Export Templates…). A projektek a legutóbbi commitból készülnek."""
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -13,14 +14,14 @@ GAMES_DIR = ROOT / "tools/games"
 GODOT = os.environ.get("GODOT", "godot")
 
 # mappa: (a program neve, cím, irányítás)
+# A Ködhágóból csak a legújabb rész kell: abban az előzőek is benne vannak.
 GAMES = {
-    "MISTY-PASS/misty-pass": ("MistyPass", "A Ködhágó", "Egér: kattints a választásodra."),
+    "MISTY-PASS-2/misty-pass-2": ("MistyPass", "A Ködhágó", "Egér: kattints a választásodra."),
     "PONG/pong": ("Pong", "Pong", "Szóköz: adogatás. Bal ütő: W és S, jobb ütő: fel és le nyíl.\r\n"
                   "Amelyik ütőhöz senki sem nyúl, azt a gép mozgatja."),
     "FLAPPY/flappy": ("Flappy", "Flappy", "Szóköz vagy kattintás: szárnycsapás."),
     "SNAKE/snake": ("Snake", "Snake", "Nyilak vagy WASD: fordulás. Szóköz: indítás, szünet, folytatás.\r\n"
                     "Indítás előtt és szünetben a nyilakkal kinézetet választasz."),
-    "MISTY-PASS-2/misty-pass-2": ("MistyPass2", "A Ködhágó 2.", "Egér: kattints a választásodra."),
 }
 
 SRD = ("Szabályok: This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the "
@@ -84,8 +85,12 @@ def export(folder, version, work):
     archive = work / name / "source.tar"
     subprocess.run(["git", "archive", "-o", archive, f"HEAD:{folder}"], cwd=ROOT, check=True)
     shutil.unpack_archive(archive, project, filter="data")
-    # az .exe ikonja a játéké, nem a Godoté
-    shutil.copy(GAMES_DIR / f"{folder.split('/')[1]}.svg", project / "icon.svg")
+    # az .exe ikonja és az ablak címe a játéké (a folytatások sorszáma nélkül)
+    icon = re.sub(r"-\d+$", "", folder.split("/")[1])
+    shutil.copy(GAMES_DIR / f"{icon}.svg", project / "icon.svg")
+    settings = project / "project.godot"
+    text = settings.read_text(encoding="utf-8")
+    settings.write_text(re.sub(r'config/name=".*"', f'config/name="{title}"', text), encoding="utf-8", newline="\n")
     (project / "export_presets.cfg").write_text(PRESET.format(version=version, title=title), encoding="utf-8")
 
     code, log = run("dotnet", "build", "-v", "q", cwd=project)
@@ -100,7 +105,7 @@ def export(folder, version, work):
     for font_license in project.glob("fonts/OFL.txt"):
         shutil.copy(font_license, package / "licenses/font-ofl.txt")
     readme = README.format(name=name, title=title, version=version, controls=controls,
-                           srd=SRD if name == "MistyPass2" else "")
+                           srd=SRD if name == "MistyPass" else "")
     (package / "readme.txt").write_text(readme.replace("\r\n", "\n"), encoding="utf-8", newline="\r\n")
     target = ROOT / "release" / f"{name}-v{version}-win-x64"
     shutil.make_archive(str(target), "zip", package)

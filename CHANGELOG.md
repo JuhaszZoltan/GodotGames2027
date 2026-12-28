@@ -14,6 +14,6 @@ Az első kiadás: a jegyzet I. része.
 - 3. Flappy: dongó a ceruzák között (saját jelzések, születő és eltűnő scene-ek, állapotok)
 - 4. Snake: rács, mentés fájlba, cserélhető kinézet
 - 5. A Ködhágó 2.: hős és kocka (kasztok, próbák, licencek, stáblista)
-- Mindegyik mellett ott a kész Godot-projekt (Godot 4.8, .NET 10), és mind az öt játék letölthető Windowson indítható változatban is.
+- Mindegyik mellett ott a kész Godot-projekt (Godot 4.8, .NET 10), és minden játék letölthető Windowson indítható változatban is. A Ködhágó két része egyetlen játék.
 
 [0.5.0]: https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.5.0
