@@ -981,7 +981,7 @@ private static void AddIfUnknown(
 - A `choice.Check?.FailTarget` értéke `null`, ha nincs próba. A kérdőjel nélkül ilyenkor leállna a program.
 - A visszaadott lista is `HashSet` lett. Ha ugyanazt az elgépelt képességet mind a négy kasztnál jelezzük, akkor is csak egyszer kerül bele.
 
-Próbáld ki: írd át az egyik `"erő"` képességet arra, hogy `"ero"`, és indítsd el a játékot. A **Debugger** ablakban ez fogad: `gully: ismeretlen név: ero`.
+Próbáld ki: írd át az egyik `"erő"` képességet arra, hogy `"ero"`, és indítsd el a játékot. A **Debugger** panelen ez fogad: `gully: ismeretlen név: ero`.
 
 ### Ami jár, az jár
 

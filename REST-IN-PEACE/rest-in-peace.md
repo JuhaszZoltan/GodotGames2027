@@ -2366,7 +2366,7 @@ Köd nélkül egy temető csak park. Készíthetnénk hozzá egy képet, amely l
 
 A `Game` scene-ben a `Night` után egy `ColorRect`, a neve `Fog`. A **Position** `0` és `330`, a **Size** `1152` és `318`, a **Mouse > Filter** **Ignore**.
 
-1. Az **Inspector** panelen **CanvasItem > Material > Material**, a lenyílóból **New ShaderMaterial**.
+1. Az **Inspector** ablakban **CanvasItem > Material > Material**, a lenyílóból **New ShaderMaterial**.
 2. Kattints a megjelent anyagra, hogy kinyíljon. A **Shader** mező lenyílójából **New Shader…**
 3. A **Create Shader** ablakban a **Path** legyen `res://fog.gdshader`, a többi maradhat. **Create**.
 4. Alul megnyílik a **Shader Editor**. A tartalma legyen ez:
@@ -2386,7 +2386,7 @@ void fragment() {
 }
 ```
 
-5. **Ctrl+S**. Az **Inspector** panelen megjelent a **Shader Parameters** csoport a három `uniform` adattal.
+5. **Ctrl+S**. Az **Inspector** ablakban megjelent a **Shader Parameters** csoport a három `uniform` adattal.
 6. **Noise**: **New NoiseTexture2D**. Kattints rá, és a belsejében a **Seamless** legyen bekapcsolva, a **Noise** pedig **New FastNoiseLite**.
 7. **Color**: `b8c4f2`. **Speed**: `0.02`.
 
@@ -2403,7 +2403,7 @@ Ez nem C#, hanem a Godot saját shadernyelve, de el lehet olvasni. A `fragment` 
 
 ### Lámpafény
 
-A `battle_screen.tscn` scene-ben a `BattleScreen` első gyereke legyen egy `TextureRect`, a neve `LampLight`: `lamp-light.svg`, **Ignore Size**, a **Position** `-16` és `30`, a **Size** `440` és `440`, a **Pivot Offset** `220` és `220`, a **Mouse > Filter** **Ignore**. Ha nem látod, a gyökér szeme van becsukva a **Scene** panelen, szerkesztés közben kinyithatod.
+A `battle_screen.tscn` scene-ben a `BattleScreen` első gyereke legyen egy `TextureRect`, a neve `LampLight`: `lamp-light.svg`, **Ignore Size**, a **Position** `-16` és `30`, a **Size** `440` és `440`, a **Pivot Offset** `220` és `220`, a **Mouse > Filter** **Ignore**. Ha nem látod, a gyökér szeme van becsukva a **Scene** ablakban, szerkesztés közben kinyithatod.
 
 A **Material** itt **New CanvasItemMaterial**, a belsejében a **Blend Mode** **Add**. A **Mix** rátenné a sárga foltot a képre, mint egy matricát. Az **Add** *hozzáadja* a színét ahhoz, ami alatta van, és a fény pont ezt csinálja.
 

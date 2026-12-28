@@ -345,7 +345,7 @@ A denevérek szintje, 1. barlang
 ####################...####
 ```
 
-A tiednek pontosan ugyanilyennek kell lennie, hiszen a vakondod ugyanazt a számot kapta. Az **Inspector** panelen írd át a **Seed** értékét kettőre, és egészen más barlangot kapsz. Az 1.-höz bármikor visszatérhetsz.
+A tiednek pontosan ugyanilyennek kell lennie, hiszen a vakondod ugyanazt a számot kapta. Az **Inspector** ablakban írd át a **Seed** értékét kettőre, és egészen más barlangot kapsz. Az 1.-höz bármikor visszatérhetsz.
 
 ## 14.4. Mindenhová el lehet jutni?
 
@@ -1952,7 +1952,7 @@ public partial class Balance : Node
 
 A robot nem csal: a `ChooseGoal` csak olyasmiről dönt, amit a hős már látott. Ha gyenge, és tudja, hol a forrás, odamegy. Ha látta a ládát, kinyitja. Egyébként a legközelebbi mező felé tart, amelyet még nem ismer. Azt viszont, hogy egy szörnyet meg is lehetne kerülni, nem tudja.
 
-Nyisd meg a `balance.tscn` scene-t, és **F6**. Legyen fél perc türelmed, a robot ezerhatszor mászik le:
+Nyisd meg a `balance.tscn` scene-t, és **F6**. Legyen fél perc türelmed, a robot ezerhatszázszor mászik le:
 
 ```text
 bats, Varázsló: 100%, 75 lépés, a végén 85% életerő
@@ -2037,7 +2037,7 @@ Töröld a `save.json` fájlt, és kezdd el a könyvet az elején, a fogadó abl
 | Semmi sem mozdul. Az Output szerint `The InputMap action "move_up" doesn't exist.` | Hiányzik vagy el van írva egy művelet. | **Project Settings > Input Map**, a négy név betűre egyezzen. |
 | A köd fél mezővel odébb tisztul ki, mint ahol állsz. | A `Mist` **Centered** beállítása bekapcsolva maradt. | Kapcsold ki. |
 | A köd szép, de mozdulatlan. | Üres a **Noise**, vagy a **Speed** nulla. | **NoiseTexture2D**, benne **FastNoiseLite**, a **Speed** `0.02`. |
-| `NullReferenceException` a `CaveScreen.AddToken` metódusban. | Üres a **Token Scene** mező. | `cave_screen.tscn`, a gyökér **Inspector** panelje. |
+| `NullReferenceException` a `CaveScreen.AddToken` metódusban. | Üres a **Token Scene** mező. | `cave_screen.tscn`, a gyökér node, **Inspector**. |
 | `NullReferenceException` a `CaveScreen.Fight` metódusban. | Üres a **Battle** mező. | A `game.tscn` scene-ben kell kitölteni, nem a `cave_screen.tscn` fájlban. |
 | Harc közben is a barlang látszik. | A **Z Index** a csata elé emeli. | `Hide();` a harc elé, `Show();` utána. |
 | Nincs **Folytatod** gomb. | A `save.json` rossz mappában van, vagy elgépeltél benne egy nevet. | **Open User Data Folder**, és nézd meg az Output figyelmeztetését. |
@@ -2059,4 +2059,4 @@ Töröld a `save.json` fájlt, és kezdd el a könyvet az elején, a fogadó abl
 - [CanvasItem shaders](https://docs.godotengine.org/en/4.8/tutorials/shaders/shader_reference/canvas_item_shader.html): ha a köd még mindig tetszik
 - [SRD 5.2.1](https://www.dndbeyond.com/srd): a szabálykönyv, amelyből a hős és a harc származik
 
-Ez volt az utolsó fejezet. Tizennégy projekt van a gépeden, és mindegyiket meg tudod változtatni. A vakondnak három évig nem volt papírja. Neked van.
+Ez volt az utolsó fejezet. Tizenöt projekt van a gépeden, és mindegyiket meg tudod változtatni. A vakondnak három évig nem volt papírja. Neked van.

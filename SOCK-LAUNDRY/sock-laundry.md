@@ -11,7 +11,7 @@ A szabály egy mondat, a program mégis tele van kérdésekkel. Hogyan találjuk
 **C#-elemek, amelyek előkerülnek:**
 
 - [kétdimenziós tömb: `Sock[,]`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/arrays)
-- [indexer: `board[hely]`](https://learn.microsoft.com/dotnet/csharp/programming-guide/indexers/)
+- [indexelő (*indexer*): `board[hely]`](https://learn.microsoft.com/dotnet/csharp/programming-guide/indexers/)
 - [`record struct`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record)
 - [két érték cseréje: `(a, b) = (b, a)`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/value-tuples)
 - [minták: `is { Count: > 0 } lines`](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/patterns)
@@ -144,7 +144,7 @@ public class Board
 ```
 
 - **A `Sock[,]`** kétdimenziós tömb: egyetlen tömb két indexszel, `[oszlop, sor]`. A `Sock` osztály, ezért a tömb eleinte 56 darab `null`.
-- **Az indexer** (`this[Vector2I place]`) miatt írhatjuk azt, hogy `board[hely]`. Kívülről csak olvasni lehet, mert a `set` `private`. A dobba csak a dob nyúlhat bele.
+- **Az indexelő** (`this[Vector2I place]`) miatt írhatjuk azt, hogy `board[hely]`. Kívülről csak olvasni lehet, mert a `set` `private`. A dobba csak a dob nyúlhat bele.
 - **A `Places`** az összes hely, egyetlen listában. A `from … from … select` két egymásba ágyazott ciklus, csak rövidebb. Ezután egy `foreach` elég mindenhez, ami az egész dobot átnézi.
 - **A `random` paraméter.** A `Board` nem készít magának véletlenszám-generátort, hanem kap egyet. Mindjárt kiderül, miért jó ez.
 

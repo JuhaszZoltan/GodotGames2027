@@ -9,7 +9,7 @@ Az aknakereső szabályai ezek, csak robbanás nincs benne. A Windowsos változa
 **C#-elemek, amelyek előkerülnek:**
 
 - [kétdimenziós tömb](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/arrays)
-- [`record`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record) és [elsődleges konstruktor](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors)
+- [`record`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record) és [primary constructor (elsődleges konstruktor)](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors#primary-constructors)
 - [`enum`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/enum)
 - [`Dictionary`](https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/collections)
 - [LINQ: `Where`, `Except`, `Take`, `All`, `Count`](https://learn.microsoft.com/dotnet/csharp/linq/get-started/introduction-to-linq-queries)

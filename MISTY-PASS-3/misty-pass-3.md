@@ -4,7 +4,7 @@
 
 ![A főnök nem örül](img/boss-fight.png)
 
-Ez a fejezet befejezi a történetet. Harcolni fogsz, szintet lépsz, kifosztasz egy ládát, amelyhez semmi közöd, és kiderül, honnan jött a köd. Ugyanaz a projekt megy tovább, amelyet az 1. fejezetben kezdtél, és ugyanaz a szabálykönyv, amelyet az 5.-ben választottunk.
+Ez a fejezet végigviszi a sárkánykölyök történetét. Harcolni fogsz, szintet lépsz, kifosztasz egy ládát, amelyhez semmi közöd, és kiderül, honnan jött a köd. Ugyanaz a projekt megy tovább, amelyet az 1. fejezetben kezdtél, és ugyanaz a szabálykönyv, amelyet az 5.-ben választottunk.
 
 A programozónak is jut új feladat. Honnan tudod, hogy a főnök nem túl erős? Játszhatnál ellene húszszor, és akkor lenne egy megérzésed. Mi inkább lejátszatunk tízezer harcot a géppel, egy pillanat alatt.
 

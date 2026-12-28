@@ -1246,7 +1246,7 @@ Futtasd! Indíts egy játékot, gyűjts pár almát, állítsd meg a tábla szé
 1. Hangold a sebességet: mi történik, ha a **Speed Up** `0.01`? És ha `0`?
 2. Legyen kisebb a tábla: 20 × 10 mező, 54 képpontos mezőkkel. Hány számot kell átírnod? (Hármat. Az alma képe magától nő, mert a `GetCellRect` adja a méretét. A szemeké viszont nem: melyik számok miatt? A kacsák is kicsik maradnak, mert a `DrawDuck` a képet a saját méretében rajzolja. Cseréld benne a `DrawTexture` hívást `DrawTextureRect`-re.)
 3. Tedd átjárhatóvá a falat: aki jobbra kimegy, bal oldalt jöjjön vissza. A `head` kiszámítása után kell egy sor, és a [`%` operátor](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators) segít. Vigyázz, C#-ban a `-1 % 30` értéke `-1`, nem `29`. A `Mathf.PosMod` épp erre való. Utána két meglepetés vár: a kígyó átéréskor egy egész sornyi csíkká nyúlik, mert a `Merge` a tábla két szélét is összeköti, a kacsák közül pedig az egyik hátrafelé néz. Mindkettőn ugyanaz a kérdés segít: szomszédos-e a két mező?
-4. Írd bele a `save.json` fájlba, hogy `alma`, és indítsd el a játékot. Mit látsz a **Debugger** ablakban?
+4. Írd bele a `save.json` fájlba, hogy `alma`, és indítsd el a játékot. Mit látsz a **Debugger** panelen?
 5. A mentésbe kerüljön be az is, hány játszmát játszottál. Hová kell ehhez új tulajdonság, és hol nő eggyel?
 6. Készíts egy harmadik skint, például éjszakait, sötét háttérrel és világos kígyóval. Egyetlen sor kód sem kell hozzá.
 

@@ -81,7 +81,7 @@ Az **Y Sort** a gyerekeket az `y` értékük szerint rajzolja ki. Akinek lejjebb
 
 ### Az út
 
-A buszt és a spájzt már látod. A kettőt egy út köti össze. A `Village` alá, a `Decorations` után egy `Path2D`, a neve `Road`, és ezen is kapcsold be az **Y Sort Enabled** mezőt. Az **Inspector** panelen már van benne egy üres `Curve2D`.
+A buszt és a spájzt már látod. A kettőt egy út köti össze. A `Village` alá, a `Decorations` után egy `Path2D`, a neve `Road`, és ezen is kapcsold be az **Y Sort Enabled** mezőt. Az **Inspector** ablakban már van benne egy üres `Curve2D`.
 
 A nézet fölött új gombok jelentek meg. Válaszd az **Add Point (in empty space)** eszközt, és kattints hétszer: a busztól a spájzig, hullámvonalban. Az út egyelőre szögletes, mint egy félig összecsukott colstok. Vissza a **Select Points** eszközhöz, aztán tartsd nyomva a **Shift**et, és húzd el valamelyik pontot. A pont a helyén marad, de két fogantyú nő belőle, és az út kikerekedik.
 
