@@ -10,6 +10,7 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintájá
 - 7. Aknakereső: Pszt, alszanak! (a szabályok külön osztályban, rekurzió, rács a felületen, az első egységtesztek)
 - 8. Túlélő aréna: Csonkig égve (fény és sötétség, a játék megállítása, fegyverek és fejlesztések, örökölt scene, főellenség)
 - 9. Sokoban: Elgurult a tojás! (csempék, pályák szövegfájlból, visszavonás, autoload, tizenkét pálya)
+- 10. A Ködhágó 3.: harc, zsákmány, mentés (karakterlap, harc `await`-tel, az egyensúly mérése tízezer harccal, szintlépés, könyvjelző)
 
 ### Pontosítva
 

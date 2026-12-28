@@ -30,7 +30,7 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 | 7 | [Aknakereső: Pszt, alszanak!](SLEEPING-HEDGEHOGS/sleeping-hedgehogs.md) | `SLEEPING-HEDGEHOGS` | kész |
 | 8 | [Túlélő aréna: Csonkig égve](LAST-CANDLE/last-candle.md) | `LAST-CANDLE` | kész |
 | 9 | [Sokoban: Elgurult a tojás!](RUNAWAY-EGGS/runaway-eggs.md) | `RUNAWAY-EGGS` | kész |
-| 10 | A Ködhágó 3.: harc és zsákmány | | terv |
+| 10 | [A Ködhágó 3.: harc, zsákmány, mentés](MISTY-PASS-3/misty-pass-3.md) | `MISTY-PASS-3` | kész |
 | | **III. Nagyobb falatok** | | |
 | 11 | Match-3 | | terv |
 | 12 | Tower defense | | terv |
@@ -40,7 +40,7 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 ## Felhasznált anyagok
 
 - **`icon.svg`** (minden projektben): a Godot Engine logója, © 2017 Andrea Calabró, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **EB Garamond** (`MISTY-PASS`, `MISTY-PASS-2`): betűtípus, © 2017 The EB Garamond Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
+- **EB Garamond** (`MISTY-PASS`, `MISTY-PASS-2`, `MISTY-PASS-3`): betűtípus, © 2017 The EB Garamond Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Press Start 2P** (`PONG`): betűtípus, © 2012 The Press Start 2P Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Titan One** (`FLAPPY`): betűtípus, © 2011 Rodrigo Fuenzalida, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Jersey 10** (`SNAKE`): betűtípus, © 2023 The Soft Type Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
@@ -48,7 +48,7 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 - **Mali** (`SLEEPING-HEDGEHOGS`): betűtípus, © 2018 The Mali Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Grenze Gotisch** (`LAST-CANDLE`): betűtípus, © 2020 The Grenze Gotisch Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Grandstander** (`RUNAWAY-EGGS`): betűtípus, © 2020 The Grandstander Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
-- **SRD 5.2.1** (`MISTY-PASS-2`): a kasztok, a képességek és a próbák szabályai, egyszerűsítve és magyarra fordítva. This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+- **SRD 5.2.1** (`MISTY-PASS-2`, `MISTY-PASS-3`): a kasztok, a képességek, a próbák és a harc szabályai, egyszerűsítve és magyarra fordítva. This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
 - Minden más rajz, hang és szöveg (a Ködhágó története és jelenetképei, a többi játék rajzai és hangjai) ehhez a jegyzethez készült. Az aknakereső záró dallama Johannes Brahms bölcsődala (1868), közkincs.
 
 ## A PDF elkészítése

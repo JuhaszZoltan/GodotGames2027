@@ -16,7 +16,7 @@ GODOT = os.environ.get("GODOT", "godot")
 # mappa: (a program neve, cím, irányítás)
 # A Ködhágóból csak a legújabb rész kell: abban az előzőek is benne vannak.
 GAMES = {
-    "MISTY-PASS-2/misty-pass-2": ("MistyPass", "A Ködhágó", "Egér: kattints a választásodra."),
+    "MISTY-PASS-3/misty-pass-3": ("MistyPass", "A Ködhágó", "Egér: kattints a választásodra."),
     "PONG/pong": ("Pong", "Pong", "Szóköz: adogatás. Bal ütő: W és S, jobb ütő: fel és le nyíl.\r\n"
                   "Amelyik ütőhöz senki sem nyúl, azt a gép mozgatja."),
     "FLAPPY/flappy": ("Flappy", "Flappy", "Szóköz vagy kattintás: szárnycsapás."),

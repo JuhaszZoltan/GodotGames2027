@@ -1,0 +1,19 @@
+{
+  "minion": {
+    "name": "Kis goblin",
+    "image": "goblin",
+    "sheet": { "hitPoints": 7, "armor": 12, "moves": [{ "name": "fakanál", "bonus": 4, "damage": "1d4+2" }] }
+  },
+
+  "guard": {
+    "name": "Az őr",
+    "image": "guard",
+    "sheet": { "hitPoints": 22, "armor": 14, "moves": [{ "name": "merőkanál", "bonus": 4, "damage": "1d6+2" }] }
+  },
+
+  "boss": {
+    "name": "A főnök",
+    "image": "boss",
+    "sheet": { "hitPoints": 36, "armor": 15, "moves": [{ "name": "bárd", "bonus": 4, "damage": "1d4+2", "attacks": 2 }] }
+  }
+}

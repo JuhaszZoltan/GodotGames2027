@@ -1,0 +1,17 @@
+{
+  "repedt üveggömb": { "className": "wizard", "bonuses": { "támadás": 1 } },
+  "csillagos süveg": { "className": "wizard", "bonuses": { "páncél": 1 } },
+  "teli jegyzetfüzet": { "className": "wizard", "bonuses": { "intelligencia": 4 } },
+
+  "ezüstözött tőr": { "className": "rogue", "bonuses": { "támadás": 1 } },
+  "puha talpú csizma": { "className": "rogue", "bonuses": { "páncél": 1 } },
+  "tolvajszerszám": { "className": "rogue", "bonuses": { "ügyesség": 4 } },
+
+  "fenőkő": { "className": "fighter", "bonuses": { "támadás": 1 } },
+  "bélelt sisak": { "className": "fighter", "bonuses": { "páncél": 1 } },
+  "nagymama sálja": { "className": "fighter", "bonuses": { "életerő": 5 } },
+
+  "harangkötél": { "className": "cleric", "bonuses": { "támadás": 1 } },
+  "hímzett palást": { "className": "cleric", "bonuses": { "páncél": 1 } },
+  "sosem hűlő tea": { "className": "cleric", "bonuses": { "életerő": 5 } }
+}

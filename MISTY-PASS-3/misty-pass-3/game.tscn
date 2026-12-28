@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://nxgd6j8p7jpw"]
+
+[ext_resource type="FontFile" uid="uid://b5sofnt6tlewq" path="res://fonts/EBGaramond.ttf" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://b860cfmnprtjg" path="res://Game.cs" id="2_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://dnbd17o0rtkes" path="res://images/pass.svg" id="2_feb5d"]
+[ext_resource type="PackedScene" uid="uid://c4kp4xuf6uwsb" path="res://die.tscn" id="9"]
+[ext_resource type="Script" uid="uid://choyxqa1pulor" path="res://ChoiceList.cs" id="10"]
+[ext_resource type="PackedScene" uid="uid://dcuvdv5p4o8bf" path="res://battle.tscn" id="11"]
+[ext_resource type="AudioStream" uid="uid://ci1q5tbbb3arm" path="res://sounds/level-up.wav" id="12"]
+
+[sub_resource type="Theme" id="Theme_poiea"]
+default_font = ExtResource("1_e2o6t")
+default_font_size = 24
+
+[node name="Game" type="Control" unique_id=364968039]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_poiea")
+script = ExtResource("2_fc0e3")
+
+[node name="Background" type="ColorRect" parent="." unique_id=864967051]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06666667, 0.08235294, 0.12156863, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1932635233]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Columns" type="HBoxContainer" parent="Margin" unique_id=175874678]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Illustration" type="TextureRect" parent="Margin/Columns" unique_id=1682393951]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+texture = ExtResource("2_feb5d")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Die" parent="Margin/Columns/Illustration" unique_id=511830450 instance=ExtResource("9")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -200.0
+offset_right = 80.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextColumn" type="VBoxContainer" parent="Margin/Columns" unique_id=693514936]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Margin/Columns/TextColumn" unique_id=630696724]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "Cím"
+
+[node name="PageLabel" type="Label" parent="Margin/Columns/TextColumn" unique_id=1239744389]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Ide kerül az oldal szövege. Ez a sor szándékosan hosszabb, hogy lásd a tördelést."
+autowrap_mode = 3
+visible_characters_behavior = 1
+
+[node name="HeroLabel" type="Label" parent="Margin/Columns/TextColumn" unique_id=1457585013]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.8117647, 0.6039216, 1)
+theme_override_font_sizes/font_size = 18
+text = "A hős"
+autowrap_mode = 3
+
+[node name="ItemsLabel" type="Label" parent="Margin/Columns/TextColumn" unique_id=892422527]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6039216, 0.6392157, 0.70980394, 1)
+theme_override_font_sizes/font_size = 18
+text = "Nálad van: semmi"
+autowrap_mode = 3
+
+[node name="ChoiceList" type="VBoxContainer" parent="Margin/Columns/TextColumn" unique_id=832541660]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("10")
+
+[node name="Battle" parent="." unique_id=447073298 instance=ExtResource("11")]
+layout_mode = 1
+
+[node name="LevelUpSound" type="AudioStreamPlayer" parent="." unique_id=740476640]
+stream = ExtResource("12")
+volume_db = -6.0
