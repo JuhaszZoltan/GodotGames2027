@@ -15,6 +15,7 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintájá
 - 12. Tower defense: Egyél még! (út görbéből, menetrend szerint érkező vendégek, célzási szabályok, területre ható étel, építés rácsra, szintek, játéksebesség)
 - 13. Pakliépítős: Nyugodj már békében! (a szabályok node nélkül, közös ősből származó hatások JSON-ból, kártyahúzás, térkép, shader, ezernyi próbajáték másodpercek alatt)
 - 14. A Ködhágó 4.: a barlang mélye (generált barlang magból, távolságok szélességi kereséssel, látóvonal, köd egyetlen kis képből, ébredő szörnyek, egy robot ezernyi barlangban, és a történet vége)
+- A. függelék: Exportálás, .exe a barátaidnak (export template, preset, ami kimaradhat, licencek a játék mellé, mentés és napló helye)
 
 ### Pontosítva
 

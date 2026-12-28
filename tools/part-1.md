@@ -35,7 +35,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 
 {{chapters}}
 
-**Ez az I. rész.** A II. részben nagyobb falatok jönnek: Space Invaders, aknakereső, túlélő aréna és Sokoban. A III. részben match-3, tower defense és pakliépítős. És persze mindkettőben folytatódik a Ködhágó.
+**Ez az I. rész.** A II. részben nagyobb falatok jönnek: Space Invaders, aknakereső, túlélő aréna és Sokoban. A III. részben match-3, tower defense és pakliépítős. És persze mindkettőben folytatódik a Ködhágó. A függelék megmutatja, hogyan lesz a játékodból elküldhető `.exe`.
 
 **A kész projektek.** Minden játék kész Godot-projektje letölthető, a képekkel, a betűtípusokkal és a hangokkal együtt: **GodotGamesFiles2027** néven, a [legfrissebb kiadás](https://github.com/JuhaszZoltan/GodotGames2027/releases/latest) oldaláról. A fejezetekben ezt hívjuk mintaprojektnek. Csomagold ki, és a Godot Project Managerében az **Import** gombbal nyisd meg a játék mappájában lévő `project.godot` fájlt.
 

@@ -2079,5 +2079,6 @@ Töröld a `save.json` fájlt, és kezdd el a könyvet az elején, a fogadó abl
 - [AStarGrid2D](https://docs.godotengine.org/en/4.8/classes/class_astargrid2d.html): a Godot saját útkeresője, ha egyszer nagyobb lesz a barlang
 - [CanvasItem shaders](https://docs.godotengine.org/en/4.8/tutorials/shaders/shader_reference/canvas_item_shader.html): ha a köd még mindig tetszik
 - [SRD 5.2.1](https://www.dndbeyond.com/srd): a szabálykönyv, amelyből a hős és a harc származik
+- [A. függelék](../SHARE-YOUR-GAME/share-your-game.md): így lesz bármelyik játékodból elküldhető `.exe`
 
 Ez volt az utolsó fejezet. Tizenöt projekt van a gépeden, és mindegyiket meg tudod változtatni. A vakondnak három évig nem volt papírja. Neked van.

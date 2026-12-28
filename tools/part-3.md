@@ -35,7 +35,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 
 {{chapters}}
 
-**Ez a III. rész, az utolsó.** Három nagyobb játék és a Ködhágó vége. A 14. fejezet a 10. fejezet projektjéből indul; ha a tiéd nincs meg, a mintaprojektek között ott van.
+**Ez a III. rész, az utolsó.** Három nagyobb játék és a Ködhágó vége. A 14. fejezet a 10. fejezet projektjéből indul; ha a tiéd nincs meg, a mintaprojektek között ott van. Azt, hogy hogyan lesz a játékodból elküldhető `.exe`, az I. rész függeléke mutatja meg.
 
 **A kész projektek.** Minden játék kész Godot-projektje letölthető, a képekkel, a betűtípusokkal és a hangokkal együtt: **GodotGamesFiles2027** néven, a [legfrissebb kiadás](https://github.com/JuhaszZoltan/GodotGames2027/releases/latest) oldaláról. A fejezetekben ezt hívjuk mintaprojektnek. Csomagold ki, és a Godot Project Managerében az **Import** gombbal nyisd meg a játék mappájában lévő `project.godot` fájlt.
 

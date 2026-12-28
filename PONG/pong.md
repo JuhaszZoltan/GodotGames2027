@@ -653,4 +653,5 @@ A gép a labda magasságát követi, ennél egyszerűbb ellenfél nincs. A tök�
 - [Physics introduction](https://docs.godotengine.org/en/4.8/tutorials/physics/physics_introduction.html): a fizikai testek fajtái
 - [Input examples](https://docs.godotengine.org/en/4.8/tutorials/inputs/input_examples.html): billentyűzet, egér, kontroller
 - [Custom drawing in 2D](https://docs.godotengine.org/en/4.8/tutorials/2d/custom_drawing_in_2d.html): a `_Draw` lehetőségei
+- Meg is mutatnád valakinek? A [függelékben](../SHARE-YOUR-GAME/share-your-game.md) épp ebből a játékból készül elküldhető `.exe`.
 - A következő fejezet: **3. Flappy**. Gravitáció, egyetlen gomb és végtelen sok ceruza.

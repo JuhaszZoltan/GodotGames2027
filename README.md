@@ -36,6 +36,8 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 | 12 | [Tower defense: Egyél még!](EAT-SOME-MORE/eat-some-more.md) | `EAT-SOME-MORE` | kész |
 | 13 | [Pakliépítős: Nyugodj már békében!](REST-IN-PEACE/rest-in-peace.md) | `REST-IN-PEACE` | kész |
 | 14 | [A Ködhágó 4.: a barlang mélye](MISTY-PASS-4/misty-pass-4.md) | `MISTY-PASS-4` | kész |
+| | **Függelék** | | |
+| A | [Exportálás: .exe a barátaidnak](SHARE-YOUR-GAME/share-your-game.md) | `SHARE-YOUR-GAME` | kész |
 
 ## Felhasznált anyagok
 

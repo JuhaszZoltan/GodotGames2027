@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GAMES_DIR = ROOT / "tools/games"
+LICENSES_DIR = ROOT / "SHARE-YOUR-GAME/licenses"
 GODOT = os.environ.get("GODOT", "godot")
 
 # mappa: (a program neve, cím, irányítás)
@@ -111,7 +112,7 @@ def export(folder, version, work):
     if code != 0 or not (package / f"{name}.exe").exists():
         sys.exit(f"{name}: sikertelen export\n{log}")
 
-    shutil.copytree(GAMES_DIR / "licenses", package / "licenses")
+    shutil.copytree(LICENSES_DIR, package / "licenses")
     shutil.copy(project / "LICENSE-CODE", package / "licenses")
     for font_license in project.glob("fonts/OFL*.txt"):
         shutil.copy(font_license, package / f"licenses/font-{font_license.name.lower()}")

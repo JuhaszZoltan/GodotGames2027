@@ -6,7 +6,8 @@ from pathlib import Path
 
 PARTS = {
     "1": ["FIRST-STEPS/first-steps.md", "MISTY-PASS/misty-pass.md", "PONG/pong.md",
-          "FLAPPY/flappy.md", "SNAKE/snake.md", "MISTY-PASS-2/misty-pass-2.md"],
+          "FLAPPY/flappy.md", "SNAKE/snake.md", "MISTY-PASS-2/misty-pass-2.md",
+          "SHARE-YOUR-GAME/share-your-game.md"],
     "2": ["COW-INVADERS/cow-invaders.md", "SLEEPING-HEDGEHOGS/sleeping-hedgehogs.md",
           "LAST-CANDLE/last-candle.md", "RUNAWAY-EGGS/runaway-eggs.md", "MISTY-PASS-3/misty-pass-3.md"],
     "3": ["SOCK-LAUNDRY/sock-laundry.md", "EAT-SOME-MORE/eat-some-more.md",
@@ -43,7 +44,7 @@ chapters, rows = [], []
 for path in PARTS[part]:
     text = (ROOT / path).read_text(encoding="utf-8").strip()
     folder = path.split("/")[0]
-    number, title = re.match(r"# (\d+)\. (.*)", text).groups()
+    number, title = re.match(r"# (\d+|[A-Z])\. (.*)", text).groups()
     text = re.sub(r"\A(# .*)", rf"\1 {{#ch-{number}}}", text)
     # a képernyőképek vékony keretet kapnak, a két nagy folyamatábra egy teljes oldalt
     text = re.sub(r"(?m)^(!\[.*\]\(img/\S+\.png\))$", r"\1{.shot}", text)
