@@ -1,0 +1,13 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="caves.json" />
+    <None Include="classes.json" />
+    <None Include="enemies.json" />
+    <None Include="items.json" />
+    <None Include="story.json" />
+  </ItemGroup>
+</Project>

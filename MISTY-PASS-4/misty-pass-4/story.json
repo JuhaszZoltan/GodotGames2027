@@ -1,0 +1,564 @@
+{
+  "pass": {
+    "title": "A hágó lábánál",
+    "image": "pass",
+    "text": "Esteledik. A fogadó ablakában gyertya ég, mögötte a hágóút a ködbe vész. A táskádban lepecsételt levél lapul: hajnalra Sólyomvárra kell érnie. Azt mondták, ne kérdezz semmit. Azt is mondták, hogy ne nyisd ki.",
+    "choices": [
+      { "text": "Bemész a fogadóba.", "target": "inn" },
+      { "text": "Nekivágsz az útnak.", "target": "crossroads" },
+      { "text": "Megnézed, kik készítették a könyvet.", "target": "credits" }
+    ]
+  },
+
+  "inn": {
+    "title": "A Három Varjú",
+    "image": "inn",
+    "text": "A fogadós végigmér, és törli tovább a kupát.\n– A hágón át, éjszaka? Lámpás nélkül el se indulj. És ha a hídnál megállítanak, ne alkudozz: fizess.",
+    "choices": [
+      { "text": "Elkéred a falról a lámpást.", "target": "lantern", "gives": "lámpás" },
+      { "text": "Fát vágsz egy ezüstpénzért.", "target": "firewood", "gives": "ezüstpénz" },
+      { "text": "Kilépsz a ködbe.", "target": "crossroads" }
+    ]
+  },
+
+  "lantern": {
+    "title": "A lámpás",
+    "image": "inn",
+    "text": "A fogadós leakasztja a falról, és megtörli az üvegét.\n– Ezt még senki nem hozta vissza – mondja. – Légy te az első.",
+    "choices": [
+      { "text": "Megígéred, és visszaülsz a tűzhöz.", "target": "inn" },
+      { "text": "Kilépsz a ködbe.", "target": "crossroads" }
+    ]
+  },
+
+  "firewood": {
+    "title": "A fásszín",
+    "image": "inn",
+    "text": "Egy óra, két tucat hasáb és három vízhólyag. A fogadós egy ezüstpénzt csúsztat eléd.\n– Vigyázz rá – mondja. – Odafent van, aki többre becsüli, mint te.",
+    "choices": [
+      { "text": "Zsebre teszed, és visszaülsz a tűzhöz.", "target": "inn" },
+      { "text": "Kilépsz a ködbe.", "target": "crossroads" }
+    ]
+  },
+
+  "crossroads": {
+    "title": "Az elágazás",
+    "image": "crossroads",
+    "text": "Az út kettéválik. Balra egy barlang szája sötétlik, jobbról víz zúgását hozza a szél. A köd fölött egy pillanatra fény villan: Sólyomvár tornya. Légvonalban egészen közel van.",
+    "choices": [
+      { "text": "Bemész a barlangba.", "target": "cave", "needs": "lámpás" },
+      { "text": "Elindulsz a víz zúgása felé.", "target": "bridge" },
+      { "text": "Letérsz az útról, toronyiránt.", "target": "lost" },
+      { "text": "Visszafordulsz a fogadóhoz.", "target": "inn" }
+    ]
+  },
+
+  "bridge": {
+    "title": "A híd",
+    "image": "bridge",
+    "text": "A kötélhíd előtt troll ül, és a körmét piszkálja.\n– Egy ezüst – mondja, és fel se néz.",
+    "choices": [
+      { "text": "Fizetsz.", "target": "ledge", "takes": "ezüstpénz" },
+      { "text": "Megpróbálsz elosonni mellette.", "target": "caught" },
+      { "text": "Visszamész az elágazáshoz.", "target": "crossroads" }
+    ]
+  },
+
+  "caught": {
+    "title": "A híd, másodszor",
+    "image": "bridge",
+    "text": "Megreccsen alattad egy deszka. A troll felsóhajt, a gallérodnál fogva felemel, és visszatesz az út közepére.\n– Egy ezüst – mondja.",
+    "choices": [
+      { "text": "Leporolod magad.", "target": "bridge" }
+    ]
+  },
+
+  "cave": {
+    "title": "A barlang",
+    "image": "cave",
+    "text": "A lámpás fényében ezer apró szem csillan: denevérek. A járat túlsó végéről hideg, tiszta levegő jön.",
+    "choices": [
+      { "text": "Letakarod a lámpást, és lábujjhegyen mész tovább.", "target": "ledge" },
+      { "text": "Rájuk kiáltasz, hátha elrepülnek.", "target": "swarm", "takes": "lámpás" }
+    ]
+  },
+
+  "swarm": {
+    "title": "Szárnyak",
+    "image": "swarm",
+    "text": "Elrepülnek. Mind egyszerre, és feléd. Mire kitapogatod a kijáratot, a lámpásod valahol a barlang mélyén hever.",
+    "choices": [
+      { "text": "Visszabotorkálsz az elágazáshoz.", "target": "crossroads" }
+    ]
+  },
+
+  "ledge": {
+    "title": "A szirt",
+    "image": "ledge",
+    "text": "A köd fölé értél. Szemben, szinte karnyújtásnyira, Sólyomvár tornya áll. Köztetek szakadék, fölötte egy kidőlt fenyő.",
+    "choices": [
+      { "text": "Átegyensúlyozol a fenyőn.", "target": "gate" },
+      { "text": "Inkább visszafordulsz.", "target": "crossroads" }
+    ]
+  },
+
+  "gate": {
+    "title": "Sólyomvár kapuja",
+    "image": "gate",
+    "text": "A kapu résnyire nyitva áll, a résben egy öreg mágus, kezében gyertya.\n– Hoztál nekem valamit – mondja. Nem kérdezi.",
+    "choices": [
+      { "text": "Átadod a levelet.", "target": "delivered" },
+      { "text": "Hátrébb lépsz, és feltöröd a pecsétet.", "target": "opened" }
+    ]
+  },
+
+  "delivered": {
+    "title": "A tanítvány",
+    "image": "gate",
+    "text": "A mágus megnézi az ép pecsétet, és elmosolyodik.\n– Egyetlen mondat áll benne. Aki felbontatlanul elhozza, azt vegyem fel tanítványnak. Gyere be, hideg van.",
+    "choices": [
+      { "text": "Bemész, és leülsz a könyvek közé.", "target": "library", "becomes": "wizard" },
+      { "text": "Bemész, és megakad a szemed egy köpenyen.", "target": "cloak", "becomes": "rogue" },
+      { "text": "Megköszönöd, de a portól mindig tüsszentesz.", "target": "sword", "becomes": "fighter" },
+      { "text": "Felnézel. Te inkább odafentről tanulnál.", "target": "star", "becomes": "cleric" }
+    ]
+  },
+
+  "library": {
+    "title": "A könyvtár",
+    "image": "library",
+    "text": "Estére megtanulod az első varázslatot, vacsorára felgyújtod vele a terítőt.\n– Haladunk – bólint a mágus, és kinyitja az ablakot. Odakint tejfehér köd ül a hágón.",
+    "choices": [
+      { "text": "Eloltod a terítőt, és reggelig olvasol.", "target": "morning" }
+    ]
+  },
+
+  "cloak": {
+    "title": "A köpeny",
+    "image": "cloak",
+    "text": "Könnyű, és nincs széle: ahol a félhomály kezdődik, ott a köpeny véget ér. Mire a mágus visszaér a teával, te már a kapun kívül jársz.\nA zsebében cédula lapul: „Kölcsönbe. Fagy ellen is jó.”",
+    "choices": [
+      { "text": "Elteszed a cédulát. Egyelőre.", "target": "morning" }
+    ]
+  },
+
+  "sword": {
+    "title": "Az ajtó",
+    "image": "sword",
+    "text": "Kicsit nagyobb lendülettel húzod be, mint akartad. A falról lezuhan egy régi, kétkezes kard, és megáll a földben, egy arasszal a csizmád előtt.\n– Vidd csak! – kiált le a mágus az ablakból. – Úgyis mindig ráesik valakire.",
+    "choices": [
+      { "text": "Kihúzod a kardot a földből.", "target": "morning" }
+    ]
+  },
+
+  "star": {
+    "title": "A csillag",
+    "image": "star",
+    "text": "Egy csillag odafent hunyorít. Aztán még egyet.\n– Ők ritkábban válaszolnak, mint én – mondja a mágus. – De ha igen, arra érdemes figyelni.\nÉs a kezedbe nyomja a buzogányt, amellyel a harangot szokta megkongatni.",
+    "choices": [
+      { "text": "Visszahunyorítasz.", "target": "morning" }
+    ]
+  },
+
+  "morning": {
+    "title": "Reggel",
+    "image": "valley",
+    "text": "Hajnalban a torony alatt állsz. A hágón köd ül: pont akkora, mint tegnap, és pont ott.\n– A rendes köd délre felszáll – szól ki a mágus az ablakon. – Ez három éve nem. Ha arra jársz, nézz utána.",
+    "choices": [
+      { "text": "Elindulsz lefelé.", "target": "gully" }
+    ]
+  },
+
+  "gully": {
+    "title": "A vízmosás",
+    "image": "gully",
+    "text": "Az ösvényt elvitte a víz. Előtted széles, mély árok. A túloldalán egy kecske áll, és azt nézi, hogy most mi lesz.",
+    "choices": [
+      { "text": "Sziklát gurítasz bele lépcsőnek.", "target": "camp", "check": { "ability": "erő", "difficulty": 12, "failTarget": "slip" } },
+      { "text": "Nekifutsz, és átugrod.", "target": "camp", "check": { "ability": "ügyesség", "difficulty": 12, "failTarget": "slip" } },
+      { "text": "Kiszámolod, melyik kő bír el.", "target": "camp", "check": { "ability": "intelligencia", "difficulty": 12, "failTarget": "slip" } },
+      { "text": "Megvárod, merre megy a kecske.", "target": "camp", "check": { "ability": "bölcsesség", "difficulty": 12, "failTarget": "slip" } }
+    ]
+  },
+
+  "slip": {
+    "title": "A vízmosás alja",
+    "image": "gully",
+    "text": "Lefelé gyorsabb, mint tervezted. A kecske odafentről nézi, ahogy kimászol, aztán átsétál a hídon, amelyet eddig nem vettél észre.",
+    "choices": [
+      { "text": "Leporolod magad, és továbbmész.", "target": "camp" }
+    ]
+  },
+
+  "camp": {
+    "title": "A tábor",
+    "image": "goblins",
+    "text": "Tűz a ködben. Két goblin kockázik mellette, mögöttük szekér, rajta egy egész rakás lámpás.\nHát ezért nem hozta vissza őket soha senki.",
+    "choices": [
+      { "text": "Megkerülöd őket a köd szélén.", "target": "cage", "check": { "ability": "ügyesség", "difficulty": 13, "failTarget": "spotted" }, "experience": 50 },
+      { "text": "Leülsz közéjük kockázni.", "target": "dice-game", "check": { "ability": "karizma", "difficulty": 13, "failTarget": "spotted" }, "experience": 50 }
+    ]
+  },
+
+  "spotted": {
+    "title": "Sárga szemek",
+    "image": "goblin",
+    "text": "Két tüsszentés, három kérdés, és már fut is utánad az egyik. Nem fut messzire: a ködben egyedül félni szokott.",
+    "choices": [
+      { "text": "Szembefordulsz vele.", "target": "cage", "fight": { "enemy": "minion", "failTarget": "minion-won" }, "experience": 50 },
+      { "text": "Vársz egy kicsit, és visszalopakodsz.", "target": "camp" }
+    ]
+  },
+
+  "minion-won": {
+    "title": "A győztes",
+    "image": "goblin",
+    "text": "A kis goblin győzött. Ezen ő lepődik meg a legjobban. Felsegít, leporol, és megkér, hogy ezt mindenképp meséld el a többieknek is.",
+    "choices": [
+      { "text": "Megígéred, és visszabicegsz a tábor széléhez.", "target": "camp" }
+    ]
+  },
+
+  "dice-game": {
+    "title": "A játszma",
+    "image": "goblins",
+    "text": "Három kör után elfogy az aprójuk. A negyedikben felteszik a ketrec kulcsát. Az ötödikben már a tiéd.\n– Milyen ketrecé? – kérdezed. Erre nagyon elfoglaltak lesznek.",
+    "choices": [
+      { "text": "Zsebre teszed, és körülnézel a szekér mögött.", "target": "cage", "gives": "kulcs" }
+    ]
+  },
+
+  "cage": {
+    "title": "A ketrec",
+    "image": "cage",
+    "text": "A szekér mögött ketrec áll, benne egy ezüstpikkelyes sárkánykölyök, akkora, mint egy borjú. Rád néz, és csuklik egyet. Egy szekérnyi köd gurul ki az orrán.\nTizenegyet számolsz. Megint csuklik.",
+    "choices": [
+      { "text": "Kinyitod a kulccsal.", "target": "free", "takes": "kulcs", "experience": 50 },
+      { "text": "Tűznyíllal olvasztod le a lakatot.", "target": "free", "only": "wizard", "check": { "ability": "intelligencia", "difficulty": 13, "failTarget": "noise" }, "experience": 50 },
+      { "text": "Hajtűvel nyitod ki a lakatot.", "target": "free", "only": "rogue", "check": { "ability": "ügyesség", "difficulty": 13, "failTarget": "noise" }, "experience": 50 },
+      { "text": "A karddal feszíted szét a rácsot.", "target": "free", "only": "fighter", "check": { "ability": "erő", "difficulty": 13, "failTarget": "noise" }, "experience": 50 },
+      { "text": "Segítséget kérsz odafentről.", "target": "free", "only": "cleric", "check": { "ability": "bölcsesség", "difficulty": 13, "failTarget": "noise" }, "experience": 50 }
+    ]
+  },
+
+  "noise": {
+    "title": "A lakat",
+    "image": "cage",
+    "text": "Megcsörren, de nem enged. A szekér alatt valaki nagyot horkant, és átfordul a másik oldalára. Eddig észre sem vetted, hogy ott alszik.",
+    "choices": [
+      { "text": "Visszatartott lélegzettel újra próbálod.", "target": "cage" }
+    ]
+  },
+
+  "free": {
+    "title": "Szabadon",
+    "image": "dragon",
+    "text": "A kölyök kilép, megráz magáról három évet, és homloktól állig végignyal. Jéghideg. Aztán levegőt vesz, hogy csukoljon egyet.\n– KI ENGEDTE KI?! – ordít valaki a ködből.\nA sárkánykölyök összerezzen. És többé nem csuklik.",
+    "choices": [
+      { "text": "Magad mögé tolod a kölyköt.", "target": "guard" }
+    ]
+  },
+
+  "guard": {
+    "title": "Az őr",
+    "image": "guard",
+    "text": "A szekér alól előmászik, aki eddig ott aludt. Nagyobb, mint a többiek. A fején fazék, a kezében merőkanál.\n– Egy pillanat – mondja, és ásít. – Mindjárt nagyon mérges leszek.",
+    "choices": [
+      { "text": "Megvárod, és megküzdötök.", "target": "cart", "fight": { "enemy": "guard", "failTarget": "guard-won" }, "experience": 100, "hasLoot": true },
+      { "text": "Azt mondod neki, hogy álmodik.", "target": "cart", "check": { "ability": "karizma", "difficulty": 13, "failTarget": "guard-awake" }, "experience": 100, "hasLoot": true }
+    ]
+  },
+
+  "guard-awake": {
+    "title": "Az őr, ébren",
+    "image": "guard",
+    "text": "– Álmomban sosem fáj a hátam – mondja, és megmozgatja a vállát. – Most meg fáj.\nEzen láthatóan ő is meglepődik. Aztán eszébe jut, hogy mérges.",
+    "choices": [
+      { "text": "Megküzdötök.", "target": "cart", "fight": { "enemy": "guard", "failTarget": "guard-won" }, "experience": 100, "hasLoot": true }
+    ]
+  },
+
+  "guard-won": {
+    "title": "A pokróc",
+    "image": "guard",
+    "text": "Mire magadhoz térsz, egy pokróc van rajtad, és egy bögre langyos valami áll melletted.\n– Na, most már tényleg felébredtem – mondja az őr. – Megpróbáljuk még egyszer?",
+    "choices": [
+      { "text": "Megiszod a langyos valamit, és felállsz.", "target": "guard" }
+    ]
+  },
+
+  "cart": {
+    "title": "A szekér",
+    "image": "cart",
+    "text": "Az őr visszafekszik a szekér alá, és magára húzza a pokrócot. A zsebéből kiesett valami: {loot}.\nA szekéren, a lámpások alatt vasalt láda áll. Rajta krétával: „SEMI KÖZÖD HOZÁ”.",
+    "choices": [
+      { "text": "Megkéred a zárat, hogy gondolja át.", "target": "chest", "only": "wizard", "check": { "ability": "intelligencia", "difficulty": 14, "failTarget": "jammed" }, "hasLoot": true },
+      { "text": "Megpiszkálod a zárat.", "target": "chest", "only": "rogue", "check": { "ability": "ügyesség", "difficulty": 14, "failTarget": "jammed" }, "hasLoot": true },
+      { "text": "Rácsapsz a kardod markolatával.", "target": "chest", "only": "fighter", "check": { "ability": "erő", "difficulty": 14, "failTarget": "jammed" }, "hasLoot": true },
+      { "text": "Kopogsz, és türelmesen vársz.", "target": "chest", "only": "cleric", "check": { "ability": "bölcsesség", "difficulty": 14, "failTarget": "jammed" }, "hasLoot": true },
+      { "text": "Tényleg semmi közöd hozzá. Továbbmész.", "target": "boss" }
+    ]
+  },
+
+  "chest": {
+    "title": "A láda",
+    "image": "cart",
+    "text": "Kattan, és kinyílik. Harminc zokni van benne, nincs köztük két egyforma, és a legalján, gondosan becsomagolva: {loot}.",
+    "choices": [
+      { "text": "Elteszed, és a kölyökkel együtt elindulsz a hang felé.", "target": "boss" }
+    ]
+  },
+
+  "jammed": {
+    "title": "A láda, zárva",
+    "image": "cart",
+    "text": "Valami elpattan a zárban, és ezt most már a készítője sem nyitja ki. A láda oldalán, egészen apró betűkkel, ott a folytatás: „ÉS NE IS PISZKÁLD”.",
+    "choices": [
+      { "text": "Otthagyod, és a kölyökkel együtt elindulsz a hang felé.", "target": "boss" }
+    ]
+  },
+
+  "boss": {
+    "title": "A főnök",
+    "image": "boss",
+    "text": "Goblin, de akkora, mint kettő. A fején lámpabúra, arany csíkkal: korona.\n– Az az ÉN ködöm volt! – kiabál. – Tudod te, mennyi mindent hagynak el az emberek, ha nem látnak az orrukig?",
+    "choices": [
+      { "text": "Megküzdesz vele.", "target": "crown", "fight": { "enemy": "boss", "failTarget": "boss-won" }, "experience": 200 },
+      { "text": "Fülelsz. Ezek szárnyak odafent?", "target": "mother", "check": { "ability": "bölcsesség", "difficulty": 14, "failTarget": "boss-angry" }, "experience": 200 }
+    ]
+  },
+
+  "boss-angry": {
+    "title": "A főnök, dühösen",
+    "image": "boss",
+    "text": "Csak a szél. A főnök is felnéz, aztán vissza rád.\n– Ezzel a trükkel már a nagyapámat is átverték – mondja, és felemeli a bárdot.",
+    "choices": [
+      { "text": "Megküzdesz vele.", "target": "crown", "fight": { "enemy": "boss", "failTarget": "boss-won" }, "experience": 200 }
+    ]
+  },
+
+  "boss-won": {
+    "title": "Hazafelé",
+    "image": "bridge",
+    "text": "Arra ébredsz, hogy valaki a vállán visz, és közben dúdol. A híd trollja az. Letesz a tábor szélén, a kölyköt melléd ülteti, és megigazítja rajtad a sálat.\n– Egy ezüst – mondja. – Majd ráér.",
+    "choices": [
+      { "text": "Összeszeded magad, és visszamész a főnökhöz.", "target": "boss" }
+    ]
+  },
+
+  "crown": {
+    "title": "A korona",
+    "image": "boss",
+    "text": "A főnök leül a földre, leveszi a lámpabúrát, és a hóna alá csapja.\n– Úgyis alig láttam ki belőle – morogja. Aztán felnéz, elsápad, és futni kezd.\nNem előled fut.",
+    "choices": [
+      { "text": "Te is felnézel.", "target": "mother" }
+    ]
+  },
+
+  "mother": {
+    "title": "Az árnyék",
+    "image": "mother",
+    "text": "Elsötétedik az ég, és egyszerre kialszik minden lámpás. A kölyök nyikkan egyet, és odafentről valami nagyon nagy válaszol neki.\nMire elvonul az árnyék, goblin sehol. Csak egy lámpabúra forog a földön.",
+    "choices": [
+      { "text": "Leülsz, amíg nem remeg a térded.", "target": "clear" }
+    ]
+  },
+
+  "clear": {
+    "title": "A hágó",
+    "image": "clear",
+    "text": "Délre felszáll a köd, három év óta először.\nA fogadó, a híd, a barlang és a torony egyetlen kis völgyben áll. Az egyikből a másikba át lehetne kiabálni.",
+    "choices": [
+      { "text": "Befogod magad a szekér elé.", "target": "home" }
+    ]
+  },
+
+  "home": {
+    "title": "A Három Varjú",
+    "image": "lamps",
+    "text": "Egy szekér lámpást húzol be az udvarra. A fogadós sokáig nézi.\n– Azt mondtam, te légy az első, aki visszahozza – szólal meg. – Azt nem, hogy az összeset.\nA tetőn egy nagy sárkány alszik, mellette egy kicsi. A kicsi csuklik egyet. A nagy álmában megveregeti a hátát.",
+    "choices": [
+      { "text": "Felakasztasz egy lámpást a falra.", "target": "second-letter" }
+    ]
+  },
+
+  "second-letter": {
+    "title": "A második levél",
+    "image": "sealed",
+    "text": "Este a mágus áll az ajtóban, a kezében lepecsételt levél.\n– Ezt a barlang aljára kellene levinni – mondja. – Lakik ott valaki, aki rég nem írt.\nAzt mondja, ne kérdezz semmit. Azt is mondja, hogy ne nyisd ki.",
+    "choices": [
+      { "text": "Elteszed, és megtöltöd a lámpásodat.", "target": "cave-again" },
+      { "text": "Megkérdezed, ki az.", "target": "asked" },
+      { "text": "Megvárod, amíg elmegy, és kinyitod.", "target": "blank" }
+    ]
+  },
+
+  "asked": {
+    "title": "Kérdezel",
+    "image": "sealed",
+    "text": "– Látod, pont erre gondoltam – mondja a mágus.\nMegissza a teádat, megdicséri a sárkányt, és hazamegy.",
+    "choices": [
+      { "text": "Elteszed a levelet, és megtöltöd a lámpásodat.", "target": "cave-again" }
+    ]
+  },
+
+  "blank": {
+    "title": "Harminc lap",
+    "image": "blank-letter",
+    "text": "Harminc lap van benne, és mind üres. Megnézed a hátoldalukat is. A gyertya fölé tartod az egyiket, hátha láthatatlan a tinta.\nNem az. Visszaragasztod a pecsétet, és megfogadod, hogy erről senkinek nem beszélsz.",
+    "choices": [
+      { "text": "Megtöltöd a lámpásodat.", "target": "cave-again" }
+    ]
+  },
+
+  "cave-again": {
+    "title": "A barlang, megint",
+    "image": "cave",
+    "text": "A denevérek megismernek, és úgy tesznek, mintha aludnának. A túlsó kijárat mellett nyílik egy járat. Tegnap még nem volt ott.\nEgy kötél lóg bele. Lentről kaparászás hallatszik, aztán egy sóhaj, aztán megint kaparászás.",
+    "choices": [
+      { "text": "Leereszkedsz.", "target": "hideout", "descent": { "plan": "bats", "failTarget": "bats-rescue" } }
+    ]
+  },
+
+  "bats-rescue": {
+    "title": "Odafent",
+    "image": "cave",
+    "text": "Arra ébredsz, hogy megint fent vagy. Vagy negyven denevér hozott ki, a ruhádnál fogva, és most mind úgy tesznek, mintha végig aludtak volna.\nAhogy lenézel, a járat közben átrendeződött. Te legalábbis nem így emlékszel rá.",
+    "choices": [
+      { "text": "Megigazítod a ruhádat, és leereszkedsz.", "target": "hideout", "descent": { "plan": "bats", "failTarget": "bats-rescue" } }
+    ]
+  },
+
+  "hideout": {
+    "title": "A goblinok, lent",
+    "image": "hideout",
+    "text": "A sötétben valaki azt súgja, hogy pszt. Valaki más azt, hogy te pszt. Itt bujkál az egész banda, és mindenkin három zokni van.\n– Elment már a nagy madár? – kérdezi egy hang.",
+    "choices": [
+      { "text": "Nem felelsz, mész tovább lefelé.", "target": "drafts", "descent": { "plan": "goblins", "failTarget": "goblins-rescue" } },
+      { "text": "Megnyugtatod őket.", "target": "hideout-calm", "check": { "ability": "karizma", "difficulty": 11, "failTarget": "hideout-panic" } }
+    ]
+  },
+
+  "hideout-calm": {
+    "title": "Hazamennek",
+    "image": "hideout",
+    "text": "– A fogadó tetején alszik? – kérdezik. – Akkor nem is haragszik.\nFogják a zoknijaikat, és elindulnak fölfelé. Csak az őr marad. Szabadnapja van, és nem hagyja, hogy elrontsák.",
+    "choices": [
+      { "text": "Továbbmész lefelé.", "target": "drafts", "descent": { "plan": "goblins-calm", "failTarget": "goblins-rescue" } }
+    ]
+  },
+
+  "hideout-panic": {
+    "title": "Nem mennek haza",
+    "image": "hideout",
+    "text": "– A FOGADÓ TETEJÉN? – kérdezik. – DE HÁT AZ ITT VAN A FEJÜNK FÖLÖTT!\nMindenki másfelé szalad. Most már a járatok is tele vannak velük.",
+    "choices": [
+      { "text": "Továbbmész lefelé.", "target": "drafts", "descent": { "plan": "goblins", "failTarget": "goblins-rescue" } }
+    ]
+  },
+
+  "goblins-rescue": {
+    "title": "Zoknileves",
+    "image": "hideout",
+    "text": "Egy goblin kanalaz beléd valamit, aminek zokniíze van.\n– Te láttad a nagy madarat, és élsz – mondja áhítattal. – A többieket hazaküldtem. Veled nem jó ujjat húzni.",
+    "choices": [
+      { "text": "Megköszönöd a levest, és nekivágsz újra.", "target": "drafts", "descent": { "plan": "goblins-calm", "failTarget": "goblins-rescue" } }
+    ]
+  },
+
+  "drafts": {
+    "title": "A piszkozatok",
+    "image": "drafts",
+    "text": "Itt a falak papírból vannak. Az egyiken lovag, vonalzóval a kezében, mert a kard nem sikerült. A másikon sárkány, a felénél abbahagyva. Mindkettő át van húzva, kétszer.\nLeteszed a lámpást, hogy jobban lásd őket. Mire felnézel, a lovag már nincs a falon.",
+    "choices": [
+      { "text": "Fölveszed a lámpást, és továbbmész.", "target": "door", "descent": { "plan": "drafts", "failTarget": "drafts-rescue" } }
+    ]
+  },
+
+  "drafts-rescue": {
+    "title": "Egy gombóc papír",
+    "image": "drafts",
+    "text": "Egy papírgombócban ébredsz. Kihajtogatod magad. Az áll rajta, kusza betűkkel: „És ekkor a hős elbukott.”\nValaki áthúzta, és mellé írta: „Nem, ez így nem jó.”",
+    "choices": [
+      { "text": "Egyetértesz vele, és nekivágsz újra.", "target": "door", "descent": { "plan": "drafts", "failTarget": "drafts-rescue" } }
+    ]
+  },
+
+  "door": {
+    "title": "Az ajtó",
+    "image": "mole-door",
+    "text": "A járat végén kerek ajtó, mellette levélszekrény. Három évnyi levél lóg ki belőle, mind ugyanazzal a pecséttel.\nBentről kaparászás hallatszik, aztán egy sóhaj. Innen jött végig.",
+    "choices": [
+      { "text": "A szekrénybe már nem fér több. Kopogsz.", "target": "mole" }
+    ]
+  },
+
+  "mole": {
+    "title": "Aki rég nem írt",
+    "image": "mole",
+    "text": "Vakond nyit ajtót. Szemüveg van rajta, ceruza a füle mögött, a kezében lapát.\n– Ha azt kérdezed, kész van-e, nincs kész – mondja. – Nem írok, hanem ások. Minden éjjel egy új barlangot. Egyik sem az igazi.",
+    "choices": [
+      { "text": "Odaadod neki a levelet.", "target": "paper" }
+    ]
+  },
+
+  "paper": {
+    "title": "Harminc üres lap",
+    "image": "blank-letter",
+    "text": "Föltöri a pecsétet, és kiveszi a lapokat. Megszagolja az egyiket, aztán lassan leteszi a lapátot.\n– Három éve fogyott el a papírom – mondja. – Nem mertem szólni.",
+    "choices": [
+      { "text": "Megkérdezed, honnan jött az a sok köd.", "target": "mist" }
+    ]
+  },
+
+  "mist": {
+    "title": "A köd",
+    "image": "mole",
+    "text": "– Köd ott van, ahová még nem írtam semmit – feleli. – Három éve elég sok helyen. A hágót is a közepén hagytam abba.\nLeül, kihegyezi a ceruzát, és felnéz rád.\n– De úgy látom, te végigmentél rajta. Hogy is volt?",
+    "choices": [
+      { "text": "Az elején kezded.", "target": "book" }
+    ]
+  },
+
+  "book": {
+    "title": "A könyv",
+    "image": "mole-desk",
+    "text": "A vakond bólint, és írni kezd:\n\n„Esteledik. A fogadó ablakában gyertya ég, mögötte a hágóút a ködbe vész. A táskádban lepecsételt levél lapul…”",
+    "choices": []
+  },
+
+  "opened": {
+    "title": "A levél",
+    "image": "letter",
+    "text": "Egyetlen mondat áll benne: „Ha felbontatlanul hozta el, vedd fel tanítványnak.” Mire felnézel, a kapu már csukva van.",
+    "choices": []
+  },
+
+  "lost": {
+    "title": "A köd",
+    "image": "fog",
+    "text": "A köd beenged, aztán becsukódik mögötted. Egy órája még tudtad, merre van a torony. Most már azt sem tudod, merre van az út. A levél sosem ér Sólyomvárra.",
+    "choices": []
+  },
+
+  "credits": {
+    "title": "A könyvről",
+    "image": "letter",
+    "isAside": true,
+    "text": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at\nhttps://www.dndbeyond.com/srd.\nThe SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at\nhttps://creativecommons.org/licenses/by/4.0/legalcode.",
+    "choices": [
+      { "text": "Tovább.", "target": "credits-2" },
+      { "text": "Vissza az elejére.", "target": "pass" }
+    ]
+  },
+
+  "credits-2": {
+    "title": "A könyvről",
+    "image": "letter",
+    "isAside": true,
+    "text": "A szabályokat egyszerűsítettük és magyarra fordítottuk.\n\nGodot Engine: MIT licenc, godotengine.org/license\nGodot-logó: Andrea Calabró, CC BY 4.0\nEB Garamond betűtípus: The EB Garamond Project Authors, SIL Open Font License 1.1\nTörténet és rajzok: ehhez a jegyzethez készültek.",
+    "choices": [
+      { "text": "Vissza az elejére.", "target": "pass" }
+    ]
+  }
+}

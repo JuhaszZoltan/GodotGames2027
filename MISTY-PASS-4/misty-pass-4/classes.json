@@ -1,0 +1,120 @@
+{
+  "wizard": {
+    "name": "Varázsló",
+    "abilities": { "erő": 8, "ügyesség": 12, "állóképesség": 14, "intelligencia": 17, "bölcsesség": 14, "karizma": 10 },
+    "levels": [
+      {
+        "hitPoints": 8, "armor": 15,
+        "moves": [
+          { "name": "Tűznyíl", "bonus": 5, "damage": "1d10" },
+          { "name": "Varázslövedék", "damage": "3d4+3", "uses": 2 }
+        ]
+      },
+      {
+        "hitPoints": 14, "armor": 15,
+        "moves": [
+          { "name": "Tűznyíl", "bonus": 5, "damage": "1d10" },
+          { "name": "Varázslövedék", "damage": "3d4+3", "uses": 3 }
+        ]
+      },
+      {
+        "hitPoints": 22, "armor": 15,
+        "moves": [
+          { "name": "Tűznyíl", "bonus": 5, "damage": "1d10" },
+          { "name": "Varázslövedék", "damage": "3d4+3", "uses": 4 },
+          { "name": "Perzselő sugár", "bonus": 5, "damage": "2d6", "attacks": 3, "uses": 2 }
+        ]
+      }
+    ]
+  },
+
+  "rogue": {
+    "name": "Zsivány",
+    "abilities": { "erő": 12, "ügyesség": 17, "állóképesség": 14, "intelligencia": 14, "bölcsesség": 10, "karizma": 8 },
+    "levels": [
+      {
+        "hitPoints": 10, "armor": 14,
+        "moves": [
+          { "name": "Döfés", "bonus": 5, "damage": "1d6+3", "sneakDamage": "1d6", "givesAdvantage": true }
+        ]
+      },
+      {
+        "hitPoints": 17, "armor": 14,
+        "moves": [
+          { "name": "Döfés", "bonus": 5, "damage": "1d6+3", "sneakDamage": "1d6", "givesAdvantage": true },
+          { "name": "Eltűnsz a ködben", "uses": 2, "isQuick": true, "givesAdvantage": true }
+        ]
+      },
+      {
+        "hitPoints": 24, "armor": 14,
+        "moves": [
+          { "name": "Döfés", "bonus": 5, "damage": "1d6+3", "sneakDamage": "2d6", "givesAdvantage": true },
+          { "name": "Eltűnsz a ködben", "uses": 3, "isQuick": true, "givesAdvantage": true }
+        ]
+      }
+    ]
+  },
+
+  "fighter": {
+    "name": "Harcos",
+    "abilities": { "erő": 17, "ügyesség": 14, "állóképesség": 14, "intelligencia": 8, "bölcsesség": 10, "karizma": 12 },
+    "levels": [
+      {
+        "hitPoints": 12, "armor": 16,
+        "moves": [
+          { "name": "Kardvágás", "bonus": 5, "damage": "2d6+3" },
+          { "name": "Kifújod magad", "healing": "1d10+1", "uses": 1, "isQuick": true }
+        ]
+      },
+      {
+        "hitPoints": 20, "armor": 16,
+        "moves": [
+          { "name": "Kardvágás", "bonus": 5, "damage": "2d6+3" },
+          { "name": "Roham", "bonus": 5, "damage": "2d6+3", "attacks": 2, "uses": 1 },
+          { "name": "Kifújod magad", "healing": "1d10+2", "uses": 2, "isQuick": true }
+        ]
+      },
+      {
+        "hitPoints": 28, "armor": 16,
+        "moves": [
+          { "name": "Kardvágás", "bonus": 5, "damage": "2d6+3" },
+          { "name": "Roham", "bonus": 5, "damage": "2d6+3", "attacks": 2, "uses": 1 },
+          { "name": "Kifújod magad", "healing": "1d10+3", "uses": 2, "isQuick": true }
+        ]
+      }
+    ]
+  },
+
+  "cleric": {
+    "name": "Pap",
+    "abilities": { "erő": 14, "ügyesség": 8, "állóképesség": 13, "intelligencia": 10, "bölcsesség": 17, "karizma": 13 },
+    "levels": [
+      {
+        "hitPoints": 9, "armor": 15,
+        "moves": [
+          { "name": "Buzogány", "bonus": 4, "damage": "1d6+2" },
+          { "name": "Fénynyíl", "bonus": 5, "damage": "4d6", "uses": 1, "givesAdvantage": true },
+          { "name": "Gyógyító szó", "healing": "2d4+3", "uses": 1, "isQuick": true }
+        ]
+      },
+      {
+        "hitPoints": 15, "armor": 15,
+        "moves": [
+          { "name": "Buzogány", "bonus": 4, "damage": "1d6+2" },
+          { "name": "Égi szikra", "damage": "1d8+3", "uses": 2 },
+          { "name": "Fénynyíl", "bonus": 5, "damage": "4d6", "uses": 1, "givesAdvantage": true },
+          { "name": "Gyógyító szó", "healing": "2d4+3", "uses": 2, "isQuick": true }
+        ]
+      },
+      {
+        "hitPoints": 21, "armor": 15,
+        "moves": [
+          { "name": "Buzogány", "bonus": 4, "damage": "1d6+2" },
+          { "name": "Égi szikra", "damage": "2d8+3", "uses": 2 },
+          { "name": "Fénynyíl", "bonus": 5, "damage": "4d6", "uses": 2, "givesAdvantage": true },
+          { "name": "Gyógyító szó", "healing": "2d4+3", "uses": 3, "isQuick": true }
+        ]
+      }
+    ]
+  }
+}

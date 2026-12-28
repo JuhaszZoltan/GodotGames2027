@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://dcuvdv5p4o8bf"]
+
+[ext_resource type="Script" uid="uid://bpbcc707jvvfo" path="res://Battle.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://c8uy4jheubr8t" path="res://images/goblin.svg" id="2"]
+[ext_resource type="PackedScene" uid="uid://b1lpaxeq5wfa4" path="res://health_bar.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://c4kp4xuf6uwsb" path="res://die.tscn" id="4"]
+[ext_resource type="Script" uid="uid://choyxqa1pulor" path="res://ChoiceList.cs" id="5"]
+[ext_resource type="AudioStream" uid="uid://dm7vglmi84jvo" path="res://sounds/hit.wav" id="6"]
+[ext_resource type="AudioStream" uid="uid://csfpnohvwtjcc" path="res://sounds/miss.wav" id="7"]
+
+[sub_resource type="StyleBoxFlat" id="HeroFill"]
+bg_color = Color(0.243, 0.475, 0.33, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Battle" type="Control" unique_id=1914795183]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=250005740]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09803922, 0.06666667, 0.09411765, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=679415251]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Columns" type="HBoxContainer" parent="Margin" unique_id=1733031800]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Picture" type="TextureRect" parent="Margin/Columns" unique_id=573266957]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="EnemyBar" parent="Margin/Columns/Picture" unique_id=323804507 instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 58.0
+grow_horizontal = 2
+
+[node name="Die" parent="Margin/Columns/Picture" unique_id=1751309875 instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -200.0
+offset_right = 80.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+_numberChanges = 8
+
+[node name="TextColumn" type="VBoxContainer" parent="Margin/Columns" unique_id=1676274332]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Margin/Columns/TextColumn" unique_id=1753978400]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "Ellenfél"
+
+[node name="LogLabel" type="Label" parent="Margin/Columns/TextColumn" unique_id=1151831774]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Ide kerül, mi történt."
+autowrap_mode = 3
+
+[node name="HeroBar" parent="Margin/Columns/TextColumn" unique_id=1683913618 instance=ExtResource("3")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/fill = SubResource("HeroFill")
+
+[node name="MoveList" type="VBoxContainer" parent="Margin/Columns/TextColumn" unique_id=1094235671]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("5")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=827125241]
+stream = ExtResource("6")
+volume_db = -4.0
+
+[node name="MissSound" type="AudioStreamPlayer" parent="." unique_id=650890119]
+stream = ExtResource("7")
+volume_db = -4.0

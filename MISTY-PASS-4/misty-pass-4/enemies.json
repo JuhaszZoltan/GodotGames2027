@@ -1,0 +1,61 @@
+{
+  "minion": {
+    "name": "Kis goblin",
+    "image": "goblin",
+    "sheet": { "hitPoints": 7, "armor": 12, "moves": [{ "name": "fakanál", "bonus": 4, "damage": "1d4+2" }] }
+  },
+
+  "guard": {
+    "name": "Az őr",
+    "image": "guard",
+    "sheet": { "hitPoints": 22, "armor": 14, "moves": [{ "name": "merőkanál", "bonus": 4, "damage": "1d6+2" }] }
+  },
+
+  "boss": {
+    "name": "A főnök",
+    "image": "boss",
+    "sheet": { "hitPoints": 36, "armor": 15, "moves": [{ "name": "bárd", "bonus": 4, "damage": "1d4+2", "attacks": 2 }] }
+  },
+
+  "bat": {
+    "name": "Álmos denevér",
+    "image": "bat",
+    "sheet": { "hitPoints": 11, "armor": 13, "moves": [{ "name": "harapás", "bonus": 4, "damage": "1d4+2" }] }
+  },
+
+  "stalactite": {
+    "name": "Cseppkőnek látszó valami",
+    "image": "stalactite",
+    "sheet": { "hitPoints": 18, "armor": 14, "moves": [{ "name": "rád esik", "bonus": 4, "damage": "1d8+1" }] }
+  },
+
+  "hiding-goblin": {
+    "name": "Bujkáló goblin",
+    "image": "hiding-goblin",
+    "sheet": { "hitPoints": 11, "armor": 12, "moves": [{ "name": "kidobott bakancs", "bonus": 4, "damage": "1d6+1" }] }
+  },
+
+  "off-duty-guard": {
+    "name": "Az őr, szabadnapon",
+    "image": "off-duty-guard",
+    "sheet": { "hitPoints": 24, "armor": 14, "moves": [{ "name": "merőkanál", "bonus": 4, "damage": "1d6+2" }] }
+  },
+
+  "blot": {
+    "name": "Pacni",
+    "image": "blot",
+    "sheet": { "hitPoints": 14, "armor": 10, "moves": [{ "name": "fröcsköl", "bonus": 4, "damage": "1d4+2" }] }
+  },
+
+  "knight-draft": {
+    "name": "Áthúzott lovag",
+    "image": "knight-draft",
+    "sheet": { "hitPoints": 18, "armor": 15, "moves": [{ "name": "vonalzó", "bonus": 5, "damage": "1d6+1" }] }
+  },
+
+  "dragon-draft": {
+    "name": "Félbehagyott sárkány",
+    "image": "dragon-draft",
+    "sheet": { "hitPoints": 30, "armor": 14, "moves": [{ "name": "harapás", "bonus": 4, "damage": "1d4+1", "attacks": 2 }] }
+  }
+}

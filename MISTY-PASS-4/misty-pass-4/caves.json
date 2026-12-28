@@ -1,0 +1,29 @@
+{
+  "bats": {
+    "name": "A denevérek szintje",
+    "width": 26, "height": 18, "dens": 6,
+    "tiles": 0, "rock": "1c1a28", "mist": "56627a",
+    "creatures": [ "stalactite", "bat", "bat", "bat" ]
+  },
+
+  "goblins": {
+    "name": "A goblinok szintje",
+    "width": 30, "height": 20, "dens": 8,
+    "tiles": 1, "rock": "21160f", "mist": "6b5f63",
+    "creatures": [ "off-duty-guard", "hiding-goblin", "hiding-goblin", "hiding-goblin", "bat" ]
+  },
+
+  "goblins-calm": {
+    "name": "A goblinok szintje",
+    "width": 30, "height": 20, "dens": 8,
+    "tiles": 1, "rock": "21160f", "mist": "6b5f63",
+    "creatures": [ "off-duty-guard", "bat" ]
+  },
+
+  "drafts": {
+    "name": "A piszkozatok",
+    "width": 32, "height": 22, "dens": 9,
+    "tiles": 2, "rock": "cfc6ad", "mist": "f3efe4",
+    "creatures": [ "dragon-draft", "knight-draft", "blot", "blot", "blot" ]
+  }
+}

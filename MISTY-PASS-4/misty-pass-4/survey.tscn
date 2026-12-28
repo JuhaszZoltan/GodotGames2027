@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://7c28ih8ou7w3"]
+
+[ext_resource type="Script" uid="uid://bx6c5erucw1fo" path="res://Survey.cs" id="1"]
+
+[node name="Survey" type="Node" unique_id=2017787471]
+script = ExtResource("1")

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><ellipse cx="48" cy="84" rx="22" ry="5" fill="#000000" fill-opacity="0.28"/>
+<path d="M48 42C34 42 28 58 25 84H71C68 58 62 42 48 42Z" fill="#efe6cf" />
+<path d="M48 42C40 42 35 58 33 84H44C44 66 45 52 48 42Z" fill="#b9a981" fill-opacity="0.5"/>
+<path d="M58 52C64 54 68 55 72 55" fill="none" stroke="#efe6cf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="72" cy="55" r="4" fill="#f0cfae" />
+<path d="M26 82H70" fill="none" stroke="#d9a441" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="48" cy="32" r="14" fill="#f0cfae" />
+<circle cx="43" cy="33" r="2.1" fill="#2b2330" />
+<circle cx="54" cy="33" r="2.1" fill="#2b2330" />
+<path d="M45 39.5C47 41.5 50 41.5 52 39.5" fill="none" stroke="#2b2330" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M48 15C33 15 31 28 33 40C35 34 35 24 48 24C61 24 61 34 63 40C65 28 63 15 48 15Z" fill="#efe6cf" />
+<ellipse cx="48" cy="9" rx="13" ry="4" fill="none" stroke="#ffe08a" stroke-width="3"/>
+<path d="M48 56l2.4 5 5.5.8-4 3.9 1 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z" fill="#d9a441" />
+<circle cx="73" cy="64" r="17" fill="#ffd27a" fill-opacity="0.35"/>
+<path d="M68 56C68 47 78 47 78 56" fill="none" stroke="#3a3340" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="67" y="56" width="12" height="16" fill="#ffe39a" rx="2"/>
+<rect x="65.5" y="54" width="15" height="4" fill="#3a3340" rx="2"/>
+<rect x="65.5" y="70" width="15" height="4" fill="#3a3340" rx="2"/>
+<path d="M73 60C77 64 76 69 73 69C70 69 69 64 73 60Z" fill="#ff9a3d" /></svg>

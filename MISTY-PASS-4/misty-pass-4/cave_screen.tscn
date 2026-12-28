@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://d041m7io3bjp3"]
+
+[ext_resource type="Script" uid="uid://bm6yqi36to4ai" path="res://CaveScreen.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://cacdqiicuvpse" path="res://token.tscn" id="2"]
+[ext_resource type="TileSet" uid="uid://dfkqthpptjylv" path="res://cave_tiles.tres" id="3"]
+[ext_resource type="Script" uid="uid://dorom5ibuimmt" path="res://Mist.cs" id="4"]
+[ext_resource type="Shader" uid="uid://cgxkljcmtmk3q" path="res://mist.gdshader" id="5"]
+[ext_resource type="PackedScene" uid="uid://b1lpaxeq5wfa4" path="res://health_bar.tscn" id="6"]
+[ext_resource type="AudioStream" uid="uid://y4nxymoh7yk4" path="res://sounds/step.wav" id="7"]
+[ext_resource type="AudioStream" uid="uid://ds0dhpdldoomd" path="res://sounds/wake.wav" id="8"]
+[ext_resource type="AudioStream" uid="uid://c3yeofx155rlu" path="res://sounds/chest.wav" id="9"]
+[ext_resource type="AudioStream" uid="uid://018ytwygnd88" path="res://sounds/spring.wav" id="10"]
+
+[sub_resource type="FastNoiseLite" id="Noise"]
+
+[sub_resource type="NoiseTexture2D" id="MistNoise"]
+noise = SubResource("Noise")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="MistMaterial"]
+shader = ExtResource("5")
+shader_parameter/noise = SubResource("MistNoise")
+shader_parameter/color = Color(0.34, 0.38, 0.48, 1)
+shader_parameter/cells = Vector2(50, 40)
+shader_parameter/speed = 0.02
+
+[sub_resource type="Gradient" id="LampGradient"]
+colors = PackedColorArray(1, 0.76, 0.42, 0.4, 1, 0.76, 0.42, 0)
+
+[sub_resource type="GradientTexture2D" id="LampLight"]
+gradient = SubResource("LampGradient")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="HeroFill"]
+bg_color = Color(0.243, 0.475, 0.33, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="CaveScreen" type="Control" unique_id=1092281777]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+_tokenScene = ExtResource("2")
+
+[node name="Background" type="ColorRect" parent="." unique_id=877880070]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06666667, 0.08235294, 0.12156863, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1921973412]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Columns" type="HBoxContainer" parent="Margin" unique_id=1138776292]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="View" type="Control" parent="Margin/Columns" unique_id=901995924]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Rock" type="ColorRect" parent="Margin/Columns/View" unique_id=1977252428]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11, 0.1, 0.157, 1)
+
+[node name="World" type="Node2D" parent="Margin/Columns/View" unique_id=1608596368]
+unique_name_in_owner = true
+
+[node name="Ground" type="TileMapLayer" parent="Margin/Columns/View/World" unique_id=60712274]
+unique_name_in_owner = true
+tile_set = ExtResource("3")
+
+[node name="Tokens" type="Node2D" parent="Margin/Columns/View/World" unique_id=1671473377]
+unique_name_in_owner = true
+z_index = 2
+
+[node name="Mist" type="Sprite2D" parent="Margin/Columns/View/World" unique_id=1643072730]
+unique_name_in_owner = true
+z_index = 3
+material = SubResource("MistMaterial")
+centered = false
+script = ExtResource("4")
+
+[node name="LampLight" type="TextureRect" parent="Margin/Columns/View" unique_id=704453930]
+z_index = 1
+custom_minimum_size = Vector2(520, 520)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -260.0
+offset_right = 260.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("LampLight")
+expand_mode = 1
+
+[node name="TextColumn" type="VBoxContainer" parent="Margin/Columns" unique_id=218386751]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Margin/Columns/TextColumn" unique_id=1111148629]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "A szint neve"
+autowrap_mode = 3
+
+[node name="StatsLabel" type="Label" parent="Margin/Columns/TextColumn" unique_id=955565513]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.8117647, 0.6039216, 1)
+theme_override_font_sizes/font_size = 18
+text = "Ellátsz: 6 mezőre"
+
+[node name="LogLabel" type="Label" parent="Margin/Columns/TextColumn" unique_id=146994576]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+text = "Ide kerül, mi történt."
+autowrap_mode = 3
+
+[node name="HeroBar" parent="Margin/Columns/TextColumn" unique_id=2124503944 instance=ExtResource("6")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/fill = SubResource("HeroFill")
+
+[node name="StepSound" type="AudioStreamPlayer" parent="." unique_id=298292735]
+stream = ExtResource("7")
+volume_db = -10.0
+
+[node name="WakeSound" type="AudioStreamPlayer" parent="." unique_id=622022906]
+stream = ExtResource("8")
+volume_db = -4.0
+
+[node name="ChestSound" type="AudioStreamPlayer" parent="." unique_id=1309733288]
+stream = ExtResource("9")
+volume_db = -4.0
+
+[node name="SpringSound" type="AudioStreamPlayer" parent="." unique_id=502549952]
+stream = ExtResource("10")
+volume_db = -4.0

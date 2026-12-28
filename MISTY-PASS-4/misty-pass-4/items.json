@@ -1,0 +1,29 @@
+{
+  "repedt üveggömb": { "className": "wizard", "bonuses": { "támadás": 1 } },
+  "csillagos süveg": { "className": "wizard", "bonuses": { "páncél": 1 } },
+  "teli jegyzetfüzet": { "className": "wizard", "bonuses": { "intelligencia": 4 } },
+  "jobb tinta": { "className": "wizard", "bonuses": { "támadás": 1 } },
+  "zsebpajzs": { "className": "wizard", "bonuses": { "páncél": 1 } },
+  "megbízható szemüveg": { "className": "wizard", "bonuses": { "bölcsesség": 2 } },
+
+  "ezüstözött tőr": { "className": "rogue", "bonuses": { "támadás": 1 } },
+  "puha talpú csizma": { "className": "rogue", "bonuses": { "páncél": 1 } },
+  "tolvajszerszám": { "className": "rogue", "bonuses": { "ügyesség": 4 } },
+  "kölcsönvett tőr": { "className": "rogue", "bonuses": { "támadás": 1 } },
+  "sötét kesztyű": { "className": "rogue", "bonuses": { "páncél": 1 } },
+  "nyúlláb, nyúllal": { "className": "rogue", "bonuses": { "életerő": 6 } },
+
+  "fenőkő": { "className": "fighter", "bonuses": { "támadás": 1 } },
+  "bélelt sisak": { "className": "fighter", "bonuses": { "páncél": 1 } },
+  "nagymama sálja": { "className": "fighter", "bonuses": { "életerő": 5 } },
+  "jobb nyél": { "className": "fighter", "bonuses": { "támadás": 1 } },
+  "horpadás nélküli mellvért": { "className": "fighter", "bonuses": { "páncél": 1 } },
+  "nemezpapucs": { "className": "fighter", "bonuses": { "ügyesség": 4 } },
+
+  "harangkötél": { "className": "cleric", "bonuses": { "támadás": 1 } },
+  "hímzett palást": { "className": "cleric", "bonuses": { "páncél": 1 } },
+  "sosem hűlő tea": { "className": "cleric", "bonuses": { "életerő": 5 } },
+  "nehezebb buzogány": { "className": "cleric", "bonuses": { "támadás": 1 } },
+  "vastag imakönyv": { "className": "cleric", "bonuses": { "páncél": 1 } },
+  "filctalpú szandál": { "className": "cleric", "bonuses": { "ügyesség": 4 } }
+}

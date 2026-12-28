@@ -35,12 +35,12 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 | 11 | [Match-3: Három láb, három zokni](SOCK-LAUNDRY/sock-laundry.md) | `SOCK-LAUNDRY` | kész |
 | 12 | [Tower defense: Egyél még!](EAT-SOME-MORE/eat-some-more.md) | `EAT-SOME-MORE` | kész |
 | 13 | [Pakliépítős: Nyugodj már békében!](REST-IN-PEACE/rest-in-peace.md) | `REST-IN-PEACE` | kész |
-| 14 | A Ködhágó 4.: a barlang mélye | | terv |
+| 14 | [A Ködhágó 4.: a barlang mélye](MISTY-PASS-4/misty-pass-4.md) | `MISTY-PASS-4` | kész |
 
 ## Felhasznált anyagok
 
 - **`icon.svg`** (minden projektben): a Godot Engine logója, © 2017 Andrea Calabró, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **EB Garamond** (`MISTY-PASS`, `MISTY-PASS-2`, `MISTY-PASS-3`): betűtípus, © 2017 The EB Garamond Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
+- **EB Garamond** (`MISTY-PASS`, `MISTY-PASS-2`, `MISTY-PASS-3`, `MISTY-PASS-4`): betűtípus, © 2017 The EB Garamond Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Press Start 2P** (`PONG`): betűtípus, © 2012 The Press Start 2P Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Titan One** (`FLAPPY`): betűtípus, © 2011 Rodrigo Fuenzalida, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Jersey 10** (`SNAKE`): betűtípus, © 2023 The Soft Type Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
@@ -51,7 +51,7 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 - **Baloo 2** (`SOCK-LAUNDRY`): betűtípus, © 2019 The Baloo 2 Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Alegreya** (`REST-IN-PEACE`): betűtípus, © 2011 The Alegreya Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL-Alegreya.txt`).
 - **VT323** (`SOCK-LAUNDRY`): betűtípus, © 2011 The VT323 Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
-- **SRD 5.2.1** (`MISTY-PASS-2`, `MISTY-PASS-3`): a kasztok, a képességek, a próbák és a harc szabályai, egyszerűsítve és magyarra fordítva. This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+- **SRD 5.2.1** (`MISTY-PASS-2`, `MISTY-PASS-3`, `MISTY-PASS-4`): a kasztok, a képességek, a próbák és a harc szabályai, egyszerűsítve és magyarra fordítva. This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
 - Minden más rajz, hang és szöveg (a Ködhágó története és jelenetképei, a többi játék rajzai és hangjai) ehhez a jegyzethez készült. Az aknakereső záró dallama és a temetőben az elalvás hangja Johannes Brahms bölcsődala (1868), közkincs.
 
 ## A PDF elkészítése
