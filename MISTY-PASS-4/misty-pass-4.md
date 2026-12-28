@@ -36,7 +36,7 @@ Ez az ötlet régi. 1984-ben az *Elite* nyolc galaxist mutatott, mindegyikben 25
 
 ![A negyedik rész folyamatábrája](img/story-chart-4.svg)
 
-A sárga dobozok ezúttal barlangok, mindegyik mögött egy egész szint. A mellettük álló szó a terv neve, erről a 14.3. pontban lesz szó. A narancssárga nyilak megint visszavisznek: a vereség itt sem végleges.
+A sárga dobozok ezúttal barlangok, mindegyik mögött egy egész szint. A dobozban lévő kisebb szó a terv neve, erről a 14.3. pontban lesz szó. A narancssárga nyilak megint visszavisznek: a vereség itt sem végleges.
 
 Egy szint szabályai:
 
@@ -46,7 +46,7 @@ Egy szint szabályai:
 4. Aki alvóra támad, az előnyben kezd.
 5. Van egy láda, és van egy forrás, amelynél egyszer megpihenhetsz.
 6. Az életerőd és a mozdulataid készlete az egész szintre szól, nem egy harcra.
-7. A szörnyeket nem kötelező legyőzni. A kijáratot kell megtalálni.
+7. A kijáratot kell megtalálni, nem a szörnyeket legyőzni. A legtöbbjük kikerülhető, de előfordul, hogy valaki épp az egyetlen járatban alszik.
 
 A hetedik szabály fontosabb, mint amilyennek látszik. Tapasztalat nem jár a harcért, tehát a lopakodó zsivány ugyanolyan jól játszik, mint a harcos, aki mindenkit felébreszt.
 
@@ -291,7 +291,7 @@ public class Mole(int seed)
 - **A `new(seed)`** a véletlen magja. A vakond minden döntése ebből a számból következik: ha ugyanazt a számot kapja, ugyanazt a barlangot ássa. A `GD.Randf` erre nem jó, mert azt mindenki használja, és akkor a barlang attól is függne, hányszor gurult előtte a kocka.
 - **Az `Attempts`** nélkül a program végtelen ciklusba kerülhetne. Ha egy kis területre húsz üreget kérsz, a huszadiknak már biztosan nem lesz hely. Ötszáz próba után a vakond vállat von, és annyival dolgozik, amennyi van.
 - **A `DigDen`** a kör képletét használja, csak előbb elosztja a két irányt a sugárral. Ettől lesz a körből lapos kör.
-- **A `DigTunnel`** minden lépésnél közelebb kerül a célhoz, ezért biztosan odaér. A `_random.Next(4) == 0` annyit tud, hogy a vakond átlagosan minden negyedik lépésnél meggondolja magát, és a másik irányba halad tovább. Enélkül minden járat egyetlen derékszögű kanyar lenne.
+- **A `DigTunnel`** minden lépésnél közelebb kerül a célhoz, ezért biztosan odaér. A `_random.Next(4) == 0` annyit tud, hogy a vakond átlagosan minden negyedik lépésnél meggondolja magát, és a másik irányba halad tovább. Enélkül minden járat egyetlen derékszögű kanyar lenne. Ha az egyik irányban már célba ért, onnantól csak a másikban halad.
 - **A `dens[^1]`** az utolsó üreg.
 
 ### Megnézzük
@@ -388,7 +388,7 @@ public Dictionary<Vector2I, int> GetDistances(Vector2I start)
 ```
 
 - **A `waiting`** azokat a mezőket tartja, amelyeket a víz már elért, de a szomszédaikat még nem. A sor elejéről vesszük ki őket, és a végére tesszük az újakat. Emiatt előbb jön minden kétlépéses mező, mint az első háromlépéses.
-- **A `TryAdd`** egyszerre ellenőriz és ír. Hamisat ad, ha a mező már szerepel a szótárban. Akkor a víz rövidebb úton ért oda, nincs vele dolgunk.
+- **A `TryAdd`** egyszerre ellenőriz és ír. Hamisat ad, ha a mező már szerepel a szótárban. Akkor a víz egy másik úton már odaért, ugyanolyan gyorsan vagy gyorsabban, nincs vele dolgunk.
 
 > **Ki találta ki?** Konrad Zuse írta le először, 1945-ben, egy doktori dolgozatban, amelyet nem fogadtak el. Tizennégy évvel később Edward F. Moore újra kitalálta, mégpedig arra, hogyan lehet a legrövidebb úton kijutni egy *labirintusból*.
 
@@ -1377,7 +1377,7 @@ public bool HasAdvantage { get; set; }
 
 ```csharp
 /// <summary>Sérült, vagy elhasznált valamit. Ilyenkor van értelme pihenni.</summary>
-public bool IsTired => HitPoints < Sheet.HitPoints || _used.Count > 0;
+public bool IsTired => HitPoints < Sheet.HitPoints || _used.Keys.Any(move => move.Uses is not null);
 ```
 
 ```csharp
@@ -1409,8 +1409,13 @@ public class Expedition
     /// <summary>Ennél messzebbről a szörny már nem követi a hőst, inkább visszaalszik.</summary>
     private const int LosingDistance = 9;
 
+    /// <summary>Aki most ébredt, az álmos: minden negyedik lépésnél megáll ásítani. Ezért lehet elfutni előle.</summary>
+    private const int YawnEvery = 4;
+
     private readonly Hero _hero;
     private readonly HashSet<Vector2I> _known = [];
+
+    private int _steps;
 
     public event Action<Creature> WokeUp;
     public event Action<Creature> FellAsleep;
@@ -1440,6 +1445,8 @@ public class Expedition
     public bool IsSpringUsed { get; private set; }
 
     public int Sight => _hero.Sight;
+
+    public int Noise => _hero.Noise;
 
     public bool IsAtExit => Position == Cave.Exit;
 
@@ -1522,6 +1529,7 @@ public class Expedition
             IsChestOpen = true;
             string loot = _hero.FindLoot();
             Fighter.Sheet = _hero.Sheet;
+            LookAround();
             ChestOpened?.Invoke(loot);
         }
 
@@ -1537,12 +1545,13 @@ public class Expedition
     private void MoveCreatures()
     {
         Dictionary<Vector2I, int> distances = Cave.GetDistances(Position);
+        _steps++;
 
         foreach (Creature creature in Creatures)
         {
             int distance = distances[creature.Cell];
 
-            if (!creature.IsAwake && distance <= _hero.Noise)
+            if (!creature.IsAwake && distance <= Noise)
             {
                 creature.IsAwake = true;
                 WokeUp?.Invoke(creature);
@@ -1552,7 +1561,7 @@ public class Expedition
                 creature.IsAwake = false;
                 FellAsleep?.Invoke(creature);
             }
-            else if (creature.IsAwake)
+            else if (creature.IsAwake && _steps % YawnEvery != 0)
             {
                 Chase(creature, distances);
             }
@@ -1583,7 +1592,7 @@ public class Expedition
 - **A `Zip`** két listát összecipzároz: az első név az első helyre kerül, a második a másodikra.
 - **A `MoveCreatures`** egyszer számolja ki a távolságokat, a *hőstől* mérve, és ez minden szörnynek elég. A hang sem megy át a sziklán: a távolság lépésekben van megadva, tehát a fal túloldalán alvó goblin nem hall meg.
 - **A `Chase`** a négy szomszédos mező közül arra lép, amelyiken a legkisebb szám van. Más dolga nincs. A szörny nem tudja, hol vagy, csak azt, merre lejt a térkép. Az `Append(creature.Cell)` miatt helyben is maradhat, ha mindenki más útban van.
-- **A `LosingDistance`** a menekülő barátja. Aki kilenc lépésnél jobban lemarad, visszaalszik.
+- **A `YawnEvery` és a `LosingDistance`** a menekülő barátai. Aki az imént ébredt, az minden negyedik lépésnél megáll ásítani, és aki kilenc lépésnél jobban lemarad, visszaalszik. Az első változatban nem ásítottak. Mindenki pont olyan gyors volt, mint a hős, és soha senki nem maradt le.
 - **Az események** szólnak a képernyőnek, ha történt valami. A robot majd fel sem iratkozik rájuk, és attól még minden működik.
 - **Az `Opponent`** nem esemény, hanem adat, mert a harcot meg kell várni. A képernyő minden lépés után megnézi, van-e.
 
@@ -1627,6 +1636,7 @@ private HealthBar _heroBar;
 ```csharp
 private Token _chest;
 private Token _spring;
+private int _seed;
 ```
 
 A `_Ready` metódusba:
@@ -1643,8 +1653,8 @@ A `_creatures` szótár köti össze a szabályokat a képpel: melyik szörnyhö
 /// <summary>Lejátszik egy teljes barlangjárást. Igazat ad, ha a hős kijutott.</summary>
 public async Task<bool> Explore(CavePlan plan, Hero hero)
 {
-    int seed = GD.RandRange(1, 99999);
-    _expedition = new Expedition(new Mole(seed).Dig(plan), plan, hero);
+    _seed = GD.RandRange(1, 99999);
+    _expedition = new Expedition(new Mole(_seed).Dig(plan), plan, hero);
     _expedition.WokeUp += WakeCreature;
     _expedition.FellAsleep += creature => WriteLine($"{creature.Kind.Name}: visszaaludt.");
     _expedition.ChestOpened += OpenChest;
@@ -1655,9 +1665,9 @@ public async Task<bool> Explore(CavePlan plan, Hero hero)
     _mist.Cover(_expedition.Cave, new Color(plan.Mist), _ground.TileSet.TileSize.X);
     _heroBar.SetUp(_expedition.Fighter);
     _titleLabel.Text = plan.Name;
-    _statsLabel.Text = $"{seed}. barlang\nEllátsz: {hero.Sight} mezőre\nHallanak: {hero.Noise} lépésről";
     _log.Clear();
     WriteLine("Leértél. Nyilakkal vagy WASD-vel lépkedhetsz.");
+    ShowStats();
     ShowSight();
     Show();
 
@@ -1756,7 +1766,7 @@ private void ShowSight()
 }
 ```
 
-A három eseménykezelő:
+A három eseménykezelő, és a felirat, amelyet a láda is megváltoztathat, mert egy szemüveggel messzebb látsz:
 
 ```csharp
 private void WakeCreature(Creature creature)
@@ -1768,7 +1778,15 @@ private void OpenChest(string loot)
 {
     _chest.Picture = LoadToken("chest-open");
     _heroBar.SetUp(_expedition.Fighter);
+    ShowStats();
     WriteLine(loot is null ? "A láda üres. Mindened megvan." : $"A ládában: {Item.Describe(loot)}.");
+}
+
+/// <summary>A láda után újra ki kell írni, mert a tárgyak ezeket a számokat is megváltoztatják.</summary>
+private void ShowStats()
+{
+    _statsLabel.Text = $"{_seed}. barlang\nEllátsz: {_expedition.Sight} mezőre\n"
+        + $"Hallanak: {_expedition.Noise} lépésről";
 }
 
 private void UseSpring()
@@ -1955,29 +1973,31 @@ A robot nem csal: a `ChooseGoal` csak olyasmiről dönt, amit a hős már látot
 Nyisd meg a `balance.tscn` scene-t, és **F6**. Legyen fél perc türelmed, a robot ezerhatszázszor mászik le:
 
 ```text
-bats, Varázsló: 100%, 75 lépés, a végén 85% életerő
-bats, Zsivány: 96%, 80 lépés, a végén 87% életerő
-bats, Harcos: 100%, 82 lépés, a végén 78% életerő
-bats, Pap: 98%, 74 lépés, a végén 78% életerő
-goblins, Varázsló: 91%, 101 lépés, a végén 78% életerő
-goblins, Zsivány: 97%, 101 lépés, a végén 83% életerő
+bats, Varázsló: 95%, 73 lépés, a végén 87% életerő
+bats, Zsivány: 100%, 82 lépés, a végén 86% életerő
+bats, Harcos: 100%, 81 lépés, a végén 78% életerő
+bats, Pap: 99%, 75 lépés, a végén 79% életerő
+goblins, Varázsló: 92%, 100 lépés, a végén 79% életerő
+goblins, Zsivány: 95%, 99 lépés, a végén 84% életerő
 goblins, Harcos: 98%, 102 lépés, a végén 76% életerő
-goblins, Pap: 92%, 94 lépés, a végén 75% életerő
-goblins-calm, Varázsló: 100%, 97 lépés, a végén 84% életerő
-goblins-calm, Zsivány: 99%, 99 lépés, a végén 86% életerő
-goblins-calm, Harcos: 100%, 100 lépés, a végén 82% életerő
-goblins-calm, Pap: 100%, 92 lépés, a végén 83% életerő
-drafts, Varázsló: 66%, 120 lépés, a végén 72% életerő
-drafts, Zsivány: 87%, 123 lépés, a végén 77% életerő
-drafts, Harcos: 99%, 131 lépés, a végén 71% életerő
-drafts, Pap: 59%, 104 lépés, a végén 72% életerő
+goblins, Pap: 94%, 95 lépés, a végén 75% életerő
+goblins-calm, Varázsló: 100%, 100 lépés, a végén 85% életerő
+goblins-calm, Zsivány: 100%, 99 lépés, a végén 89% életerő
+goblins-calm, Harcos: 99%, 99 lépés, a végén 83% életerő
+goblins-calm, Pap: 99%, 93 lépés, a végén 81% életerő
+drafts, Varázsló: 66%, 117 lépés, a végén 73% életerő
+drafts, Zsivány: 96%, 125 lépés, a végén 75% életerő
+drafts, Harcos: 98%, 129 lépés, a végén 70% életerő
+drafts, Pap: 73%, 115 lépés, a végén 74% életerő
 ```
+
+A te számaid nem pontosan ezek lesznek. A barlangok ugyanazok, hiszen a számuk nullától kilencvenkilencig megy, a kocka viszont minden futásnál másképp gurul. Száz barlangnál tíz százalék eltérés is belefér.
 
 Olvassuk el, mit mond:
 
 - **Az első szint bemelegítés**, és ez rendben is van. Itt tanulod meg, hogyan mozogj.
 - **A goblinok nyugodtan veszélytelenebbek**, mint pánikban. Aki a könyvben szépen beszél velük, könnyebb szintet kap. A karizma itt három goblint ér.
-- **A piszkozatok nehezek**, a varázslónak és a papnak főleg. A robotnál viszont egyetlen tárgy sincs. Két tárggyal (annyi biztosan összegyűlik addig, ha kinyitod a ládákat) négyszáz barlangon a varázsló 75, a zsivány 93, a harcos 99, a pap 88 százalékot ért el.
+- **A piszkozatok nehezek**, a varázslónak és a papnak főleg. A robotnál viszont egyetlen tárgy sincs. Két tárggyal (annyi biztosan összegyűlik addig, ha kinyitod a ládákat) négyszáz barlangon a varázsló 80, a zsivány 95, a harcos 98, a pap 92 százalékot ért el.
 
 A vereség pedig nem a vége: egy gombóc papírban ébredsz, és a vakond addigra új barlangot ásott.
 
@@ -2019,7 +2039,7 @@ Töröld a `save.json` fájlt, és kezdd el a könyvet az elején, a fogadó abl
 - ☐ A sarkon túlra nem látsz, a falakat viszont látod.
 - ☐ Ahol már jártál, ott félhomály van, nem sűrű köd.
 - ☐ A pap messzebb lát, mint a harcos, a zsiványt pedig nehezebben hallják meg.
-- ☐ Aki lemarad, visszaalszik.
+- ☐ Ha elég messzire futsz valaki elől, visszaalszik.
 - ☐ Harc után az életerőd annyi, amennyi maradt, a forrásnál megint teli.
 - ☐ A forrás csak egyszer jó, és teli életerővel nem használod el véletlenül.
 - ☐ Vereség után új barlangot kapsz, nem ugyanazt.
@@ -2048,6 +2068,7 @@ Töröld a `save.json` fájlt, és kezdd el a könyvet az elején, a fogadó abl
 - **Ajtó és kulcs:** a kulcs csak olyan helyen lehet, ahová az ajtó nélkül is el lehet jutni. A `GetDistances` megmondja, hol lehet.
 - **Csapda:** bölcsességpróba, mielőtt rálépnél.
 - **Mentés a barlang közepén:** elég a barlang száma, a helyed és a sebeid. A falakat nem kell elmenteni.
+- **Udvarias alvók:** feküdjön mindenki olyan mezőre, amelynek legalább három szomszédja járat. Így ritkábban zárja el valaki az utat.
 - **Végleges halál, száz szint, találomra összerakott szörnyek:** ezt már *roguelike*-nak hívják, és amit most megírtál, az az első fele.
 - **A te barlangod:** más ásóval. A vakond járatokat ás, de lehet víz, amely kimossa, vagy termeszek, amelyek szobákat építenek. A `Cave` osztálynak mindegy, ki készítette.
 

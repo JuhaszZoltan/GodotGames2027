@@ -23,7 +23,7 @@ public class Combatant(string name, Sheet sheet)
     public bool IsDown => HitPoints == 0;
 
     /// <summary>Sérült, vagy elhasznált valamit. Ilyenkor van értelme pihenni.</summary>
-    public bool IsTired => HitPoints < Sheet.HitPoints || _used.Count > 0;
+    public bool IsTired => HitPoints < Sheet.HitPoints || _used.Keys.Any(move => move.Uses is not null);
 
     public int? GetUsesLeft(Move move)
     {

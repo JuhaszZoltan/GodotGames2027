@@ -44,6 +44,7 @@ public partial class CaveScreen : Control
     private Token _hero;
     private Token _chest;
     private Token _spring;
+    private int _seed;
 
     public override void _Ready()
     {
@@ -75,8 +76,8 @@ public partial class CaveScreen : Control
     /// <summary>Lejátszik egy teljes barlangjárást. Igazat ad, ha a hős kijutott.</summary>
     public async Task<bool> Explore(CavePlan plan, Hero hero)
     {
-        int seed = GD.RandRange(1, 99999);
-        _expedition = new Expedition(new Mole(seed).Dig(plan), plan, hero);
+        _seed = GD.RandRange(1, 99999);
+        _expedition = new Expedition(new Mole(_seed).Dig(plan), plan, hero);
         _expedition.WokeUp += WakeCreature;
         _expedition.FellAsleep += creature => WriteLine($"{creature.Kind.Name}: visszaaludt.");
         _expedition.ChestOpened += OpenChest;
@@ -87,9 +88,9 @@ public partial class CaveScreen : Control
         _mist.Cover(_expedition.Cave, new Color(plan.Mist), _ground.TileSet.TileSize.X);
         _heroBar.SetUp(_expedition.Fighter);
         _titleLabel.Text = plan.Name;
-        _statsLabel.Text = $"{seed}. barlang\nEllátsz: {hero.Sight} mezőre\nHallanak: {hero.Noise} lépésről";
         _log.Clear();
         WriteLine("Leértél. Nyilakkal vagy WASD-vel lépkedhetsz.");
+        ShowStats();
         ShowSight();
         Show();
 
@@ -244,7 +245,15 @@ public partial class CaveScreen : Control
         _chestSound.Play();
         _chest.Picture = LoadToken("chest-open");
         _heroBar.SetUp(_expedition.Fighter);
+        ShowStats();
         WriteLine(loot is null ? "A láda üres. Mindened megvan." : $"A ládában: {Item.Describe(loot)}.");
+    }
+
+    /// <summary>A láda után újra ki kell írni, mert a tárgyak ezeket a számokat is megváltoztatják.</summary>
+    private void ShowStats()
+    {
+        _statsLabel.Text = $"{_seed}. barlang\nEllátsz: {_expedition.Sight} mezőre\n"
+            + $"Hallanak: {_expedition.Noise} lépésről";
     }
 
     private void UseSpring()

@@ -9,8 +9,13 @@ public class Expedition
     /// <summary>Ennél messzebbről a szörny már nem követi a hőst, inkább visszaalszik.</summary>
     private const int LosingDistance = 9;
 
+    /// <summary>Aki most ébredt, az álmos: minden negyedik lépésnél megáll ásítani. Ezért lehet elfutni előle.</summary>
+    private const int YawnEvery = 4;
+
     private readonly Hero _hero;
     private readonly HashSet<Vector2I> _known = [];
+
+    private int _steps;
 
     public event Action<Creature> WokeUp;
     public event Action<Creature> FellAsleep;
@@ -40,6 +45,8 @@ public class Expedition
     public bool IsSpringUsed { get; private set; }
 
     public int Sight => _hero.Sight;
+
+    public int Noise => _hero.Noise;
 
     public bool IsAtExit => Position == Cave.Exit;
 
@@ -122,6 +129,7 @@ public class Expedition
             IsChestOpen = true;
             string loot = _hero.FindLoot();
             Fighter.Sheet = _hero.Sheet;
+            LookAround();
             ChestOpened?.Invoke(loot);
         }
 
@@ -137,12 +145,13 @@ public class Expedition
     private void MoveCreatures()
     {
         Dictionary<Vector2I, int> distances = Cave.GetDistances(Position);
+        _steps++;
 
         foreach (Creature creature in Creatures)
         {
             int distance = distances[creature.Cell];
 
-            if (!creature.IsAwake && distance <= _hero.Noise)
+            if (!creature.IsAwake && distance <= Noise)
             {
                 creature.IsAwake = true;
                 WokeUp?.Invoke(creature);
@@ -152,7 +161,7 @@ public class Expedition
                 creature.IsAwake = false;
                 FellAsleep?.Invoke(creature);
             }
-            else if (creature.IsAwake)
+            else if (creature.IsAwake && _steps % YawnEvery != 0)
             {
                 Chase(creature, distances);
             }
