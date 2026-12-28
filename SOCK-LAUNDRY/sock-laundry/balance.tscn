@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://coyginbtjn3je"]
+
+[ext_resource type="Script" uid="uid://cqwr8r5qc1bt6" path="res://Balance.cs" id="1"]
+
+[node name="Balance" type="Node" unique_id=1699918208]
+script = ExtResource("1")

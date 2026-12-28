@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cai3my37uufi7"]
+
+[ext_resource type="Script" uid="uid://h32bk0g7dnvi" path="res://OrderRow.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://bwobl33xxp8el" path="res://images/striped.svg" id="2"]
+
+[node name="OrderRow" type="HBoxContainer" unique_id=429596003]
+offset_right = 108.0
+offset_bottom = 48.0
+theme_override_constants/separation = 8
+script = ExtResource("1")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1610808373]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="." unique_id=1376996461]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "9"

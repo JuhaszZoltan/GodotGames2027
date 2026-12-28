@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cj72driipvsql"]
+
+[ext_resource type="Texture2D" uid="uid://bwobl33xxp8el" path="res://images/striped.svg" id="1"]
+[ext_resource type="Script" uid="uid://daxeagcxnan64" path="res://SockView.cs" id="2"]
+[ext_resource type="Texture2D" uid="uid://c1egm2fygu5bv" path="res://images/bubble.svg" id="3"]
+
+[node name="Sock" type="Sprite2D" unique_id=319207003]
+texture = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Bubble" type="Sprite2D" parent="." unique_id=224853167]
+visible = false
+texture = ExtResource("3")

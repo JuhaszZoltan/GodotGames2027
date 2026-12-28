@@ -28,6 +28,7 @@ GAMES = {
     "SLEEPING-HEDGEHOGS/sleeping-hedgehogs": ("SleepingHedgehogs", "Pszt, alszanak!", "Bal gomb: gereblye. Jobb gomb: tábla."),
     "LAST-CANDLE/last-candle": ("LastCandle", "Csonkig égve", "Nyilak vagy WASD: mozgás. Esc: szünet. Enter: indítás, folytatás."),
     "RUNAWAY-EGGS/runaway-eggs": ("RunawayEggs", "Elgurult a tojás!", "Nyilak vagy WASD: lépés. Z: vissza. R: elölről. Esc: pályák."),
+    "SOCK-LAUNDRY/sock-laundry": ("SockLaundry", "Három láb, három zokni", "Egér: húzd a zoknit a szomszédja helyére."),
 }
 
 SRD = ("Szabályok: This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the "

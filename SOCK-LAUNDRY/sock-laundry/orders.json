@@ -1,0 +1,74 @@
+[
+  {
+    "customer": "Ödön",
+    "image": "odon",
+    "request": "Három lábam van, és mindhárom fázik. Csíkosat szeretnék. Hármat. A többi tartalék.",
+    "thanks": "Mind a három egyforma! Otthon el sem fogják hinni.",
+    "wanted": { "striped": 9 },
+    "drum": [ "striped", "dotted", "hearts", "ducks", "argyle" ],
+    "minutes": 10
+  },
+  {
+    "customer": "Lujza néni",
+    "image": "lujza",
+    "request": "Az unokáimnak viszem, hatan vannak. Számolj utána, én már nem merek.",
+    "thanks": "Tizennyolc. Jaj, de jó! Most már csak a kesztyűk hiányoznak. Hat kéz fejenként.",
+    "wanted": { "dotted": 9, "hearts": 9 },
+    "drum": [ "striped", "dotted", "hearts", "ducks", "argyle" ],
+    "minutes": 10
+  },
+  {
+    "customer": "Bruno, a postás",
+    "image": "bruno",
+    "request": "Lyukasat kérek. Egész nap gyalogolok, valahol ki kell jönnie a melegnek.",
+    "thanks": "Ó, de jól szellőzik! Leveled is jött. A mosógépnek.",
+    "wanted": { "holey": 15 },
+    "drum": [ "striped", "dotted", "holey", "ducks", "argyle", "stars" ],
+    "minutes": 20
+  },
+  {
+    "customer": "A nagyságos asszony",
+    "image": "nagysagos",
+    "request": "Csillagosat. De szolidat. Nem szeretném, ha felismernének.",
+    "thanks": "Tökéletes. Ugye nem látszom?",
+    "wanted": { "stars": 12, "argyle": 9 },
+    "drum": [ "stars", "dotted", "holey", "hearts", "argyle", "flames" ],
+    "minutes": 18
+  },
+  {
+    "customer": "Valaki az ágy alól",
+    "image": "valaki",
+    "request": "Ne nézz ide. Tedd csak le a küszöbre. Kockásat. És szívecskéset, de azt ne mondd el senkinek.",
+    "thanks": "Köszönöm. Ma éjjel nem morgok.",
+    "wanted": { "argyle": 12, "hearts": 12 },
+    "drum": [ "striped", "hearts", "holey", "ducks", "argyle", "flames" ],
+    "minutes": 20
+  },
+  {
+    "customer": "Dr. Polip",
+    "image": "polip",
+    "request": "Nyolc lábam van. A háromból az mennyi? Mindegy, legyen kilenc mindegyikből. Egy mindig elvész.",
+    "thanks": "Nyolc rajtam, egy tartalék. Várj csak. Hol a tartalék?",
+    "wanted": { "ducks": 9, "stars": 9, "flames": 9 },
+    "drum": [ "striped", "dotted", "stars", "holey", "ducks", "argyle", "flames" ],
+    "minutes": 20
+  },
+  {
+    "customer": "Százlábú Szilárd",
+    "image": "szilard",
+    "request": "Kilencvenkilenc zokni kell. A minta mindegy. Az egyik lábam gipszben van.",
+    "thanks": "Kilencvenhét, kilencvennyolc, kilencvenkilenc. Holnapra fel is húztam mindet.",
+    "wanted": { "any": 99 },
+    "drum": [ "striped", "dotted", "hearts", "stars", "ducks", "argyle", "flames" ],
+    "minutes": 24
+  },
+  {
+    "customer": "Egy goblin",
+    "image": "goblin",
+    "request": "Volt egy ládám: harminc zokni, nincs köztük két egyforma. Valaki kinyitotta. Csak két lábam van. Úgy is lehet?",
+    "thanks": "Két egyforma! És egy harmadik, ha megint elveszne. Szólhattam volna előbb is.",
+    "wanted": { "flames": 12, "holey": 12, "striped": 6 },
+    "drum": [ "striped", "dotted", "hearts", "holey", "ducks", "stars", "flames" ],
+    "minutes": 26
+  }
+]

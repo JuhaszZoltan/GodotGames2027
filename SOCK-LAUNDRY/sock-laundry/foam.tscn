@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dqjd3tl36vu0t"]
+
+[ext_resource type="Texture2D" uid="uid://ciailv1polqdy" path="res://images/foam.svg" id="1"]
+[ext_resource type="Script" uid="uid://df5xpne6byv8h" path="res://Foam.cs" id="2"]
+
+[node name="Foam" type="CPUParticles2D" unique_id=1288044856]
+emitting = false
+amount = 5
+texture = ExtResource("1")
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.9
+emission_shape = 1
+emission_sphere_radius = 16.0
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, -120)
+initial_velocity_min = 30.0
+initial_velocity_max = 90.0
+scale_amount_min = 0.25
+scale_amount_max = 0.8
+script = ExtResource("2")

@@ -1,0 +1,42 @@
+[gd_resource type="Theme" format=3 uid="uid://dci7dafk75l2b"]
+
+[ext_resource type="FontFile" uid="uid://cjq2gj3wcyng3" path="res://fonts/Baloo2-SemiBold.ttf" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="ButtonActive"]
+bg_color = Color(1, 0.93, 0.55, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.812, 0.329, 0.259, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="Button"]
+bg_color = Color(1, 0.847, 0.29, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.812, 0.329, 0.259, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 22
+Button/colors/font_color = Color(0.165, 0.141, 0.216, 1)
+Button/colors/font_focus_color = Color(0.165, 0.141, 0.216, 1)
+Button/colors/font_hover_color = Color(0.165, 0.141, 0.216, 1)
+Button/colors/font_hover_pressed_color = Color(0.165, 0.141, 0.216, 1)
+Button/colors/font_pressed_color = Color(0.165, 0.141, 0.216, 1)
+Button/styles/focus = SubResource("ButtonActive")
+Button/styles/hover = SubResource("ButtonActive")
+Button/styles/normal = SubResource("Button")
+Button/styles/pressed = SubResource("ButtonActive")
+Label/colors/font_color = Color(0.165, 0.141, 0.216, 1)
+Label/constants/line_spacing = -4

@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://ckej2sg6nrg27"]
+
+[ext_resource type="Script" uid="uid://3o82shp08ek4" path="res://Counter.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://cai3my37uufi7" path="res://order_row.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://mi52mfgj7cbj" path="res://images/odon.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://bf5yy27q0ggps" path="res://images/speech.svg" id="4"]
+[ext_resource type="Texture2D" uid="uid://bpxrfa6rqdmoh" path="res://images/slip.svg" id="5"]
+
+[node name="Counter" type="Control" unique_id=1926327020]
+custom_minimum_size = Vector2(476, 632)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 476.0
+offset_bottom = 632.0
+script = ExtResource("1")
+_orderRowScene = ExtResource("2")
+
+[node name="Picture" type="TextureRect" parent="." unique_id=1373929939]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 212.0
+offset_right = 330.0
+offset_bottom = 584.0
+texture = ExtResource("3")
+
+[node name="Speech" type="TextureRect" parent="." unique_id=482876463]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 460.0
+offset_bottom = 204.0
+texture = ExtResource("4")
+
+[node name="NameLabel" type="Label" parent="Speech" unique_id=348969267]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 26.0
+offset_top = 12.0
+offset_right = 418.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.812, 0.329, 0.259, 1)
+theme_override_font_sizes/font_size = 24
+text = "Név"
+
+[node name="SpeechLabel" type="Label" parent="Speech" unique_id=1722782948]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(392, 0)
+layout_mode = 0
+offset_left = 26.0
+offset_top = 44.0
+offset_right = 418.0
+offset_bottom = 156.0
+text = "Ide kerül, mit kér."
+autowrap_mode = 3
+
+[node name="Slip" type="TextureRect" parent="." unique_id=2141961911]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 220.0
+offset_right = 466.0
+offset_bottom = 482.0
+texture = ExtResource("5")
+
+[node name="TitleLabel" type="Label" parent="Slip" unique_id=1919416437]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 26.0
+offset_right = 124.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 20
+text = "Kell még"
+horizontal_alignment = 1
+
+[node name="OrderList" type="VBoxContainer" parent="Slip" unique_id=1322413424]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 64.0
+offset_right = 120.0
+offset_bottom = 234.0
+theme_override_constants/separation = 6
+
+[node name="NextButton" type="Button" parent="." unique_id=2073152741]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 338.0
+offset_top = 498.0
+offset_right = 478.0
+offset_bottom = 556.0
+text = "Következő!"

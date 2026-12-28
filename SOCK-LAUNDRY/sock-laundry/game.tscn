@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://culyn2te4s033"]
+
+[ext_resource type="Script" uid="uid://c1gjtghdl7mu4" path="res://Game.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://dce6wp70h0ve6" path="res://images/room.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://xb8pmmfl21ap" path="res://images/machine.svg" id="3"]
+[ext_resource type="PackedScene" uid="uid://dup721fvs65q2" path="res://drum.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://b23o6ndqq1a03" path="res://images/glass.svg" id="5"]
+[ext_resource type="FontFile" uid="uid://c5k01jixe2qng" path="res://fonts/VT323-Regular.ttf" id="6"]
+[ext_resource type="PackedScene" uid="uid://ckej2sg6nrg27" path="res://counter.tscn" id="7"]
+[ext_resource type="AudioStream" uid="uid://c0bersnnq44c4" path="res://sounds/swap.wav" id="8"]
+[ext_resource type="AudioStream" uid="uid://dhrfbyk0g58nf" path="res://sounds/pop.wav" id="9"]
+[ext_resource type="AudioStream" uid="uid://mu45wp16wwmo" path="res://sounds/spin.wav" id="10"]
+[ext_resource type="AudioStream" uid="uid://dx7l76cx18fg1" path="res://sounds/done.wav" id="11"]
+[ext_resource type="AudioStream" uid="uid://buh02osis0u8w" path="res://sounds/late.wav" id="12"]
+[ext_resource type="AudioStream" uid="uid://5qjb2lsocxhs" path="res://sounds/burp.wav" id="13"]
+
+[node name="Game" type="Control" unique_id=153923845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Room" type="TextureRect" parent="." unique_id=2003382492]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Machine" type="TextureRect" parent="." unique_id=1766591928]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -638.0
+offset_right = 652.0
+offset_bottom = -10.0
+grow_vertical = 0
+texture = ExtResource("3")
+
+[node name="Drum" parent="Machine" unique_id=437719234 instance=ExtResource("4")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 48.0
+offset_top = 100.0
+offset_right = 592.0
+offset_bottom = 576.0
+
+[node name="Glass" type="TextureRect" parent="Machine" unique_id=1357123121]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 93.0
+offset_right = 599.0
+offset_bottom = 583.0
+mouse_filter = 2
+texture = ExtResource("5")
+
+[node name="ManualLabel" type="Label" parent="Machine" unique_id=654614027]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 16.0
+offset_right = 188.0
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 15
+text = "Húzd a zoknit
+a szomszédja helyére!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="Machine" unique_id=1283340544]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 214.0
+offset_top = 16.0
+offset_right = 326.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.427, 1, 0.62, 1)
+theme_override_fonts/font = ExtResource("6")
+theme_override_font_sizes/font_size = 44
+text = "0:10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpinButton" type="Button" parent="Machine" unique_id=1867585]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 420.0
+offset_top = 13.0
+offset_right = 620.0
+offset_bottom = 61.0
+theme_override_font_sizes/font_size = 20
+text = "Centrifuga (3 perc)"
+
+[node name="ChainLabel" type="Label" parent="Machine" unique_id=208038054]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 200.0
+offset_top = 258.0
+offset_right = 440.0
+offset_bottom = 418.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(1, 0.847, 0.29, 1)
+theme_override_colors/font_outline_color = Color(0.812, 0.329, 0.259, 1)
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 120
+text = "2×"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintTimer" type="Timer" parent="." unique_id=2087182669]
+wait_time = 6.0
+one_shot = true
+
+[node name="Counter" parent="." unique_id=539580924 instance=ExtResource("7")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 664.0
+offset_top = -648.0
+offset_right = 1140.0
+offset_bottom = -16.0
+grow_vertical = 0
+
+[node name="SwapSound" type="AudioStreamPlayer" parent="." unique_id=840654904]
+stream = ExtResource("8")
+volume_db = -8.0
+
+[node name="PopSound" type="AudioStreamPlayer" parent="." unique_id=1630279876]
+stream = ExtResource("9")
+volume_db = -5.0
+
+[node name="SpinSound" type="AudioStreamPlayer" parent="." unique_id=451258277]
+stream = ExtResource("10")
+volume_db = -6.0
+
+[node name="DoneSound" type="AudioStreamPlayer" parent="." unique_id=1375206784]
+stream = ExtResource("11")
+volume_db = -4.0
+
+[node name="LateSound" type="AudioStreamPlayer" parent="." unique_id=1968991417]
+stream = ExtResource("12")
+volume_db = -8.0
+
+[node name="BurpSound" type="AudioStreamPlayer" parent="." unique_id=514437744]
+stream = ExtResource("13")
+volume_db = -4.0

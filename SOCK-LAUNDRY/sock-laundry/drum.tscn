@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dup721fvs65q2"]
+
+[ext_resource type="Script" uid="uid://bcaf6uf87l4bi" path="res://Drum.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://cj72driipvsql" path="res://sock.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://dqjd3tl36vu0t" path="res://foam.tscn" id="3"]
+
+[node name="Drum" type="Control" unique_id=195323549]
+custom_minimum_size = Vector2(544, 476)
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 544.0
+offset_bottom = 476.0
+script = ExtResource("1")
+_sockScene = ExtResource("2")
+_foamScene = ExtResource("3")
