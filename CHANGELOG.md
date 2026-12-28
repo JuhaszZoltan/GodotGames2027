@@ -4,6 +4,10 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintájá
 
 ## [Unreleased]
 
+## [0.14.0] – 2026-12-28
+
+A II. és a III. rész: ezzel a jegyzet minden fejezete megvan.
+
 ### Új
 
 - 6. Space Invaders: Nem adjuk Riskát! (csoportok, ütközési rétegek és maszkok, lövedékek, interface, részecskék)
@@ -20,6 +24,11 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintájá
 ### Pontosítva
 
 - 2. Pong: mikor számít a billentyű helye, és mikor a betűje (magyar billentyűzeten a Z és az Y miatt)
+- A letölthető játékok legfeljebb 240 képkockát rajzolnak másodpercenként, akkor is, ha a videokártya beállítása kikapcsolja a V-Syncet
+
+### Letölthető
+
+- Három PDF, részenként egy, és tizenegy játék Windowson indítható változatban. A Ködhágó négy része egyetlen játék, az elejétől a végéig.
 
 ## [0.5.0] – 2026-12-28
 
@@ -35,4 +44,5 @@ Az első kiadás: a jegyzet I. része.
 - 5. A Ködhágó 2.: hős és kocka (kasztok, próbák, licencek, stáblista)
 - Mindegyik mellett ott a kész Godot-projekt (Godot 4.8, .NET 10), és minden játék letölthető Windowson indítható változatban is. A Ködhágó két része egyetlen játék.
 
+[0.14.0]: https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.14.0
 [0.5.0]: https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.5.0
