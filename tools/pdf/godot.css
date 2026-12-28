@@ -21,3 +21,11 @@ section[id^="ha-valami-nem-megy"] > table code { font-size: 7.6pt; padding: 0 2p
 li { margin: 1.6pt 0; }
 td { padding-top: 3.2pt; padding-bottom: 3.2pt; }
 h2 { margin-top: 13pt; }
+
+/* az „Ellenőrizd” listák négyzetei ne lógjanak ki a szedéstükörből */
+ul.task-list { margin-left: 3pt; }
+
+/* a Unity-táblázat vége ne maradjon egyedül egy oldalon */
+section[id^="ha-unity"] table { font-size: 8.6pt; }
+section[id^="ha-unity"] table code { font-size: 7.4pt; padding: 0 2pt; }
+section[id^="ha-unity"] td { padding-top: 1.6pt; padding-bottom: 1.6pt; }

@@ -4,11 +4,17 @@ Jegyzet kezdőknek: minden fejezet egy kész kis játék, más műfajban és má
 
 Minden játéknak saját mappája van. Benne a fejezet szövege (`.md`), a képei (`img`) és a kész Godot-projekt. A Godotban a projektet a Project Manager **Import** gombjával nyitod meg, a benne lévő `project.godot` fájlt kiválasztva.
 
-**Verzió:** [0.5.0](https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.5.0) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** a jegyzet [CC BY-NC-SA 4.0](LICENSE), a játékok kódja [MIT](LICENSE-CODE)
+**Verzió:** [0.5.0](https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.5.0) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/GodotGames2027/releases/latest
 
-A kiadás oldaláról részenként egy PDF és a játékok projektjei tölthetők le, egy zipben. A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
+A kiadás oldaláról letölthető:
+
+- részenként egy PDF (`GodotGamesNotes…`),
+- a játékok Godot-projektjei egy zipben (`GodotGamesFiles…`),
+- és ha csak játszanál, minden játék Windowson indítható változata (`…-win-x64.zip`). Csomagold ki, és indítsd el az `.exe` fájlt, telepíteni nem kell. Digitális aláírása nincs, ezért a Windows az első indításkor rákérdez: **További információ > Futtatás mindenképpen**.
+
+A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 
 | # | Fejezet | Mappa | Állapot |
 |---|---|---|---|
@@ -51,6 +57,8 @@ sh tools/build.sh 1
 
 Az eredmény a `godot-games-part-1.pdf`: az I. rész fejezetei egy fájlban, borítóval.
 
+A Windowson indítható játékokat a `tools/export_games.py` készíti, a Godot saját exportjával. Mindegyik zipben ott van a Godot és a .NET licence is.
+
 ## Verziószámozás
 
 - **1.0:** minden fejezet kész és lektorált.
@@ -63,6 +71,6 @@ Az eredmény a `godot-games-part-1.pdf`: az I. rész fejezetei egy fájlban, bor
 
 ## Licenc
 
-- **A jegyzet szövege, ábrái és a játékok saját rajzai, hangjai:** [Creative Commons Nevezd meg! – Ne add el! – Így add tovább! 4.0 Nemzetközi](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu) (CC BY-NC-SA 4.0). A teljes szöveg a [LICENSE](LICENSE) fájlban van.
-- **A játékok kódja** (a projektmappák C#-fájljai és scene-jei): MIT, a szövege a [LICENSE-CODE](LICENSE-CODE) fájlban van. A saját játékodhoz szabadon felhasználhatod.
+- **A jegyzet szövege, ábrái, valamint a játékok saját rajzai, hangjai és történetei** (a `story.json` fájlok): [Creative Commons Nevezd meg! – Ne add el! – Így add tovább! 4.0 Nemzetközi](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu) (CC BY-NC-SA 4.0). A teljes szöveg a [LICENSE](LICENSE) fájlban van.
+- **A játékok kódja** (a projektmappák C#-fájljai és scene-jei): MIT, a szövege minden projektmappában ott van (`LICENSE-CODE`). A saját játékodhoz szabadon felhasználhatod.
 - A fent felsorolt idegen anyagokra a saját licencük érvényes.

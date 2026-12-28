@@ -32,7 +32,7 @@ for path in PARTS[part]:
 
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 used = re.search(r"(?ms)^## Felhasznált anyagok\n(.*?)^## ", readme)[1].strip()
-license_part = "## Felhasznált anyagok\n\n" + used + "\n\nA jegyzet szövege, ábrái, saját rajzai és hangjai: CC BY-NC-SA 4.0. A játékok kódja: MIT."
+license_part = "## Felhasznált anyagok\n\n" + used + "\n\nA jegyzet szövege, ábrái, valamint a játékok saját rajzai, hangjai és történetei: CC BY-NC-SA 4.0. A játékok kódjának licence (MIT) a projektmappákban van."
 
 intro = (ROOT / f"tools/part-{part}.md").read_text(encoding="utf-8")
 intro = intro.replace("{{chapters}}", "| | Fejezet | A projekt mappája |\n|---|---|---|\n" + "\n".join(rows)).replace("{{license}}", license_part)

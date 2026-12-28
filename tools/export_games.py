@@ -1,0 +1,115 @@
+"""A kész játékokból Windowson indítható csomagot készít, játékonként egy zipet a release mappába.
+Használat: GODOT=<a Godot .NET-es változata> python3 tools/export_games.py <verzió> [játék...]
+Kell hozzá az export template (Editor > Manage Export Templates…). A projektek a legutóbbi commitból készülnek."""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+GAMES_DIR = ROOT / "tools/games"
+GODOT = os.environ.get("GODOT", "godot")
+
+# mappa: (a program neve, cím, irányítás)
+GAMES = {
+    "MISTY-PASS/misty-pass": ("MistyPass", "A Ködhágó", "Egér: kattints a választásodra."),
+    "PONG/pong": ("Pong", "Pong", "Szóköz: adogatás. Bal ütő: W és S, jobb ütő: fel és le nyíl.\r\n"
+                  "Amelyik ütőhöz senki sem nyúl, azt a gép mozgatja."),
+    "FLAPPY/flappy": ("Flappy", "Flappy", "Szóköz vagy kattintás: szárnycsapás."),
+    "SNAKE/snake": ("Snake", "Snake", "Nyilak vagy WASD: fordulás. Szóköz: indítás, szünet, folytatás.\r\n"
+                    "Indítás előtt és szünetben a nyilakkal kinézetet választasz."),
+    "MISTY-PASS-2/misty-pass-2": ("MistyPass2", "A Ködhágó 2.", "Egér: kattints a választásodra."),
+}
+
+SRD = ("Szabályok: This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the "
+       "Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons "
+       "Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. "
+       "A szabályokat egyszerűsítve és magyarra fordítva használjuk.\r\n")
+
+PRESET = """[preset.0]
+name="Windows Desktop"
+platform="Windows Desktop"
+runnable=true
+export_filter="all_resources"
+include_filter="*.json"
+
+[preset.0.options]
+binary_format/embed_pck=true
+binary_format/architecture="x86_64"
+application/modify_resources=true
+application/file_version="{version}.0"
+application/product_version="{version}.0"
+application/product_name="{title}"
+application/file_description="{title}"
+application/copyright="Juhász Zoltán"
+application/export_d3d12=2
+dotnet/include_debug_symbols=false
+"""
+
+README = """{title} {version}
+
+INDÍTÁS
+Csomagold ki a zip teljes tartalmát, és indítsd el a {name}.exe fájlt. Telepíteni nem kell.
+A mellette lévő data_… mappára szüksége van, ne mozgasd el mellőle.
+
+Az első indításkor a Windows figyelmeztethet, hogy ismeretlen a kiadó, mert a programnak nincs
+digitális aláírása. További információ > Futtatás mindenképpen.
+
+IRÁNYÍTÁS
+{controls}
+
+A JEGYZET, AMELYBEN EZ A JÁTÉK LÉPÉSRŐL LÉPÉSRE ELKÉSZÜL
+https://github.com/JuhaszZoltan/GodotGames2027
+
+LICENC
+A játék kódja: MIT (licenses mappa, LICENSE-CODE). A rajzok, a hangok és a szövegek: CC BY-NC-SA 4.0,
+https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu
+A Godot Engine, a .NET és a betűtípus licence szintén a licenses mappában van.
+Godot-logó az induláskor: © 2017 Andrea Calabró, CC BY 4.0.
+{srd}"""
+
+
+def run(*command, cwd=None):
+    result = subprocess.run(command, cwd=cwd, text=True, capture_output=True, check=False)
+    return result.returncode, result.stdout + result.stderr
+
+
+def export(folder, version, work):
+    name, title, controls = GAMES[folder]
+    project, package = work / name / "project", work / name / "package"
+    project.mkdir(parents=True)
+    package.mkdir()
+    archive = work / name / "source.tar"
+    subprocess.run(["git", "archive", "-o", archive, f"HEAD:{folder}"], cwd=ROOT, check=True)
+    shutil.unpack_archive(archive, project, filter="data")
+    # az .exe ikonja a játéké, nem a Godoté
+    shutil.copy(GAMES_DIR / f"{folder.split('/')[1]}.svg", project / "icon.svg")
+    (project / "export_presets.cfg").write_text(PRESET.format(version=version, title=title), encoding="utf-8")
+
+    code, log = run("dotnet", "build", "-v", "q", cwd=project)
+    if code == 0:
+        code, log = run(GODOT, "--headless", "--path", project, "--import")
+        code, log = run(GODOT, "--headless", "--path", project, "--export-release", "Windows Desktop", package / f"{name}.exe")
+    if code != 0 or not (package / f"{name}.exe").exists():
+        sys.exit(f"{name}: sikertelen export\n{log}")
+
+    shutil.copytree(GAMES_DIR / "licenses", package / "licenses")
+    shutil.copy(project / "LICENSE-CODE", package / "licenses")
+    for font_license in project.glob("fonts/OFL.txt"):
+        shutil.copy(font_license, package / "licenses/font-ofl.txt")
+    readme = README.format(name=name, title=title, version=version, controls=controls,
+                           srd=SRD if name == "MistyPass2" else "")
+    (package / "readme.txt").write_text(readme.replace("\r\n", "\n"), encoding="utf-8", newline="\r\n")
+    target = ROOT / "release" / f"{name}-v{version}-win-x64"
+    shutil.make_archive(str(target), "zip", package)
+    print(f"{target.name}.zip  {Path(f'{target}.zip').stat().st_size / 1e6:.0f} MB")
+
+
+version, chosen = sys.argv[1], sys.argv[2:]
+(ROOT / "release").mkdir(exist_ok=True)
+with tempfile.TemporaryDirectory() as temporary:
+    for game in GAMES:
+        if not chosen or GAMES[game][0] in chosen:
+            export(game, version, Path(temporary))

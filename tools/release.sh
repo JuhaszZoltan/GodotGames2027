@@ -14,5 +14,5 @@ for P in 1:One 2:Two 3:Three; do
   mv "godot-games-part-$N.pdf" "release/GodotGamesNotesPart${P##*:}2027ByJZv$V.pdf"
 done
 git archive --format=zip -o "release/GodotGamesFiles2027ByJZv$V.zip" HEAD \
-  $(git ls-files '*/project.godot' | xargs -n1 dirname) FIRST-STEPS/open-in-visual-studio.cmd LICENSE LICENSE-CODE
+  $(git ls-files '*/project.godot' | xargs -n1 dirname) FIRST-STEPS/open-in-visual-studio.cmd README.md LICENSE
 ls -l release
