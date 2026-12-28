@@ -2,7 +2,7 @@
 
 Jegyzet kezdőknek: minden fejezet egy kész kis játék, más műfajban és más hangulatban. A Godotot nulláról tanítja, az alapszintű C#-ot ismertnek veszi. Godot 4.8 (.NET), Windows.
 
-Minden játéknak saját mappája van. Benne a fejezet szövege (`.md`), a képei (`img`) és a kész Godot-projekt. A Godotban a projektet a Project Manager **Import** gombjával nyitod meg, a benne lévő `project.godot` fájlt kiválasztva.
+Minden játéknak saját mappája van. Benne a fejezet szövege (`.md`), a képei (`img`) és a kész Godot-projekt. A Godotban a projektet a Project Manager **Import** gombjával nyitod meg, a benne lévő `project.godot` fájlt kiválasztva. Az első megnyitáskor a Godot feldolgozza a képeket és a betűtípusokat. Közben az **Output** ablakban megjelenhet néhány piros sor, a következő megnyitáskor már nem lesz ott.
 
 **Verzió:** [0.5.0](https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.5.0) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
@@ -28,7 +28,7 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 | | **II. Klasszikusok, kicsit nagyobban** | | |
 | 6 | [Space Invaders: Nem adjuk Riskát!](COW-INVADERS/cow-invaders.md) | `COW-INVADERS` | kész |
 | 7 | [Aknakereső: Pszt, alszanak!](SLEEPING-HEDGEHOGS/sleeping-hedgehogs.md) | `SLEEPING-HEDGEHOGS` | kész |
-| 8 | Túlélő aréna | | terv |
+| 8 | [Túlélő aréna: Csonkig égve](LAST-CANDLE/last-candle.md) | `LAST-CANDLE` | kész |
 | 9 | Pingvines Sokoban | | terv |
 | 10 | A Ködhágó 3.: harc és zsákmány | | terv |
 | | **III. Nagyobb falatok** | | |
@@ -46,6 +46,7 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 - **Jersey 10** (`SNAKE`): betűtípus, © 2023 The Soft Type Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Bungee** (`COW-INVADERS`): betűtípus, © 2023 The Bungee Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Mali** (`SLEEPING-HEDGEHOGS`): betűtípus, © 2018 The Mali Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
+- **Grenze Gotisch** (`LAST-CANDLE`): betűtípus, © 2020 The Grenze Gotisch Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **SRD 5.2.1** (`MISTY-PASS-2`): a kasztok, a képességek és a próbák szabályai, egyszerűsítve és magyarra fordítva. This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
 - Minden más rajz, hang és szöveg (a Ködhágó története és jelenetképei, a többi játék rajzai és hangjai) ehhez a jegyzethez készült. Az aknakereső záró dallama Johannes Brahms bölcsődala (1868), közkincs.
 

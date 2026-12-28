@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c0ghsifqsgdoa"]
+
+[ext_resource type="Script" uid="uid://bin7rwf5qpqs" path="res://SparkThrower.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://dl2bakhtuis7a" path="res://spark.tscn" id="2"]
+[ext_resource type="AudioStream" uid="uid://cai7d13v10w1u" path="res://sounds/spark.wav" id="3"]
+
+[node name="SparkThrower" type="Node2D" unique_id=347230889]
+script = ExtResource("1")
+_sparkScene = ExtResource("2")
+
+[node name="Timer" type="Timer" parent="." unique_id=1333790149]
+autostart = true
+
+[node name="SparkSound" type="AudioStreamPlayer" parent="." unique_id=227587446]
+stream = ExtResource("3")
+volume_db = -10.0

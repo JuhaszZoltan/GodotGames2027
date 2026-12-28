@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponUpgrade" format=3 uid="uid://cm40oqmgffrwt"]
+
+[ext_resource type="Script" uid="uid://dxpw51ul1kqq3" path="res://WeaponUpgrade.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://dq73okg1q711p" path="res://images/firefly.svg" id="2"]
+[ext_resource type="PackedScene" uid="uid://by72eqy5nqbsy" path="res://firefly_ring.tscn" id="3"]
+
+[resource]
+script = ExtResource("1")
+_weaponScene = ExtResource("3")
+Title = "Szentjánosbogár"
+Description = "Körülötted kering, és megégeti, akihez hozzáér. Szintenként eggyel több."
+Icon = ExtResource("2")

@@ -270,7 +270,7 @@ A `Rake` listát ad vissza: ezek a mezők kerültek elő. Most legfeljebb egy il
 
 ![A tile.tscn](img/tile.png)
 
-A 3. lépés nélkül semmi sem működne. A kattintást mindig a legfelső `Control` kapja meg, és az itt az avar lenne, nem a `Tile`. Az **Ignore** azt jelenti: vegyük úgy, hogy ott sincs. A `Label` alapból ilyen.
+A kattintást mindig a legfelső `Control` kapja meg. Az avar képe viszont négy képponttal túllóg a mezőn, bele a szomszédba. A 3. lépés nélkül a mezők szélén néha a szomszéd kupacot gereblyéznéd el. Az **Ignore** azt jelenti: az egér vegye úgy, hogy ott sincs. Így csak a `Tile` 48 × 48-as négyzete számít. A `Label` alapból ilyen.
 
 A `Tile` scriptje (`Tile.cs`):
 
@@ -1038,7 +1038,8 @@ Most rontsd el szándékosan: a `HideHedgehogs` metódusban a `places` értéke 
 
 | Tünet | Valószínű ok | Megoldás |
 |---|---|---|
-| A kattintásra semmi sem történik. | Az avar vagy a fű megfogja a kattintást. | **Mouse > Filter: Ignore** a `tile.tscn` mind a négy `TextureRect` node-ján. |
+| A kattintásra semmi sem történik. | A `Night` az egész kertet lefedi, és megfogja a kattintást. | **Mouse > Filter: Ignore** a `Night` node-on. |
+| A mező szélére kattintva a szomszéd kupac repül el. | Az avar képe túllóg, és megfogja a kattintást. | **Mouse > Filter: Ignore** a `tile.tscn` mind a négy `TextureRect` node-ján. |
 | Minden mező egy oszlopban van. | Kimaradt a `_tileGrid.Columns` sor. | Nézd meg a `CreateTiles` metódust. |
 | `NullReferenceException` a `CreateTiles` metódusban | Üres a **Tile Scene**. | Húzd rá a `tile.tscn` fájlt. |
 | `IndexOutOfRangeException` a `Tile` `_Ready` metódusában | Üres a **Leaf Piles**. | Kell bele legalább egy kép. |

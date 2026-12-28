@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://dwo61y3nwhm81"]
+
+[ext_resource type="Script" uid="uid://c7luk2mvdtpkf" path="res://Game.cs" id="1"]
+[ext_resource type="Resource" uid="uid://dw6l8gv7gv0g" path="res://upgrades/spark.tres" id="2"]
+[ext_resource type="Resource" uid="uid://cm40oqmgffrwt" path="res://upgrades/firefly.tres" id="3"]
+[ext_resource type="Resource" uid="uid://gulcn357mw5q" path="res://upgrades/hot-wax.tres" id="4"]
+[ext_resource type="Resource" uid="uid://d2x005jcbv1a0" path="res://upgrades/fresh-wax.tres" id="5"]
+[ext_resource type="Resource" uid="uid://cufyjs362bvc2" path="res://upgrades/draught.tres" id="6"]
+[ext_resource type="Resource" uid="uid://bjwhoqieu21x1" path="res://upgrades/long-wick.tres" id="7"]
+[ext_resource type="PackedScene" uid="uid://5ntjwbkklkk2" path="res://wax_drop.tscn" id="8"]
+[ext_resource type="Texture2D" uid="uid://ekl4in3iwixh" path="res://images/floor.svg" id="9"]
+[ext_resource type="PackedScene" uid="uid://dy3adrqperxd" path="res://candle.tscn" id="10"]
+[ext_resource type="Script" uid="uid://de7cfsnjuxbp5" path="res://EnemySpawner.cs" id="11"]
+[ext_resource type="PackedScene" uid="uid://biykq4rfh7u2" path="res://enemy.tscn" id="12"]
+[ext_resource type="Resource" uid="uid://ca8e1yfe5jpnw" path="res://kinds/moth.tres" id="13"]
+[ext_resource type="Resource" uid="uid://crae3vxit6xl4" path="res://kinds/bat.tres" id="14"]
+[ext_resource type="Resource" uid="uid://dwvgece5mxy3l" path="res://kinds/spider.tres" id="15"]
+[ext_resource type="PackedScene" uid="uid://bg15tk5jcx2e3" path="res://hawk_moth.tscn" id="16"]
+[ext_resource type="Resource" uid="uid://c24b5il3un78x" path="res://kinds/hawk-moth.tres" id="17"]
+[ext_resource type="PackedScene" uid="uid://yd6vhukxdsd7" path="res://upgrade_menu.tscn" id="18"]
+[ext_resource type="PackedScene" uid="uid://da4wgotsqc3r1" path="res://menu.tscn" id="19"]
+[ext_resource type="AudioStream" uid="uid://c80ag7lojwatf" path="res://sounds/bell.wav" id="20"]
+[ext_resource type="AudioStream" uid="uid://xmoaxj3rej0v" path="res://sounds/level-up.wav" id="21"]
+[ext_resource type="AudioStream" uid="uid://4hvpqejsuhd1" path="res://sounds/dawn.wav" id="22"]
+[ext_resource type="AudioStream" uid="uid://bmidcllixm67d" path="res://sounds/go-out.wav" id="23"]
+
+[node name="Game" type="Node2D" unique_id=1534691302]
+script = ExtResource("1")
+_dropScene = ExtResource("8")
+_upgrades = [ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7")]
+_firstUpgrade = ExtResource("2")
+
+[node name="Floor" type="Parallax2D" parent="." unique_id=635414954]
+z_index = -2
+repeat_size = Vector2(512, 512)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1272652394]
+texture = ExtResource("9")
+centered = false
+
+[node name="Darkness" type="CanvasModulate" parent="." unique_id=1651012153]
+color = Color(0.1, 0.09, 0.18, 1)
+
+[node name="Drops" type="Node2D" parent="." unique_id=1626769168]
+
+[node name="Candle" parent="." unique_id=1968882029 instance=ExtResource("10")]
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=2092458249 node_paths=PackedStringArray("_target")]
+script = ExtResource("11")
+_enemyScene = ExtResource("12")
+_kinds = [ExtResource("13"), ExtResource("14"), ExtResource("15")]
+_bossScene = ExtResource("16")
+_bossKind = ExtResource("17")
+_target = NodePath("../Candle")
+
+[node name="Timer" type="Timer" parent="EnemySpawner" unique_id=2124767044]
+autostart = true
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=878858332]
+
+[node name="DropBar" type="ProgressBar" parent="Hud" unique_id=193054452]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 28.0
+grow_horizontal = 2
+max_value = 5.0
+step = 1.0
+show_percentage = false
+
+[node name="ClockLabel" type="Label" parent="Hud" unique_id=1168220817]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 34.0
+offset_right = 80.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 46
+text = "22:00"
+horizontal_alignment = 1
+
+[node name="KillsLabel" type="Label" parent="Hud" unique_id=1470271303]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -140.0
+offset_top = 40.0
+offset_right = -20.0
+offset_bottom = 80.0
+grow_horizontal = 0
+text = "0"
+horizontal_alignment = 2
+
+[node name="UpgradeMenu" parent="." unique_id=40743930 instance=ExtResource("18")]
+
+[node name="Menu" parent="." unique_id=1770356516 instance=ExtResource("19")]
+
+[node name="BellSound" type="AudioStreamPlayer" parent="." unique_id=339662870]
+stream = ExtResource("20")
+volume_db = -6.0
+
+[node name="LevelUpSound" type="AudioStreamPlayer" parent="." unique_id=451384443]
+process_mode = 3
+stream = ExtResource("21")
+volume_db = -4.0
+
+[node name="DawnSound" type="AudioStreamPlayer" parent="." unique_id=1209812525]
+stream = ExtResource("22")
+
+[node name="GoOutSound" type="AudioStreamPlayer" parent="." unique_id=1837979916]
+stream = ExtResource("23")

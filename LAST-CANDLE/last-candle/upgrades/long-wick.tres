@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatUpgrade" format=3 uid="uid://bjwhoqieu21x1"]
+
+[ext_resource type="Script" uid="uid://bjp1jpvmt87nf" path="res://StatUpgrade.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://0le6j2s4a6ey" path="res://images/icon-reach.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+_stat = 2
+_amount = 0.35
+Title = "Hosszú kanóc"
+Description = "Messzebbről is hozzád repülnek a viaszcseppek."
+Icon = ExtResource("2")

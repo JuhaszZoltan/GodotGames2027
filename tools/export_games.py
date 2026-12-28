@@ -26,6 +26,7 @@ GAMES = {
                     "Indítás előtt és szünetben a nyilakkal kinézetet választasz."),
     "COW-INVADERS/cow-invaders": ("CowInvaders", "Nem adjuk Riskát!", "Nyilak vagy A és D: gurulás. Szóköz: kukorica. Enter: indítás."),
     "SLEEPING-HEDGEHOGS/sleeping-hedgehogs": ("SleepingHedgehogs", "Pszt, alszanak!", "Bal gomb: gereblye. Jobb gomb: tábla."),
+    "LAST-CANDLE/last-candle": ("LastCandle", "Csonkig égve", "Nyilak vagy WASD: mozgás. Esc: szünet. Enter: indítás, folytatás."),
 }
 
 SRD = ("Szabályok: This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the "

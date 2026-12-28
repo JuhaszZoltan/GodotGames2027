@@ -1,0 +1,58 @@
+[gd_resource type="Theme" format=3 uid="uid://c46kl52bjsn7f"]
+
+[ext_resource type="FontFile" uid="uid://21xb1kds60mi" path="res://fonts/GrenzeGotisch-SemiBold.ttf" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="CardActive"]
+bg_color = Color(0.169, 0.129, 0.212, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.76, 0.36, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+bg_color = Color(0.106, 0.086, 0.165, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.33, 0.22, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="BarBack"]
+bg_color = Color(0.05, 0.04, 0.09, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.33, 0.22, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="BarFill"]
+bg_color = Color(1, 0.76, 0.36, 1)
+border_color = Color(1, 0.76, 0.36, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[resource]
+default_font = ExtResource("1")
+default_font_size = 26
+Button/styles/focus = SubResource("CardActive")
+Button/styles/hover = SubResource("CardActive")
+Button/styles/normal = SubResource("Card")
+Button/styles/pressed = SubResource("CardActive")
+Label/colors/font_color = Color(0.93, 0.88, 0.8, 1)
+ProgressBar/styles/background = SubResource("BarBack")
+ProgressBar/styles/fill = SubResource("BarFill")

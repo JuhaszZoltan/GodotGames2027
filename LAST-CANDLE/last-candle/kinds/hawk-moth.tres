@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyKind" format=3 uid="uid://c24b5il3un78x"]
+
+[ext_resource type="Script" uid="uid://bm3kouchkmk4g" path="res://EnemyKind.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://ct83wo61jl61x" path="res://images/hawk-moth-1.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://cipdjjxkj8hn4" path="res://images/hawk-moth-2.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://0kfu27m8g2yo" path="res://images/hawk-moth-eyes.svg" id="4"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 7.0
+}]
+
+[resource]
+script = ExtResource("1")
+Frames = SubResource("Frames")
+Eyes = ExtResource("4")
+Speed = 100.0
+Health = 600
+Damage = 45.0
+Drops = 30
+FirstHour = 6

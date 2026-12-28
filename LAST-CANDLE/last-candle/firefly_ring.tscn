@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://by72eqy5nqbsy"]
+
+[ext_resource type="Script" uid="uid://chh5l7t3d0a6h" path="res://FireflyRing.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://d0nxe7ebs2r5v" path="res://firefly.tscn" id="2"]
+
+[node name="FireflyRing" type="Node2D" unique_id=512018227]
+script = ExtResource("1")
+_fireflyScene = ExtResource("2")

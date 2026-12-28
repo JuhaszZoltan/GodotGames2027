@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatUpgrade" format=3 uid="uid://d2x005jcbv1a0"]
+
+[ext_resource type="Script" uid="uid://bjp1jpvmt87nf" path="res://StatUpgrade.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://em2hgykvy58q" path="res://images/icon-wax.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+_amount = 20.0
+Title = "Friss viasz"
+Description = "Magasabbra nőhetsz, és most rögtön vissza is nősz egy jó darabot."
+Icon = ExtResource("2")

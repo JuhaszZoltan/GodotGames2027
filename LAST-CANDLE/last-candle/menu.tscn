@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://da4wgotsqc3r1"]
+
+[ext_resource type="Script" uid="uid://dhv3qaj1m68gy" path="res://Menu.cs" id="1"]
+
+[node name="Menu" type="CanvasLayer" unique_id=1609275758]
+process_mode = 3
+layer = 3
+script = ExtResource("1")
+
+[node name="Shade" type="ColorRect" parent="." unique_id=186149516]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.07, 0.7)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=553900594]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1171010433]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1172091530]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.76, 0.36, 1)
+theme_override_font_sizes/font_size = 84
+text = "Csonkig égve"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=204172351]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Te vagy a padláson az utolsó gyertya. Tarts ki hajnalig!
+
+Nyilak vagy WASD: mozgás. Esc: szünet.
+A többi megy magától.
+
+Enter: indulás"
+horizontal_alignment = 1

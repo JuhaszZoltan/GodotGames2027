@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bg15tk5jcx2e3"]
+
+[ext_resource type="PackedScene" uid="uid://biykq4rfh7u2" path="res://enemy.tscn" id="1"]
+[ext_resource type="Script" uid="uid://ryetuob45ojo" path="res://HawkMoth.cs" id="2"]
+
+[sub_resource type="CircleShape2D" id="Shape"]
+radius = 44.0
+
+[node name="HawkMoth" unique_id=126038352 instance=ExtResource("1")]
+script = ExtResource("2")
+_chaseTime = 3.0
+_aimTime = 0.8
+_chargeTime = 0.7
+_chargeSpeed = 520.0
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=1835024335]
+shape = SubResource("Shape")

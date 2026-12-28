@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dxsydoiigab0s"]
+
+[ext_resource type="Script" uid="uid://uevljn2jhnv8" path="res://WaxTrail.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://ccbld7bop73ox" path="res://puddle.tscn" id="2"]
+
+[node name="WaxTrail" type="Node2D" unique_id=1893125785]
+script = ExtResource("1")
+_puddleScene = ExtResource("2")
+
+[node name="Timer" type="Timer" parent="." unique_id=934360509]
+autostart = true

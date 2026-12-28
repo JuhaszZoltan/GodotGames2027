@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponUpgrade" format=3 uid="uid://dw6l8gv7gv0g"]
+
+[ext_resource type="Script" uid="uid://dxpw51ul1kqq3" path="res://WeaponUpgrade.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://ba53gxdy01may" path="res://images/spark.svg" id="2"]
+[ext_resource type="PackedScene" uid="uid://c0ghsifqsgdoa" path="res://spark_thrower.tscn" id="3"]
+
+[resource]
+script = ExtResource("1")
+_weaponScene = ExtResource("3")
+Title = "Szikra"
+Description = "Gyorsabban szórod a szikrákat. A 3. és az 5. szinten eggyel többet is."
+Icon = ExtResource("2")
