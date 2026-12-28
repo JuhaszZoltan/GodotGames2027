@@ -62,7 +62,7 @@ Kell hozzá: Python 3, [pandoc](https://pandoc.org/), Node.js és [Playwright](h
 sh tools/build.sh 1
 ```
 
-Az eredmény a `godot-games-part-1.pdf`: az I. rész fejezetei egy fájlban, borítóval.
+Az eredmény a `godot-games-part-1.pdf`: az I. rész fejezetei egy fájlban, borítóval. A II. és a III. részhez a végére `2`, illetve `3` kerül.
 
 A Windowson indítható játékokat a `tools/export_games.py` készíti, a Godot saját exportjával. Mindegyik zipben ott van a Godot és a .NET licence is.
 

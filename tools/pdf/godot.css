@@ -8,10 +8,16 @@
 figure img { max-height: 150mm; border-radius: 2pt; }
 figure img.shot { max-width: 76%; max-height: 100mm; border: 0.5pt solid #b9c0ca; }
 figure img.chart { max-height: 245mm; }
+figure img.piece-1 { max-height: 205mm; }
 /* A több kódblokkos lépés két oldalra törhet, de a szövege a kódjával marad. */
 li:has(> div.sourceCode), li:has(> pre) { break-inside: auto; }
 li > p:has(+ div.sourceCode), li > p:has(+ pre) { break-inside: avoid; }
 p code, li code, td code, blockquote code { white-space: normal; overflow-wrap: anywhere; }
+/* A táblázat keskeny oszlopaiban a node-ok neve ne törjön ketté: az oszlop igazodik a névhez. */
+td:not(:last-child) code, td .pair { white-space: nowrap; }
+section[id^="ha-valami-nem-megy"] td code { white-space: normal !important; overflow-wrap: anywhere; }
+/* A fejezet utolsó oldalára ne egyetlen sor jusson: a „Merre tovább?” egyben marad. */
+section[id^="merre-tov"] { break-inside: avoid; }
 /* Hibatáblázat (Tünet, Valószínű ok, Megoldás): kötött oszlopok, a hosszú hibaüzenet törhet */
 section[id^="ha-valami-nem-megy"] > table { table-layout: fixed; width: 100%; font-size: 9pt; }
 section[id^="ha-valami-nem-megy"] > table th:nth-child(1) { width: 40%; }
