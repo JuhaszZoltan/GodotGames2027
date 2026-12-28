@@ -256,7 +256,6 @@ Aki harcol, annak a lapja nem változik. Ami változik, azt a `Combatant` tartja
 ```csharp
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 /// <summary>Egy támadás eredménye.</summary>
 /// <param name="Roll">Amit a húszoldalú kocka mutatott, vagy nulla, ha nem kellett dobni.</param>
@@ -315,14 +314,13 @@ public class Combatant(string name, Sheet sheet)
     /// <summary>Egyetlen támadás: dobás, találat, sebzés.</summary>
     public Attack Attack(Combatant target, Move move)
     {
-        bool hasAdvantage = HasAdvantage;
-        HasAdvantage = false;
+        bool hasAdvantage = HasAdvantage && move.Bonus is not null;
+        int roll = 0;
 
-        int roll = move.Bonus is null ? 0 : Dice.Roll(20);
-
-        if (hasAdvantage && move.Bonus is not null)
+        if (move.Bonus is not null)
         {
-            roll = Math.Max(roll, Dice.Roll(20));
+            roll = hasAdvantage ? Math.Max(Dice.Roll(20), Dice.Roll(20)) : Dice.Roll(20);
+            HasAdvantage = false;
         }
 
         int total = roll + (move.Bonus ?? 0) + Sheet.WeaponBonus;
@@ -343,34 +341,8 @@ public class Combatant(string name, Sheet sheet)
         }
 
         target.HitPoints = Math.Max(0, target.HitPoints - damage);
-        HasAdvantage = move.GivesAdvantage;
+        HasAdvantage = HasAdvantage || move.GivesAdvantage;
         return new Attack(roll, total, true, isCritical, damage);
-    }
-
-    /// <summary>Hány százalék az esély, hogy egy támadás talál?</summary>
-    public int GetHitChance(Combatant target, Move move)
-    {
-        if (move.Bonus is null)
-        {
-            return 100;
-        }
-
-        int lowestGoodRoll = target.Sheet.Armor - move.Bonus.Value - Sheet.WeaponBonus;
-        double chance = Math.Clamp(21 - lowestGoodRoll, 1, 19) / 20.0;
-
-        if (HasAdvantage)
-        {
-            chance = 1 - (1 - chance) * (1 - chance);
-        }
-
-        return (int)Math.Round(chance * 100);
-    }
-
-    /// <summary>A gép a legerősebb mozdulatát választja, amelynek van értelme. Csak félholtan gyógyít.</summary>
-    public Move PickMove()
-    {
-        bool isWeak = HitPoints * 2 <= Sheet.HitPoints;
-        return Sheet.Moves.Last(move => CanUse(move) && (move.Healing is null || isWeak));
     }
 }
 ```
@@ -378,19 +350,50 @@ public class Combatant(string name, Sheet sheet)
 - **Az `Attack` metódus egy `Attack` rekordot ad vissza.** Az egyik ige, a másik főnév. A rekordban minden benne van, amit a képernyőnek majd meg kell mutatnia, pedig ez az osztály nem is tudja, hogy lesz képernyő.
 - **A `_used` szótár kulcsa maga a mozdulat.** Mivel a `Combatant` minden harchoz újonnan készül, a készletek maguktól megtelnek, és a sebek is begyógyulnak.
 - **A `GetUsesLeft`** `null`-t ad, ha a mozdulat korlátlan. Egy hiányzó számból bármit kivonva a végeredmény is hiányzik, ehhez nem kellett `if`.
-- **A `PickMove`** a gép esze. Visszafelé nézi a listát, ezért tettük a legerősebb mozdulatot a végére. Az ellenfél is ezt hívja majd, és mindjárt a hőseink is.
 
 ### Mennyit ér az előny?
 
 ![Egy kockával és kettővel](img/advantage.svg)
 
-Ha egy dobás hatvan százalékkal talál, akkor negyven százalékkal *nem*. Kettőből mindkettőnek mellé kell mennie, hogy baj legyen: 0,4 · 0,4 = 0,16. Az esély tehát 84 százalék. A `GetHitChance` pontosan ezt számolja ki, és ez a szám kerül majd a gombra.
+Ha egy dobás hatvan százalékkal talál, akkor negyven százalékkal *nem*. Kettőből mindkettőnek mellé kell mennie, hogy baj legyen: 0,4 · 0,4 = 0,16. Az esély tehát 84 százalék. Ugyanez a `Combatant` egy új metódusában, mert ez a szám kerül majd a gombra:
+
+```csharp
+/// <summary>Hány százalék az esély, hogy egy támadás talál?</summary>
+public int GetHitChance(Combatant target, Move move)
+{
+    if (move.Bonus is null)
+    {
+        return 100;
+    }
+
+    int lowestGoodRoll = target.Sheet.Armor - move.Bonus.Value - Sheet.WeaponBonus;
+    double chance = Math.Clamp(21 - lowestGoodRoll, 1, 19) / 20.0;
+
+    if (HasAdvantage)
+    {
+        chance = 1 - (1 - chance) * (1 - chance);
+    }
+
+    return (int)Math.Round(chance * 100);
+}
+```
 
 A zsivány erre épít. Ha eltalál valakit, a következő támadása előnyben lesz, és előnyből nagyobbat is szúr (`SneakDamage`).
 
 ## 10.5. Tízezer harc
 
-Még nincs egyetlen gombunk sem, de a szabályok készen vannak. Harcoltassuk meg őket egymással.
+Még nincs egyetlen gombunk sem, de a szabályok készen vannak. Harcoltassuk meg őket egymással. Ehhez a gépnek is választania kell. A `Combatant.cs` elejére `using System.Linq;` kerül, a végére pedig a gép esze:
+
+```csharp
+/// <summary>A gép a legerősebb mozdulatát választja, amelynek van értelme. Csak félholtan gyógyít.</summary>
+public Move PickMove()
+{
+    bool isWeak = HitPoints * 2 <= Sheet.HitPoints;
+    return Sheet.Moves.Last(move => CanUse(move) && (move.Healing is null || isWeak));
+}
+```
+
+A `Last` hátulról keres, ezért tettük a legerősebb mozdulatot a lista végére. Az ellenfél később is ezt hívja majd, most viszont a hőseink is.
 
 1. Új scene, a gyökere egy sima `Node`, a neve `Balance`. Mentsd el: `balance.tscn`.
 2. A scriptje (`Balance.cs`):
@@ -626,9 +629,15 @@ A történetben a játékos kattintott, és a program válaszolt. A harc máské
 
 ![Egy harc menete](img/round-flow.svg)
 
-Eseményekkel ezt darabokra kellene szedni: az egyik metódus kirakja a gombokat, egy másik a kattintásnál folytatja, egy mező megjegyzi, hol tartottunk. Az `await` ennél jobbat tud. A kockánál már vártunk vele az animációra. Kattintásra is lehet várni, csak el kell készíteni azt a valamit, amire várunk. Ez a `TaskCompletionSource`: egy ígéret, hogy *majd* lesz válasz.
+Eseményekkel ezt darabokra kellene szedni: az egyik metódus kirakja a gombokat, egy másik a kattintásnál folytatja, egy mező megjegyzi, hol tartottunk. Az `await` ennél jobbat tud. A kockánál már vártunk vele az animációra. Kattintásra is lehet várni, csak el kell készíteni azt a valamit, amire várunk. Ez a `TaskCompletionSource`: egy ígéret, hogy *majd* lesz válasz. A lényege három sor:
 
-`Battle.cs`:
+```csharp
+TaskCompletionSource<Move> choice = new();                          // az ígéret
+_moveList.Add("Kardvágás", () => choice.SetResult(swordStroke));    // a gomb majd beváltja
+Move move = await choice.Task;                                      // addig itt várunk
+```
+
+Az `async` metódus típusa azt mondja meg, mit kapsz, ha megvártad. A `Task<bool>` egy majdani igen vagy nem, a sima `Task` csak annyi, hogy kész. A három sor a helyén, a `Battle.cs` fájlban:
 
 ```csharp
 using System.Collections.Generic;
@@ -707,13 +716,26 @@ public partial class Battle : Control
                 continue;
             }
 
-            await PlayMove(_enemy, _hero, _enemy.PickMove());
+            await PlayEnemyTurn();
 
             if (_hero.IsDown)
             {
                 return false;
             }
         }
+    }
+
+    /// <summary>Az ellenfél köre. A gyors mozdulata után ő is folytathatja.</summary>
+    private async Task PlayEnemyTurn()
+    {
+        Move move;
+
+        do
+        {
+            move = _enemy.PickMove();
+            await PlayMove(_enemy, _hero, move);
+        }
+        while (move.IsQuick && !_hero.IsDown);
     }
 
     /// <summary>Kirakja a gombokat, és megvárja, amíg a játékos rákattint az egyikre.</summary>
@@ -843,7 +865,7 @@ public partial class Battle : Control
 
 - **A `ChooseMove`** elkészíti az ígéretet, kirakja a gombokat, és az `await choice.Task` sornál megáll. A játék közben fut tovább. Amikor a játékos kattint, a gomb `SetResult(move)` hívása váltja be az ígéretet, és a metódus onnan folytatja, a kiválasztott mozdulattal a kezében.
 - **A `PlayRounds`** emiatt pontosan úgy néz ki, mint az ábra. Aki olvassa, annak nem kell tudnia, hogy a `ChooseMove` fél perce áll.
-- **A `PlayMove`** ugyanaz a hősnek és az ellenfélnek. Ezért volt jó, hogy a lapjuk is egyforma.
+- **A `PlayMove`** ugyanaz a hősnek és az ellenfélnek. Ezért volt jó, hogy a lapjuk is egyforma. A `PlayEnemyTurn` ciklusa most még fölösleges, mert egyik goblinnak sincs gyors mozdulata. Neked viszont lehet, hogy lesz.
 - **A `GetMoveText`** csak azt írja ki, ami az adott mozdulatra igaz. A százalék az ellenfél páncéljától és az előnyödtől is függ, ezért minden körben újraszámoljuk.
 
 > **Miért nem váltunk scene-t?** Mert a könyvnek a harc után ott kell folytatódnia, ahol abbamaradt. A csata végig ott van a könyv fölött, csak nem látszik. A `Show` és a `Hide` elég hozzá.
@@ -1088,11 +1110,12 @@ private void Succeed(Choice choice)
     }
 
     int oldLevel = _hero.Level;
+    Sheet oldSheet = _hero.Sheet;
     _hero.Experience += choice.Experience;
 
     if (_hero.Level > oldLevel)
     {
-        ShowLevelUp(oldLevel, choice.Target);
+        ShowLevelUp(oldSheet, choice.Target);
     }
     else
     {
@@ -1100,10 +1123,9 @@ private void Succeed(Choice choice)
     }
 }
 
-private void ShowLevelUp(int oldLevel, string nextPage)
+private void ShowLevelUp(Sheet oldSheet, string nextPage)
 {
-    Sheet oldSheet = _hero.Class.Levels[oldLevel - 1];
-    Sheet newSheet = _hero.Class.Levels[_hero.Level - 1];
+    Sheet newSheet = _hero.Sheet;
     IEnumerable<string> betterMoves = newSheet.Moves.Except(oldSheet.Moves).Select(move => move.Name);
 
     _titleLabel.Text = $"{_hero.Level}. szint!";
@@ -1220,6 +1242,9 @@ public record Item(string ClassName, Dictionary<string, int> Bonuses)
 {
     public static Dictionary<string, Item> All { get; private set; } = [];
 
+    /// <summary>Amit egy tárgy növelhet: a harc három száma, vagy egy képesség.</summary>
+    public static string[] BonusNames => ["támadás", "páncél", "életerő", .. HeroClass.All.Values.First().Abilities.Keys];
+
     /// <summary>Beolvassa a zsákmányt az items.json fájlból.</summary>
     public static void Load()
     {
@@ -1292,10 +1317,24 @@ public class Hero(string className, List<string> items)
 - **A lista közös** a `Game` és a `Hero` között. Ha a játékos felvesz valamit, a hős magától tudja, nem kell szólni neki.
 - **A `GetBonus`** kihagyja, ami nincs az `items.json` fájlban. A lámpás fontos, de verekedni nem segít.
 
-A `Game.cs` `_Ready` metódusába, a többi beolvasás mellé:
+A `Game.cs` `_Ready` metódusába, a `Story.Load();` elé:
 
 ```csharp
 Item.Load();
+```
+
+A `GetBonus` egy elgépelt `pánclé` nevet szó nélkül kihagyna, és a sisak nem érne semmit. A `Story.cs` `FindProblems` metódusa viszont szólhat érte, ha a `return` elé odakerül ez:
+
+```csharp
+foreach (KeyValuePair<string, Item> entry in Item.All)
+{
+    AddIfUnknown(problems, entry.Key, entry.Value.ClassName, HeroClass.All.Keys);
+
+    foreach (string bonus in entry.Value.Bonuses.Keys)
+    {
+        AddIfUnknown(problems, entry.Key, bonus, Item.BonusNames);
+    }
+}
 ```
 
 A `Choose` metódusban a hős is a listával készül:
@@ -1329,7 +1368,7 @@ private string GetItemsText()
 
 A `{loot}` a `story.json` szövegében egy üres hely, amelyet a `Replace` tölt ki. A történet így megnevezheti a tárgyat, pedig íráskor még senki sem tudta, mi lesz az.
 
-Végül a sorsolás, és a `Succeed` eleje:
+Végül a sorsolás, és a `Succeed` eleje. A régi lapot még a tárgy *előtt* kell elkérni, hogy a szintlépés oldalán a teli életerő mellett a nagymama sálja is beleszámítson a különbségbe:
 
 ```csharp
 /// <summary>Véletlen tárgy a saját kasztja tárgyaiból, olyan, amilyen még nincs nála.</summary>
@@ -1344,6 +1383,8 @@ private void FindLoot()
 /// <summary>Sikerült: jár érte a zsákmány és a tapasztalat, és jöhet a következő oldal.</summary>
 private void Succeed(Choice choice)
 {
+    Sheet oldSheet = _hero?.Sheet;
+
     if (choice.HasLoot)
     {
         FindLoot();
@@ -1360,7 +1401,7 @@ private void Succeed(Choice choice)
 
     if (_hero.Level > oldLevel)
     {
-        ShowLevelUp(oldLevel, choice.Target);
+        ShowLevelUp(oldSheet, choice.Target);
     }
     else
     {
@@ -1368,6 +1409,8 @@ private void Succeed(Choice choice)
     }
 }
 ```
+
+A `ShowLevelUp` metódusba is kerüljön be, a cím alá, az `_itemsLabel.Text = GetItemsText();` sor, mert az őrtől a szint és a tárgy egyszerre jön.
 
 A `game.tscn` scene-ben hosszabb lett a szöveg, csináljunk neki helyet: a `TextColumn` **Separation** értéke `12`, az `ItemsLabel` **Autowrap Mode** beállítása **Word (Smart)**, a **Custom Minimum Size** `x` értéke `300`, a **Font Size** `18`.
 
@@ -1378,6 +1421,8 @@ A ládánál a zsivány szerszám nélkül ötven százalékkal boldogulna. A t�
 ## 10.10. Könyvjelző
 
 A történet már nem fér bele egy szünetbe. Aki közben elmegy vacsorázni, ne a fogadónál kezdje újra.
+
+Előbb állítsd vissza a `Game` **First Page** értékét `pass`-ra. A könyvjelzőt a kezdőoldal kínálja fel, tehát onnan kell indulni.
 
 Mit kell elmenteni? Négy dolgot: hol tartasz, ki vagy, mennyi a tapasztalatod, és mi van nálad. Az életerőd, a szinted és a mozdulataid ezekből kiszámolhatók, tehát nem kellenek. `SaveData.cs`:
 
@@ -1391,7 +1436,12 @@ public record SaveData(string Page, string ClassName, int Experience, List<strin
 {
     private const string FilePath = "user://save.json";
 
-    /// <summary>Beolvassa a könyvjelzőt. Null lesz, ha nincs, ha sérült, vagy ha már nincs ilyen oldal.</summary>
+    /// <summary>Hiánytalan, és minden neve létezik még.</summary>
+    private bool IsValid => Items is not null
+        && Page is not null && Story.Pages.ContainsKey(Page)
+        && (ClassName is null || HeroClass.All.ContainsKey(ClassName));
+
+    /// <summary>Beolvassa a könyvjelzőt. Null lesz, ha nincs, vagy ha nem használható.</summary>
     public static SaveData Load()
     {
         if (!FileAccess.FileExists(FilePath))
@@ -1402,7 +1452,7 @@ public record SaveData(string Page, string ClassName, int Experience, List<strin
         try
         {
             SaveData save = JsonFile.Load<SaveData>(FilePath);
-            return Story.Pages.ContainsKey(save.Page) ? save : null;
+            return save is { IsValid: true } ? save : null;
         }
         catch (JsonException exception)
         {
@@ -1426,7 +1476,7 @@ public record SaveData(string Page, string ClassName, int Experience, List<strin
 }
 ```
 
-A Snake mentése ugyanígy készült. Új benne, hogy a *régi* mentésre is gondol. Ha holnap átnevezel egy oldalt, a tegnapi könyvjelző a semmibe mutatna, ezért ilyenkor inkább nincs könyvjelző.
+A Snake mentése ugyanígy készült. Új benne az `IsValid`, amely a *régi* mentésre is gondol. Ha holnap átnevezel egy oldalt, a tegnapi könyvjelző a semmibe mutatna, ezért ilyenkor inkább nincs könyvjelző.
 
 A hős most már tapasztalattal is születhet:
 
@@ -1489,7 +1539,7 @@ private void ShowPage(string pageName)
 
 ![Van könyvjelző](img/continue.png)
 
-> **Csalni ér, ha fejlesztő vagy.** A **Project > Open User Data Folder** megnyitja a mappát, ahová a játék ment. A `save.json` sima szöveg: írd át benne a `page` értékét `boss`-ra, az `experience`-t `200`-ra, és a főnöknél folytathatod. Mostantól így próbálhatod ki leggyorsabban bármelyik oldalt.
+> **Csalni ér, ha fejlesztő vagy.** A **Project > Open User Data Folder** megnyitja a mappát, ahová a játék ment. A `save.json` sima szöveg: írd át benne a `page` értékét `boss`-ra, az `experience`-t `200`-ra, és a főnöknél folytathatod. Olyan mentés kell hozzá, amelyben már van `className`, vagyis lapozz el előtte legalább a toronyig. Mostantól így próbálhatod ki leggyorsabban bármelyik oldalt.
 
 ## 10.11. Négy hang
 
@@ -1506,12 +1556,12 @@ Mindegyik `AudioStreamPlayer`, a scene gyökere alatt. A mezőket és a `GetNode
 
 A `Die` a könyvben és a csatában is ugyanaz a scene. A hangja ezért egyszerre mindkét helyen megszólal, elég volt egyszer beletenni.
 
-Állítsd vissza a **First Page** értékét `pass`-ra, és kezdd elölről, a fogadónál. Most már van vége is. Majdnem.
+Kezdd elölről, a fogadónál. Most már van vége is. Majdnem.
 
 ## Próbáld ki
 
 1. Állítsd a `Battle` **Pause** értékét `0.1`-re, aztán `1.5`-re. Melyiknél érzed, hogy te harcolsz, és melyiknél, hogy csak nézed?
-2. Adj a főnöknek egy második mozdulatot: `üvöltés`, amely nem sebez, de előnyt ad neki. Hová kell írni a listában, és mennyi legyen a készlete, hogy ne csak üvöltsön? A `Balance` szerint mennyivel lett nehezebb?
+2. Adj a főnöknek egy második mozdulatot: `üvöltés`, amely nem sebez, de előnyt ad neki, harconként egyszer. A `Balance` szerint *könnyebb* lett tőle a főnök. Miért? Melyik adattól lesz mégis nehezebb?
 3. A `Balance` most tárgyak nélkül mér. Adj minden hősnek `+1` támadást (`heroClass.Levels[level] with { WeaponBonus = 1 }`), és nézd meg, mennyit ér egyetlen fenőkő!
 4. Írj tesztet arra, hogy a húszas akkor is talál, ha az ellenfél páncélja száz! Mi akadályoz meg benne, és hogyan lehetne a kockát kívülről megadni?
 5. Találj ki egy negyedik tárgyat minden kasztnak. Kód nem kell hozzá. Miért nem?
@@ -1539,10 +1589,10 @@ A `Die` a könyvben és a csatában is ugyanaz a scene. A hangja ezért egyszerr
 | A csata végig látszik, a könyv sosem. | Kimaradt a `Hide();` a `Battle` `_Ready` metódusából. | Ott a helye, a legvégén. |
 | A gombra kattintva a harc nem megy tovább. | Hiányzik a `SetResult`. | `_moveList.Add(…, () => choice.SetResult(move));` |
 | `InvalidOperationException: An attempt was made to transition a task to a final state…` | A gombok egy kattintás után is ott maradtak, és újra beváltották az ígéretet. | Az `await choice.Task` után `_moveList.Clear();` |
-| Az ellenfél végtelen sokszor támad egymás után. | Kimaradt az `await` a `PlayMove` elől. | `await PlayMove(…)`, a fordító `CS4014` figyelmeztetése is ezt mondja. |
+| A gombok már akkor megjelennek, amikor az ellenfél még dob. | Kimaradt az `await` a `PlayMove` vagy a `PlayEnemyTurn` elől. | `await PlayMove(…)`, a fordító `CS4014` figyelmeztetése is ezt mondja. |
 | A csata betűje más, mint a könyvé. | A `battle.tscn` gyökerén ott maradt egy téma, vagy nem a `Game` alatt van. | A `Battle` **Theme** mezője legyen üres. |
 | `{loot}` látszik a szövegben. | A `ShowPage` még a `page.Text`-et írja ki. | `WriteText(GetText(page));` |
-| Nincs **Folytatod** gomb. | Még nem lapoztál, vagy a mentett oldal neve megváltozott. | Lépj tovább egyet, és indítsd újra. |
+| Nincs **Folytatod** gomb. | A **First Page** még `delivered`, vagy még nem lapoztál, vagy a mentett oldal neve megváltozott. | A **First Page** legyen `pass`, lépj tovább egyet, és indítsd újra. |
 | A történet a régi, nincs benne harc. | A `story.json` az 5. fejezeté. | Másold át a mintaprojektből. |
 
 ## Ha tovább építenéd

@@ -7,7 +7,12 @@ public record SaveData(string Page, string ClassName, int Experience, List<strin
 {
     private const string FilePath = "user://save.json";
 
-    /// <summary>Beolvassa a könyvjelzőt. Null lesz, ha nincs, ha sérült, vagy ha már nincs ilyen oldal.</summary>
+    /// <summary>Hiánytalan, és minden neve létezik még.</summary>
+    private bool IsValid => Items is not null
+        && Page is not null && Story.Pages.ContainsKey(Page)
+        && (ClassName is null || HeroClass.All.ContainsKey(ClassName));
+
+    /// <summary>Beolvassa a könyvjelzőt. Null lesz, ha nincs, vagy ha nem használható.</summary>
     public static SaveData Load()
     {
         if (!FileAccess.FileExists(FilePath))
@@ -18,7 +23,7 @@ public record SaveData(string Page, string ClassName, int Experience, List<strin
         try
         {
             SaveData save = JsonFile.Load<SaveData>(FilePath);
-            return Story.Pages.ContainsKey(save.Page) ? save : null;
+            return save is { IsValid: true } ? save : null;
         }
         catch (JsonException exception)
         {

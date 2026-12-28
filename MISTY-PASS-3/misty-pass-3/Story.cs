@@ -50,7 +50,7 @@ public static class Story
         Pages = JsonFile.Load<Dictionary<string, Page>>("res://story.json");
     }
 
-    /// <summary>Megkeresi a történet elgépelt neveit: oldalt, tárgyat, kasztot, képességet, ellenfelet.</summary>
+    /// <summary>Megkeresi a történet elgépelt neveit: oldalt, tárgyat, kasztot, képességet, ellenfelet, bónuszt.</summary>
     public static HashSet<string> FindProblems()
     {
         HashSet<string> problems = [];
@@ -80,6 +80,16 @@ public static class Story
                 {
                     AddIfUnknown(problems, entry.Key, choice.Check?.Ability, heroClass.Abilities.Keys);
                 }
+            }
+        }
+
+        foreach (KeyValuePair<string, Item> entry in Item.All)
+        {
+            AddIfUnknown(problems, entry.Key, entry.Value.ClassName, HeroClass.All.Keys);
+
+            foreach (string bonus in entry.Value.Bonuses.Keys)
+            {
+                AddIfUnknown(problems, entry.Key, bonus, Item.BonusNames);
             }
         }
 

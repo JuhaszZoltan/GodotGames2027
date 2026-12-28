@@ -209,6 +209,8 @@ public partial class Game : Control
     /// <summary>Sikerült: jár érte a zsákmány és a tapasztalat, és jöhet a következő oldal.</summary>
     private void Succeed(Choice choice)
     {
+        Sheet oldSheet = _hero?.Sheet;
+
         if (choice.HasLoot)
         {
             FindLoot();
@@ -225,7 +227,7 @@ public partial class Game : Control
 
         if (_hero.Level > oldLevel)
         {
-            ShowLevelUp(oldLevel, choice.Target);
+            ShowLevelUp(oldSheet, choice.Target);
         }
         else
         {
@@ -242,14 +244,14 @@ public partial class Game : Control
         _items.Add(candidates[Dice.Roll(candidates.Length) - 1]);
     }
 
-    private void ShowLevelUp(int oldLevel, string nextPage)
+    private void ShowLevelUp(Sheet oldSheet, string nextPage)
     {
-        Sheet oldSheet = _hero.Class.Levels[oldLevel - 1];
-        Sheet newSheet = _hero.Class.Levels[_hero.Level - 1];
+        Sheet newSheet = _hero.Sheet;
         IEnumerable<string> betterMoves = newSheet.Moves.Except(oldSheet.Moves).Select(move => move.Name);
 
         _levelUpSound.Play();
         _titleLabel.Text = $"{_hero.Level}. szint!";
+        _itemsLabel.Text = GetItemsText();
         _heroLabel.Text = GetHeroText();
         _die.Hide();
         WriteText($"""

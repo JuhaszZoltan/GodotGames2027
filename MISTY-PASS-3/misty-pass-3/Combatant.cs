@@ -59,14 +59,13 @@ public class Combatant(string name, Sheet sheet)
     /// <summary>Egyetlen támadás: dobás, találat, sebzés.</summary>
     public Attack Attack(Combatant target, Move move)
     {
-        bool hasAdvantage = HasAdvantage;
-        HasAdvantage = false;
+        bool hasAdvantage = HasAdvantage && move.Bonus is not null;
+        int roll = 0;
 
-        int roll = move.Bonus is null ? 0 : Dice.Roll(20);
-
-        if (hasAdvantage && move.Bonus is not null)
+        if (move.Bonus is not null)
         {
-            roll = Math.Max(roll, Dice.Roll(20));
+            roll = hasAdvantage ? Math.Max(Dice.Roll(20), Dice.Roll(20)) : Dice.Roll(20);
+            HasAdvantage = false;
         }
 
         int total = roll + (move.Bonus ?? 0) + Sheet.WeaponBonus;
@@ -87,7 +86,7 @@ public class Combatant(string name, Sheet sheet)
         }
 
         target.HitPoints = Math.Max(0, target.HitPoints - damage);
-        HasAdvantage = move.GivesAdvantage;
+        HasAdvantage = HasAdvantage || move.GivesAdvantage;
         return new Attack(roll, total, true, isCritical, damage);
     }
 

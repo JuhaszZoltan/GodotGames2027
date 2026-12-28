@@ -78,13 +78,26 @@ public partial class Battle : Control
                 continue;
             }
 
-            await PlayMove(_enemy, _hero, _enemy.PickMove());
+            await PlayEnemyTurn();
 
             if (_hero.IsDown)
             {
                 return false;
             }
         }
+    }
+
+    /// <summary>Az ellenfél köre. A gyors mozdulata után ő is folytathatja.</summary>
+    private async Task PlayEnemyTurn()
+    {
+        Move move;
+
+        do
+        {
+            move = _enemy.PickMove();
+            await PlayMove(_enemy, _hero, move);
+        }
+        while (move.IsQuick && !_hero.IsDown);
     }
 
     /// <summary>Kirakja a gombokat, és megvárja, amíg a játékos rákattint az egyikre.</summary>
