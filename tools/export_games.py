@@ -20,7 +20,9 @@ GAMES = {
     "PONG/pong": ("Pong", "Pong", "Szóköz: adogatás. Bal ütő: W és S, jobb ütő: fel és le nyíl.\r\n"
                   "Amelyik ütőhöz senki sem nyúl, azt a gép mozgatja."),
     "FLAPPY/flappy": ("Flappy", "Flappy", "Szóköz vagy kattintás: szárnycsapás."),
-    "SNAKE/snake": ("Snake", "Snake", "Nyilak vagy WASD: fordulás. Szóköz: indítás, szünet, folytatás.\r\n"
+    # Snake.exe néven a próbagépen korlátlan képfrissítéssel futott a játék, más néven nem.
+    # Valószínűleg a videokártya meghajtója kezeli külön ezt a fájlnevet.
+    "SNAKE/snake": ("SnakeGame", "Snake", "Nyilak vagy WASD: fordulás. Szóköz: indítás, szünet, folytatás.\r\n"
                     "Indítás előtt és szünetben a nyilakkal kinézetet választasz."),
 }
 
