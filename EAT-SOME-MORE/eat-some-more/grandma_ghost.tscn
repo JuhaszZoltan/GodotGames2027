@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://daswg5c4fooqj"]
+
+[ext_resource type="Script" uid="uid://l4s58c10xdd1" path="res://GrandmaGhost.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://bmsji7bfjyvr0" path="res://range_circle.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://bh4asnqdp253j" path="res://images/rozsi.svg" id="3"]
+
+[node name="GrandmaGhost" type="Node2D" unique_id=518116199]
+z_index = 6
+script = ExtResource("1")
+_freeColor = Color(1, 1, 1, 0.85)
+_takenColor = Color(1, 0.3, 0.25, 0.7)
+
+[node name="RangeCircle" parent="." unique_id=715293428 instance=ExtResource("2")]
+
+[node name="Picture" type="Sprite2D" parent="." unique_id=195162179]
+texture = ExtResource("3")
+offset = Vector2(0, -18)

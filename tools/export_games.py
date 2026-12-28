@@ -29,6 +29,7 @@ GAMES = {
     "LAST-CANDLE/last-candle": ("LastCandle", "Csonkig égve", "Nyilak vagy WASD: mozgás. Esc: szünet. Enter: indítás, folytatás."),
     "RUNAWAY-EGGS/runaway-eggs": ("RunawayEggs", "Elgurult a tojás!", "Nyilak vagy WASD: lépés. Z: vissza. R: elölről. Esc: pályák."),
     "SOCK-LAUNDRY/sock-laundry": ("SockLaundry", "Három láb, három zokni", "Egér: húzd a zoknit a szomszédja helyére."),
+    "EAT-SOME-MORE/eat-some-more": ("EatSomeMore", "Egyél még!", "Bal gomb: kártya, mező, nagymama. Jobb gomb: mégsem."),
 }
 
 SRD = ("Szabályok: This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the "

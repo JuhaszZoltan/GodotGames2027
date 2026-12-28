@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://byfg4dti4cbbc"]
+
+[ext_resource type="Texture2D" uid="uid://dqo2edsbpi4jf" path="res://images/scone.svg" id="1"]
+[ext_resource type="Script" uid="uid://dw2hpbjpkvwiu" path="res://Dish.cs" id="2"]
+[ext_resource type="PackedScene" uid="uid://bperf8jl41yyx" path="res://splash.tscn" id="3"]
+
+[node name="Dish" type="Sprite2D" unique_id=1416798857]
+z_index = 5
+texture = ExtResource("1")
+script = ExtResource("2")
+_splashScene = ExtResource("3")

@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://cp77v3xeps3dv"]
+
+[ext_resource type="Script" uid="uid://qil64fdi8om6" path="res://Kitchen.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://3p06yatmfyg8" path="res://grandma_card.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://h5ofeatpovjb" path="res://images/tablecloth.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://cusw8heghic4e" path="res://images/jar.svg" id="4"]
+[ext_resource type="Texture2D" uid="uid://dd55ju5a3814m" path="res://images/embroidery.svg" id="5"]
+[ext_resource type="Texture2D" uid="uid://cxnik8sxjap17" path="res://images/heart.svg" id="6"]
+
+[node name="Kitchen" type="Control" unique_id=157168596]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 136.0
+script = ExtResource("1")
+_cardScene = ExtResource("2")
+
+[node name="Tablecloth" type="TextureRect" parent="." unique_id=1337573798]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 136.0
+texture = ExtResource("3")
+
+[node name="JarRow" type="TextureRect" parent="." unique_id=1728976301]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 30.0
+offset_right = 236.0
+offset_bottom = 60.0
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Embroidery" type="TextureRect" parent="." unique_id=995899748]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 74.0
+offset_right = 244.0
+offset_bottom = 124.0
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart" type="TextureRect" parent="." unique_id=1433449007]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 82.0
+offset_right = 50.0
+offset_bottom = 112.0
+texture = ExtResource("6")
+
+[node name="PraiseLabel" type="Label" parent="." unique_id=489472705]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 58.0
+offset_top = 70.0
+offset_right = 178.0
+offset_bottom = 122.0
+theme_override_font_sizes/font_size = 40
+text = "120"
+vertical_alignment = 1
+
+[node name="CardRow" type="HBoxContainer" parent="." unique_id=45752759]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 250.0
+offset_top = 28.0
+offset_right = 722.0
+offset_bottom = 128.0
+theme_override_constants/separation = 8
+
+[node name="InfoLabel" type="Label" parent="." unique_id=115683828]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 0
+offset_left = 736.0
+offset_top = 28.0
+offset_right = 976.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 17
+text = "Ide kerül a hír."
+autowrap_mode = 3
+
+[node name="GrandmaButtons" type="VBoxContainer" parent="." unique_id=1608406206]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 736.0
+offset_top = 50.0
+offset_right = 976.0
+offset_bottom = 130.0
+theme_override_constants/separation = 3
+
+[node name="LevelUpButton" type="Button" parent="GrandmaButtons" unique_id=570083267]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Megdicsérem (45)"
+
+[node name="RuleButton" type="Button" parent="GrandmaButtons" unique_id=1263406671]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Aki elöl jár"
+
+[node name="GoHomeButton" type="Button" parent="GrandmaButtons" unique_id=1652515527]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+text = "Hazaküldöm (+37)"
+
+[node name="BusButton" type="Button" parent="." unique_id=734243338]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 990.0
+offset_top = 28.0
+offset_right = 1136.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 19
+text = "Jöhet a busz!"
+
+[node name="BusLabel" type="Label" parent="." unique_id=934499918]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 990.0
+offset_top = 94.0
+offset_right = 1086.0
+offset_bottom = 128.0
+theme_override_font_sizes/font_size = 17
+text = "1. busz / 12"
+vertical_alignment = 1
+
+[node name="SpeedButton" type="Button" parent="." unique_id=68664174]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1092.0
+offset_top = 94.0
+offset_right = 1136.0
+offset_bottom = 128.0
+text = "1×"

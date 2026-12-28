@@ -1,0 +1,32 @@
+[
+  {
+    "id": "hiker",
+    "name": "Kiránduló",
+    "thanks": [ "Isteni volt!", "Elkérem a receptet!", "Innen már csak gurulok." ],
+    "hunger": 28, "speed": 58, "praise": 6
+  },
+  {
+    "id": "grandchild",
+    "name": "Unoka",
+    "thanks": [ "Puszi, mama!", "Tele a hasam!", "Van süti is?" ],
+    "hunger": 15, "speed": 100, "praise": 3
+  },
+  {
+    "id": "picky",
+    "name": "Válogatós",
+    "thanks": [ "Meglepően ehető.", "Volt benne köménymag.", "Otthon máshogy csinálják." ],
+    "hunger": 40, "speed": 55, "praise": 8, "leftover": 4
+  },
+  {
+    "id": "wrestler",
+    "name": "Birkózó",
+    "thanks": [ "Ez volt az előétel?", "Most már bírom." ],
+    "hunger": 150, "speed": 42, "praise": 13, "jars": 2
+  },
+  {
+    "id": "bela",
+    "name": "Béla bácsi",
+    "thanks": [ "Mondtam, hogy csak beugrom." ],
+    "hunger": 1150, "speed": 30, "praise": 80, "jars": 5
+  }
+]

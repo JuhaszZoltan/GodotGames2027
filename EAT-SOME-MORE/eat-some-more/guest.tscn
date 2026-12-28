@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dwcmt0wqnkts8"]
+
+[ext_resource type="Script" uid="uid://gclgq3mw013m" path="res://Guest.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://b52q513ipydnf" path="res://images/hiker.svg" id="2"]
+[ext_resource type="Script" uid="uid://b7d6b1slli2jq" path="res://HungerBar.cs" id="3"]
+[ext_resource type="AudioStream" uid="uid://bcyf6dho7h07a" path="res://sounds/thanks.wav" id="4"]
+
+[node name="Guest" type="PathFollow2D" unique_id=91429069]
+rotates = false
+loop = false
+script = ExtResource("1")
+
+[node name="Picture" type="Sprite2D" parent="." unique_id=1754319256]
+texture = ExtResource("2")
+offset = Vector2(0, -36)
+
+[node name="HungerBar" type="Node2D" parent="." unique_id=920558025]
+visible = false
+position = Vector2(0, -88)
+script = ExtResource("3")
+_backColor = Color(0.29, 0.165, 0.122, 1)
+_fillColor = Color(1, 0.66, 0.2, 1)
+
+[node name="ThanksSound" type="AudioStreamPlayer" parent="." unique_id=1649812854]
+stream = ExtResource("4")
+volume_db = -10.0

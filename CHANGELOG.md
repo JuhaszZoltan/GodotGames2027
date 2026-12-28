@@ -12,6 +12,7 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintájá
 - 9. Sokoban: Elgurult a tojás! (csempék, pályák szövegfájlból, visszavonás, autoload, tizenkét pálya)
 - 10. A Ködhágó 3.: harc, zsákmány, mentés (karakterlap, harc `await`-tel, az egyensúly mérése tízezer harccal, szintlépés, könyvjelző)
 - 11. Match-3: Három láb, három zokni (húzás egérrel, sorok keresése, láncreakció, véletlen magból, rendelések JSON-ból, robotjátékosok)
+- 12. Tower defense: Egyél még! (út görbéből, menetrend szerint érkező vendégek, célzási szabályok, területre ható étel, építés rácsra, szintek, játéksebesség)
 
 ### Pontosítva
 

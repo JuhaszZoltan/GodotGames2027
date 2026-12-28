@@ -1,0 +1,84 @@
+[
+  {
+    "news": "Az első buszon csak kirándulók ülnek.",
+    "groups": [
+      { "guest": "hiker", "count": 5, "gap": 2.6 }
+    ]
+  },
+  {
+    "news": "A kirándulók hazatelefonáltak. Jönnek a barátaik is.",
+    "groups": [
+      { "guest": "hiker", "count": 9, "gap": 1.6 }
+    ]
+  },
+  {
+    "news": "Megjöttek az unokák. Futva.",
+    "groups": [
+      { "guest": "grandchild", "count": 12, "gap": 0.9 }
+    ]
+  },
+  {
+    "news": "Valaki megkérdezte, van-e gluténmentes.",
+    "groups": [
+      { "guest": "hiker", "count": 8, "gap": 1.4 },
+      { "guest": "picky", "count": 5, "gap": 2, "start": 3 }
+    ]
+  },
+  {
+    "news": "Edzés után beugrik két birkózó. Nem reggeliztek.",
+    "groups": [
+      { "guest": "wrestler", "count": 2, "gap": 7 },
+      { "guest": "hiker", "count": 8, "gap": 1.4, "start": 2 }
+    ]
+  },
+  {
+    "news": "Osztálykirándulás.",
+    "groups": [
+      { "guest": "grandchild", "count": 20, "gap": 0.5 },
+      { "guest": "picky", "count": 6, "gap": 2, "start": 2 }
+    ]
+  },
+  {
+    "news": "A birkózók elhozták a csapatot.",
+    "groups": [
+      { "guest": "wrestler", "count": 4, "gap": 4 },
+      { "guest": "hiker", "count": 12, "gap": 1 }
+    ]
+  },
+  {
+    "news": "Béla bácsi üzeni, hogy csak beugrik.",
+    "groups": [
+      { "guest": "bela", "count": 1, "gap": 1 },
+      { "guest": "hiker", "count": 16, "gap": 1, "start": 3 }
+    ]
+  },
+  {
+    "news": "Ma étteremkritikusok jönnek.",
+    "groups": [
+      { "guest": "picky", "count": 26, "gap": 0.65 },
+      { "guest": "wrestler", "count": 5, "gap": 3, "start": 4 }
+    ]
+  },
+  {
+    "news": "Az egész iskola. Mindkét műszak.",
+    "groups": [
+      { "guest": "grandchild", "count": 70, "gap": 0.25 },
+      { "guest": "wrestler", "count": 10, "gap": 2 }
+    ]
+  },
+  {
+    "news": "Országos birkózóbajnokság. A büfé zárva.",
+    "groups": [
+      { "guest": "wrestler", "count": 24, "gap": 1.4 },
+      { "guest": "picky", "count": 16, "gap": 1.4, "start": 2 }
+    ]
+  },
+  {
+    "news": "Béla bácsi visszajön. Hozza a testvéreit is.",
+    "groups": [
+      { "guest": "bela", "count": 3, "gap": 6 },
+      { "guest": "grandchild", "count": 40, "gap": 0.5, "start": 4 },
+      { "guest": "wrestler", "count": 18, "gap": 1.7, "start": 6 }
+    ]
+  }
+]

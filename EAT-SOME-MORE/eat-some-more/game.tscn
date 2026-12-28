@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://ci7a5ssufxe3f"]
+
+[ext_resource type="Script" uid="uid://cqpvtam452rg1" path="res://Game.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://ctk0sj6w7ul54" path="res://grandma.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://b5o60t4i41was" path="res://village.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://bmsji7bfjyvr0" path="res://range_circle.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://daswg5c4fooqj" path="res://grandma_ghost.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://cp77v3xeps3dv" path="res://kitchen.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://r2vcu8l45qrl" path="res://message_panel.tscn" id="7"]
+[ext_resource type="AudioStream" uid="uid://byq25m4wclnpq" path="res://sounds/build.wav" id="8"]
+[ext_resource type="AudioStream" uid="uid://imhtukn4lu3u" path="res://sounds/level-up.wav" id="9"]
+[ext_resource type="AudioStream" uid="uid://birfjmka4ftcf" path="res://sounds/jar.wav" id="10"]
+[ext_resource type="AudioStream" uid="uid://n5jt8mfvrjjb" path="res://sounds/win.wav" id="11"]
+[ext_resource type="AudioStream" uid="uid://b2705eemjov3d" path="res://sounds/lose.wav" id="12"]
+
+[node name="Game" type="Node2D" unique_id=642354764]
+script = ExtResource("1")
+_grandmaScene = ExtResource("2")
+
+[node name="Village" parent="." unique_id=2114707208 instance=ExtResource("3")]
+
+[node name="RangeCircle" parent="." unique_id=903985246 instance=ExtResource("4")]
+visible = false
+
+[node name="GrandmaGhost" parent="." unique_id=499039909 instance=ExtResource("5")]
+
+[node name="Ui" type="CanvasLayer" parent="." unique_id=909524929]
+
+[node name="Kitchen" parent="Ui" unique_id=608768181 instance=ExtResource("6")]
+unique_name_in_owner = true
+offset_top = 512.0
+offset_bottom = 648.0
+
+[node name="MessagePanel" parent="Ui" unique_id=1725855016 instance=ExtResource("7")]
+unique_name_in_owner = true
+
+[node name="BuildSound" type="AudioStreamPlayer" parent="." unique_id=825610885]
+stream = ExtResource("8")
+volume_db = -8.0
+
+[node name="LevelUpSound" type="AudioStreamPlayer" parent="." unique_id=2125680674]
+stream = ExtResource("9")
+volume_db = -8.0
+
+[node name="JarSound" type="AudioStreamPlayer" parent="." unique_id=772946526]
+stream = ExtResource("10")
+volume_db = -6.0
+
+[node name="WinSound" type="AudioStreamPlayer" parent="." unique_id=1688725992]
+stream = ExtResource("11")
+volume_db = -5.0
+
+[node name="LoseSound" type="AudioStreamPlayer" parent="." unique_id=488282293]
+stream = ExtResource("12")
+volume_db = -6.0

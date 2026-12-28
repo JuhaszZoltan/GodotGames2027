@@ -33,7 +33,7 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 | 10 | [A Ködhágó 3.: harc, zsákmány, mentés](MISTY-PASS-3/misty-pass-3.md) | `MISTY-PASS-3` | kész |
 | | **III. Nagyobb falatok** | | |
 | 11 | [Match-3: Három láb, három zokni](SOCK-LAUNDRY/sock-laundry.md) | `SOCK-LAUNDRY` | kész |
-| 12 | Tower defense | | terv |
+| 12 | [Tower defense: Egyél még!](EAT-SOME-MORE/eat-some-more.md) | `EAT-SOME-MORE` | kész |
 | 13 | Pakliépítős kártyajáték | | terv |
 | 14 | A Ködhágó 4.: a barlang mélye | | terv |
 
@@ -47,7 +47,7 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 - **Bungee** (`COW-INVADERS`): betűtípus, © 2023 The Bungee Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Mali** (`SLEEPING-HEDGEHOGS`): betűtípus, © 2018 The Mali Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Grenze Gotisch** (`LAST-CANDLE`): betűtípus, © 2020 The Grenze Gotisch Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
-- **Grandstander** (`RUNAWAY-EGGS`): betűtípus, © 2020 The Grandstander Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
+- **Grandstander** (`RUNAWAY-EGGS`, `EAT-SOME-MORE`): betűtípus, © 2020 The Grandstander Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Baloo 2** (`SOCK-LAUNDRY`): betűtípus, © 2019 The Baloo 2 Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **VT323** (`SOCK-LAUNDRY`): betűtípus, © 2011 The VT323 Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **SRD 5.2.1** (`MISTY-PASS-2`, `MISTY-PASS-3`): a kasztok, a képességek, a próbák és a harc szabályai, egyszerűsítve és magyarra fordítva. This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
@@ -77,6 +77,6 @@ A Windowson indítható játékokat a `tools/export_games.py` készíti, a Godot
 
 ## Licenc
 
-- **A jegyzet szövege, ábrái, valamint a játékok saját rajzai, hangjai, történetei és pályái** (a `story.json`, a `levels.txt` és az `orders.json` fájlok): [Creative Commons Nevezd meg! – Ne add el! – Így add tovább! 4.0 Nemzetközi](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu) (CC BY-NC-SA 4.0). A teljes szöveg a [LICENSE](LICENSE) fájlban van.
+- **A jegyzet szövege, ábrái, valamint a játékok saját rajzai, hangjai, történetei és pályái** (a `.json` fájlok és a `levels.txt`): [Creative Commons Nevezd meg! – Ne add el! – Így add tovább! 4.0 Nemzetközi](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu) (CC BY-NC-SA 4.0). A teljes szöveg a [LICENSE](LICENSE) fájlban van.
 - **A játékok kódja** (a projektmappák C#-fájljai és scene-jei): MIT, a szövege minden projektmappában ott van (`LICENSE-CODE`). A saját játékodhoz szabadon felhasználhatod.
 - A fent felsorolt idegen anyagokra a saját licencük érvényes.

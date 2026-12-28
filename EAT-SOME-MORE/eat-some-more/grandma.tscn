@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ctk0sj6w7ul54"]
+
+[ext_resource type="Script" uid="uid://xw2gmi447m2b" path="res://Grandma.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://byfg4dti4cbbc" path="res://dish.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://bh4asnqdp253j" path="res://images/rozsi.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://by63e4713ugcf" path="res://images/flower.svg" id="4"]
+
+[node name="Grandma" type="Node2D" unique_id=580923858]
+script = ExtResource("1")
+_dishScene = ExtResource("2")
+
+[node name="Picture" type="Sprite2D" parent="." unique_id=1568116235]
+texture = ExtResource("3")
+offset = Vector2(0, -18)
+
+[node name="Flower1" type="Sprite2D" parent="." unique_id=1900525342]
+visible = false
+position = Vector2(-30, 22)
+texture = ExtResource("4")
+
+[node name="Flower2" type="Sprite2D" parent="." unique_id=173328300]
+visible = false
+position = Vector2(30, 22)
+texture = ExtResource("4")
+
+[node name="Sound" type="AudioStreamPlayer" parent="." unique_id=2061605050]
+volume_db = -12.0

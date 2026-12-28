@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bmsji7bfjyvr0"]
+
+[ext_resource type="Script" uid="uid://bfeqw1mqmatkp" path="res://RangeCircle.cs" id="1"]
+
+[node name="RangeCircle" type="Node2D" unique_id=1832551265]
+script = ExtResource("1")

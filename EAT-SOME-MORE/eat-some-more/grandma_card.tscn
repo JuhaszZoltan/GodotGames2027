@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://3p06yatmfyg8"]
+
+[ext_resource type="Script" uid="uid://ckcl1udywym1t" path="res://GrandmaCard.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://bh4asnqdp253j" path="res://images/rozsi.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://cxnik8sxjap17" path="res://images/heart.svg" id="3"]
+
+[node name="GrandmaCard" type="Button" unique_id=74079941]
+custom_minimum_size = Vector2(112, 100)
+offset_right = 112.0
+offset_bottom = 100.0
+script = ExtResource("1")
+
+[node name="Picture" type="TextureRect" parent="." unique_id=1015370194]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 68.0
+offset_bottom = 76.0
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart" type="TextureRect" parent="." unique_id=1597514220]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 14.0
+offset_right = 99.0
+offset_bottom = 36.0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceLabel" type="Label" parent="." unique_id=1744726996]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 38.0
+offset_right = 108.0
+offset_bottom = 66.0
+theme_override_font_sizes/font_size = 22
+text = "50"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="." unique_id=695108441]
+layout_mode = 0
+offset_top = 79.0
+offset_right = 112.0
+offset_bottom = 99.0
+theme_override_font_sizes/font_size = 15
+text = "Rózsi néni"
+horizontal_alignment = 1

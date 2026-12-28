@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://blkawxjwm3kkt"]
+
+[ext_resource type="Script" uid="uid://biv60tsg6nyyv" path="res://Bubble.cs" id="1"]
+
+[node name="Bubble" type="PanelContainer" unique_id=33201817]
+z_index = 10
+offset_top = -84.0
+offset_bottom = -54.0
+script = ExtResource("1")
+
+[node name="Label" type="Label" parent="." unique_id=67840994]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Egyél még!"

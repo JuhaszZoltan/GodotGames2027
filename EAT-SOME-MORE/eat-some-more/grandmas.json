@@ -1,0 +1,50 @@
+[
+  {
+    "id": "rozsi",
+    "name": "Rózsi néni",
+    "dish": "scone",
+    "about": "Pogácsát dob, szaporán. Egyszerre egy vendéget etet.",
+    "sayings": [ "Egyél még!" ],
+    "levels": [
+      { "price": 50, "range": 120, "wait": 0.7, "portion": 8 },
+      { "price": 50, "range": 130, "wait": 0.6, "portion": 11 },
+      { "price": 100, "range": 140, "wait": 0.5, "portion": 15 }
+    ]
+  },
+  {
+    "id": "ilonka",
+    "name": "Ilonka néni",
+    "dish": "soup",
+    "about": "Húslevest mer. Lassú, de aki a célpont mellett áll, annak is jut belőle.",
+    "sayings": [ "Fújd meg, forró!" ],
+    "levels": [
+      { "price": 90, "range": 120, "wait": 1.8, "portion": 13, "splash": 70 },
+      { "price": 90, "range": 130, "wait": 1.6, "portion": 22, "splash": 80 },
+      { "price": 170, "range": 145, "wait": 1.4, "portion": 38, "splash": 95 }
+    ]
+  },
+  {
+    "id": "margit",
+    "name": "Margit néni",
+    "dish": null,
+    "about": "Nem főz, hanem kérdez. Aki udvarias, az megáll, és válaszol: mindenki lelassul körülötte.",
+    "sayings": [ "Nem fázol?", "De megnőttél!", "Kinek a fia vagy te?", "Van már valakid?", "Sapka van nálad?", "És mit dolgozol?", "Hogy van anyád?" ],
+    "levels": [
+      { "price": 70, "range": 120, "wait": 2.2, "slowdown": 0.35 },
+      { "price": 60, "range": 135, "wait": 2, "slowdown": 0.45 },
+      { "price": 110, "range": 155, "wait": 1.8, "slowdown": 0.55 }
+    ]
+  },
+  {
+    "id": "bozsi",
+    "name": "Bözsi mama",
+    "dish": "langos",
+    "about": "Lángost hajít, akár a falu végéig. Ritkán dob, de az megüli a gyomrot.",
+    "sayings": [ "Tejfölt?" ],
+    "levels": [
+      { "price": 130, "range": 260, "wait": 2.4, "portion": 55 },
+      { "price": 120, "range": 300, "wait": 2.2, "portion": 95 },
+      { "price": 220, "range": 350, "wait": 1.9, "portion": 160 }
+    ]
+  }
+]

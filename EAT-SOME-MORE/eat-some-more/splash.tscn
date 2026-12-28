@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bperf8jl41yyx"]
+
+[ext_resource type="Texture2D" uid="uid://cq4cmdtqiirtk" path="res://images/splash.svg" id="1"]
+[ext_resource type="Script" uid="uid://bjmwt1nwcjbcy" path="res://Splash.cs" id="2"]
+
+[node name="Splash" type="Sprite2D" unique_id=1514085400]
+z_index = 4
+texture = ExtResource("1")
+script = ExtResource("2")
