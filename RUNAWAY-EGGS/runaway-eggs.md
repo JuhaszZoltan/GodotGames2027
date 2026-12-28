@@ -52,6 +52,8 @@ A két zöld doboz nem node. A `Level` a pálya, a `Board` a szabályok, és egy
 5. **Rendering > Environment**: a **Default Clear Color** `2f6f92`. Ez a tenger színe, ha valahová nem jutna hullám.
 6. Az **Input Map** fülön nyolc művelet: `move_left`, `move_right`, `move_up`, `move_down` (nyilak és **WASD**), `undo` (**Z** és **Backspace**), `restart` (**R**), `menu` (**Escape**), `next` (**Enter** és **Space**).
 
+> **A Z és az R más, mint a többi.** A **WASD** gomboknál a hely számít, ezért jó nekik a **Physical Keycode**. A **Z** gombot viszont a súgó a betűje szerint nevezi meg, a magyar billentyűzeten pedig a Z és az Y helyet cserélt az amerikaihoz képest. Ennél a kettőnél a dialógus alján, az **Additional Options** résznél válaszd a **Keycode (Latin Equivalent)** beállítást, különben az Y feliratú gomb vonna vissza.
+
 A tenger két scene-ben is kell, ezért rögtön külön készül:
 
 1. Új scene, a gyökere `Parallax2D`, a neve `Sea`. Mentsd el: `sea.tscn`.
@@ -73,8 +75,8 @@ Az első jégtábla a kezdőképernyőre kerül, és kézzel fested meg.
 1. A `Ground` **Tile Set** mezőjében **New TileSet**. Kattints rá, és a **Tile Size** legyen `96` és `96`.
 2. Alul megjelent két új fül, a **TileSet** és a **TileMap**. Nyisd meg a **TileSet** fület, és húzd a `tiles.svg` fájlt a **Tile Sources** alatti üres listára.
 3. A Godot megkérdezi, felvágja-e magától a képet. Most válaszd azt, hogy **No**, mert előbb meg kell mondanunk a darabok méretét.
-4. A **Setup** résznél a **Texture Region Size** `128` és `160`.
-5. A panel tetején a három pont menüjében: **Create Tiles in Non-Transparent Texture Regions**. Elkészült a hat csempe.
+4. A **Setup** résznél a **Texture Region Size** `128` és `160`. Ha nem látszik, görgess lejjebb a keskeny panelen, vagy húzd feljebb a tetejét.
+5. A **Paint** gomb mellett van egy három pontos menü, csak a **Setup** résznél látszik. Ebben válaszd: **Create Tiles in Non-Transparent Texture Regions**. (A bal alsó sarokban lévő három pont egy másik menü.) Elkészült a hat csempe.
 6. Válts a **Select** eszközre. Kattints az első hókupacra, aztán **Shift** lenyomásával a másodikra. A **Rendering > Z Index** legyen `1`.
 7. A **Tile Set** mező melletti lefelé nyílnál **Save As…**, a neve `ground.tres`. A játék is ezt használja majd.
 
@@ -415,6 +417,8 @@ public class Board
 
 A `Board` egyedül a `Vector2I` miatt hivatkozik a Godotra. Az csak két szám, a rajzoláshoz semmi köze.
 
+A két osztály könnyen összekeverhető. A `Level` az, ami induláskor *volt*, és sosem változik. A `Board` az, ami most *van*. Ha elölről akarod kezdeni a pályát, elég lesz egy új `Board` ugyanarra a `Level`-re.
+
 Futtatni most nincs mit. Fordíts, és ha hibátlan, jöhetnek a képek.
 
 ## 9.6. Totyogás és gurulás
@@ -513,6 +517,9 @@ using Godot;
 /// <summary>Egy tojás képe: gurul, csúszik, a fészekben megmelegszik, a végén kikel.</summary>
 public partial class Egg : Node2D
 {
+    /// <summary>A leghosszabb csúszás sem tart tovább ennyi másodpercnél.</summary>
+    public const double LongestRoll = 0.6;
+
     [Export] private Texture2D _cold;
     [Export] private Texture2D _warm;
 
@@ -525,10 +532,11 @@ public partial class Egg : Node2D
         _sprite = GetNode<Sprite2D>("Sprite2D");
     }
 
-    public void PlaceAt(Vector2 place)
+    public void PlaceAt(Vector2 place, bool isHome)
     {
         _place = place;
         Position = place;
+        _sprite.Texture = isHome ? _warm : _cold;
     }
 
     /// <summary>Átgurul az új helyére. Ha már ott van, nem csinál semmit.</summary>
@@ -546,7 +554,7 @@ public partial class Egg : Node2D
         _sprite.Rotation = 0;
 
         // Egy mező 0,15 másodperc, mint a pingvin lépése. A hosszú csúszás ennél gyorsabb.
-        double time = 0.07 + distance / 1200;
+        double time = Mathf.Min(LongestRoll, 0.07 + distance / 1200);
 
         _tween?.Kill();
         _tween = CreateTween();
@@ -573,6 +581,8 @@ public partial class Egg : Node2D
 4. Fordíts, és töltsd ki: **Cold** az `egg-cold.svg`, **Warm** az `egg-warm.svg`.
 
 A `RollTo` megkapja az új helyet, és ha az ugyanaz, mint a régi, nem csinál semmit. Emiatt minden lépés után *minden* tojásnak szólhatunk, nem kell kiválogatni, melyik mozdult meg.
+
+A `LongestRoll` a hosszú pályák miatt van. A 9.8. pontban a kikelés megvárja, amíg az utolsó tojás is beér, és ehhez tudni kell, legfeljebb mennyi ideig tarthat egy csúszás.
 
 ### A játék
 
@@ -679,7 +689,7 @@ private void PlacePieces()
     {
         Egg egg = _eggScene.Instantiate<Egg>();
         GetNode("Eggs").AddChild(egg);
-        egg.PlaceAt(_ground.MapToLocal(cell));
+        egg.PlaceAt(_ground.MapToLocal(cell), _level.IsNest(cell));
         _eggs.Add(egg);
     }
 }
@@ -946,7 +956,7 @@ private void Finish()
     _solvedLabel.Text = $"{_board.Moves} lépés";
 
     Tween tween = CreateTween();
-    tween.TweenInterval(0.7);
+    tween.TweenInterval(Egg.LongestRoll + 0.1);
     tween.TweenCallback(Callable.From(Hatch));
     tween.TweenInterval(1.6);
     tween.TweenCallback(Callable.From(_solvedPanel.Show));
@@ -1109,7 +1119,7 @@ private void Finish()
     _solvedLabel.Text = $"{_board.Moves} lépés, a legjobb: {_progress.GetBestMoves(_level)}";
 
     Tween tween = CreateTween();
-    tween.TweenInterval(0.7);
+    tween.TweenInterval(Egg.LongestRoll + 0.1);
     tween.TweenCallback(Callable.From(Hatch));
     tween.TweenInterval(1.6);
     tween.TweenCallback(Callable.From(_solvedPanel.Show));
@@ -1196,7 +1206,7 @@ public partial class LevelMenu : Node2D
     [Export] private PackedScene _buttonScene;
     [Export] private Texture2D _chick;
 
-    private const int ChicksInRow = 12;
+    private const float ChickRowWidth = 864;
 
     private Progress _progress;
     private GridContainer _buttons;
@@ -1207,6 +1217,8 @@ public partial class LevelMenu : Node2D
         _progress = GetNode<Progress>("/root/Progress");
         _buttons = GetNode<GridContainer>("%Buttons");
         _levelLabel = GetNode<Label>("%LevelLabel");
+
+        _buttons.Columns = Mathf.Max(6, GetRowLength(_progress.Levels.Count));
 
         for (int i = 0; i < _progress.Levels.Count; i++)
         {
@@ -1253,13 +1265,20 @@ public partial class LevelMenu : Node2D
     private void ShowChicks()
     {
         Node2D chicks = GetNode<Node2D>("Chicks");
+        int chicksInRow = Mathf.Max(12, GetRowLength(_progress.Chicks));
 
         for (int i = 0; i < _progress.Chicks; i++)
         {
-            Vector2 place = new(i % ChicksInRow * 72, i / ChicksInRow * 46);
+            Vector2 place = new(i % chicksInRow * ChickRowWidth / chicksInRow, i / chicksInRow * 46);
             Vector2 mess = new(GD.RandRange(-9, 9), GD.RandRange(-6, 6));
             chicks.AddChild(new Sprite2D { Texture = _chick, Position = place + mess });
         }
+    }
+
+    /// <summary>Hány dolog kerül egymás mellé, ha két sorba kell kiférniük?</summary>
+    private static int GetRowLength(int count)
+    {
+        return (count + 1) / 2;
     }
 }
 ```
@@ -1267,6 +1286,7 @@ public partial class LevelMenu : Node2D
 Fordíts, a **Button Scene** a `level_button.tscn`, a **Chick** a `chick.svg`.
 
 - **A `MouseEntered += button.GrabFocus`** miatt az egér és a nyilak ugyanazt a kijelölést mozgatják. A pálya címét így elég egyetlen eseményre, a `FocusEntered`-re kiírni.
+- **A `GetRowLength`** a saját pályáidra gondol. Hat gomb és tizenkét fióka mindenképp kerül egy sorba, de ha több van belőlük, inkább szélesebb lesz a sor, hogy kettőben elférjenek.
 - **A `ShowChicks`** minden megmentett fiókát kirak a jégtáblára, kis rendetlenséggel. Ez a játék igazi pontszáma. Egy szám is lehetne, de huszonnégy fiókát jobb nézni.
 
 ### Oda és vissza
@@ -1320,14 +1340,14 @@ Mostantól **F5**-tel is futtathatod, a menüvel indul. A `ChangeSceneToFile` el
 ### Hóesés
 
 1. Új scene, a gyökere `CanvasLayer`, a neve `Snowfall`. Mentsd el: `snowfall.tscn`.
-2. Alá egy `CPUParticles2D`, a neve `Flakes`, a **Position** `576` és `-20`, a **Texture** `flake.svg`. Az **Amount** `70`.
-3. **Time:** a **Lifetime** `14`, a **Preprocess** szintén `14`.
+2. Alá egy `CPUParticles2D`, a neve `Flakes`, a **Position** `576` és `-20`, a **Texture** `flake.svg`. Az **Amount** `100`.
+3. **Time:** a **Lifetime** `20`, a **Preprocess** szintén `20`.
 4. **Emission Shape > Shape** **Rectangle**, a **Rect Extents** `800` és `1`.
 5. **Direction:** a **Direction** `0.25` és `1`, a **Spread** `14`. **Gravity:** `0` és `0`.
 6. **Initial Velocity:** **Min** `38`, **Max** `66`. **Scale:** **Min** `0.35`, **Max** `1`.
 7. Illeszd be a `level_menu.tscn` és a `game.tscn` scene-be, a `Hud` elé.
 
-A **Preprocess** előre lejátszik tizennégy másodpercet, mielőtt az első képkocka megjelenne. Enélkül minden pálya elején üres lenne az ég, és onnan kezdene el szállingózni.
+A **Preprocess** előre lejátszik húsz másodpercet, mielőtt az első képkocka megjelenne. Enélkül minden pálya elején üres lenne az ég, és onnan kezdene el szállingózni.
 
 ### Hangok
 
@@ -1371,7 +1391,7 @@ Kód nem kell hozzá. Ez a kész `game.tscn`:
 
 ## 9.12. A te pályád
 
-Nyisd meg a `levels.txt` fájlt, írj a végére egy üres sort, egy címet, és rajzolj. Ha a fájl a Visual Studio **Solution Explorer** ablakában nem látszik, ott a **Show All Files** gomb segít. A tizenharmadik gomb magától megjelenik a menüben. Az `IsLastLevel` és a fiókák száma is tudni fog róla, mert sehol sem írtuk le, hogy tizenkettő.
+Nyisd meg a `levels.txt` fájlt, írj a végére egy üres sort, egy címet, és rajzolj. Ha a fájl a Visual Studio **Solution Explorer** ablakában nem látszik, ott a **Show All Files** gomb segít. A tizenharmadik gomb magától megjelenik a menüben. Az `IsLastLevel` és a fiókák száma is tudni fog róla, mert sehol sem írtuk le, hogy tizenkettő. Tizenhat pályáig minden gomb elfér, utána kisebbre kell venni őket a `level_button.tscn` scene-ben.
 
 Néhány tanács, a saját káromon:
 
@@ -1385,7 +1405,7 @@ A tizenkét pályát egy kis program ellenőrizte: az összes lehetséges állá
 ## Próbáld ki
 
 1. Vedd ki a `[.. _eggs]` másolást a `TryMove` metódusból, és írd a helyére azt, hogy `_eggs`. Tolj meg egy tojást, aztán vond vissza. Mi történik, és miért?
-2. Mi lenne, ha a pingvin is csúszna a jégen? Melyik metódust kell átírni? Megoldható még az ötödik pálya?
+2. Mi lenne, ha a pingvin is csúszna a jégen? Melyik metódust kell átírni? Megoldható még az ötödik pálya? És a hatodik?
 3. Az `R` most minden előzményt eldob. Írd át úgy, hogy az újrakezdést is vissza lehessen vonni!
 4. Adj a pályákhoz új jelet: `^`, vékony jég, amely a pingvint megtartja, a tojást nem engedi át. Hány helyen kell a kódhoz nyúlni?
 5. Rajzold át a világot: raktáros, ládák, polcok. Elég hozzá az `images` mappa?

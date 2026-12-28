@@ -75,7 +75,7 @@ A kódba írhatnánk, hogy „ha a W le van nyomva”. Ehelyett műveleteket hoz
 
 ![A kész Input Map](img/input-map.png)
 
-> **Háttér:** a **Physical** azt jelenti, hogy a Godot a billentyű helyét jegyzi meg, nem a rajta lévő betűt. Egy francia billentyűzeten a W helyén Z van, a játék mégis ugyanazzal a gombbal irányítható.
+> **Háttér:** a **Physical** azt jelenti, hogy a Godot a billentyű helyét jegyzi meg, nem a rajta lévő betűt. Egy francia billentyűzeten a W helyén Z van, a játék mégis ugyanazzal a gombbal irányítható. Ez akkor jó, ha a *hely* számít. Ha a *betű* számít, mert például ki is írod a képernyőre, hogy „Z: vissza”, akkor a dialógus alján a **Physical Keycode** helyett a **Keycode (Latin Equivalent)** kell.
 
 ## 2.3. Az ütő
 

@@ -3,6 +3,9 @@ using Godot;
 /// <summary>Egy tojás képe: gurul, csúszik, a fészekben megmelegszik, a végén kikel.</summary>
 public partial class Egg : Node2D
 {
+    /// <summary>A leghosszabb csúszás sem tart tovább ennyi másodpercnél.</summary>
+    public const double LongestRoll = 0.6;
+
     [Export] private Texture2D _cold;
     [Export] private Texture2D _warm;
     [Export] private Texture2D _chick;
@@ -22,10 +25,11 @@ public partial class Egg : Node2D
         _homeSound = GetNode<AudioStreamPlayer>("HomeSound");
     }
 
-    public void PlaceAt(Vector2 place)
+    public void PlaceAt(Vector2 place, bool isHome)
     {
         _place = place;
         Position = place;
+        _sprite.Texture = isHome ? _warm : _cold;
     }
 
     /// <summary>Átgurul az új helyére. Ha már ott van, nem csinál semmit.</summary>
@@ -44,7 +48,7 @@ public partial class Egg : Node2D
         (isSliding ? _slideSound : _rollSound).Play();
 
         // Egy mező 0,15 másodperc, mint a pingvin lépése. A hosszú csúszás ennél gyorsabb.
-        double time = 0.07 + distance / 1200;
+        double time = Mathf.Min(LongestRoll, 0.07 + distance / 1200);
 
         _tween?.Kill();
         _tween = CreateTween();

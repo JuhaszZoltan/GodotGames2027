@@ -11,6 +11,10 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintájá
 - 8. Túlélő aréna: Csonkig égve (fény és sötétség, a játék megállítása, fegyverek és fejlesztések, örökölt scene, főellenség)
 - 9. Sokoban: Elgurult a tojás! (csempék, pályák szövegfájlból, visszavonás, autoload, tizenkét pálya)
 
+### Pontosítva
+
+- 2. Pong: mikor számít a billentyű helye, és mikor a betűje (magyar billentyűzeten a Z és az Y miatt)
+
 ## [0.5.0] – 2026-12-28
 
 Az első kiadás: a jegyzet I. része.

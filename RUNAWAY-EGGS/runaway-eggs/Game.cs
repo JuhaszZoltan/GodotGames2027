@@ -145,7 +145,7 @@ public partial class Game : Node2D
         _solvedLabel.Text = $"{_board.Moves} lépés, a legjobb: {_progress.GetBestMoves(_level)}";
 
         Tween tween = CreateTween();
-        tween.TweenInterval(0.7);
+        tween.TweenInterval(Egg.LongestRoll + 0.1);
         tween.TweenCallback(Callable.From(Hatch));
         tween.TweenInterval(1.6);
         tween.TweenCallback(Callable.From(_solvedPanel.Show));
@@ -232,7 +232,7 @@ public partial class Game : Node2D
         {
             Egg egg = _eggScene.Instantiate<Egg>();
             GetNode("Eggs").AddChild(egg);
-            egg.PlaceAt(_ground.MapToLocal(cell));
+            egg.PlaceAt(_ground.MapToLocal(cell), _level.IsNest(cell));
             _eggs.Add(egg);
         }
     }
