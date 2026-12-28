@@ -27,6 +27,7 @@ GAMES = {
     "COW-INVADERS/cow-invaders": ("CowInvaders", "Nem adjuk Riskát!", "Nyilak vagy A és D: gurulás. Szóköz: kukorica. Enter: indítás."),
     "SLEEPING-HEDGEHOGS/sleeping-hedgehogs": ("SleepingHedgehogs", "Pszt, alszanak!", "Bal gomb: gereblye. Jobb gomb: tábla."),
     "LAST-CANDLE/last-candle": ("LastCandle", "Csonkig égve", "Nyilak vagy WASD: mozgás. Esc: szünet. Enter: indítás, folytatás."),
+    "RUNAWAY-EGGS/runaway-eggs": ("RunawayEggs", "Elgurult a tojás!", "Nyilak vagy WASD: lépés. Z: vissza. R: elölről. Esc: pályák."),
 }
 
 SRD = ("Szabályok: This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the "
@@ -39,7 +40,7 @@ name="Windows Desktop"
 platform="Windows Desktop"
 runnable=true
 export_filter="all_resources"
-include_filter="*.json"
+include_filter="*.json, *.txt"
 
 [preset.0.options]
 binary_format/embed_pck=true

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://0uqhadvxi31f"]
+
+[ext_resource type="AudioStream" uid="uid://ecd48adrb0rm" path="res://sounds/lullaby.ogg" id="1"]
+
+[node name="Music" type="AudioStreamPlayer" unique_id=1269856447]
+stream = ExtResource("1")
+volume_db = -12.0
+autoplay = true

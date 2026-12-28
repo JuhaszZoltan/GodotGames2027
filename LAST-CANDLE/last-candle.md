@@ -41,7 +41,7 @@ Ez a fejezet három dologról szól. Hogyan lesz a sötétség és a fény a já
 
 ![Ki kivel beszél?](img/roles.svg)
 
-Az irány ugyanaz, mint az előző játékokban: lefelé hívunk, felfelé jelzünk. Az `Enemy` nem tud a pontszámról, a `Weapon` nem tud a szintekről. Mindkettő csak a saját dolgát végzi, a `Game` rakja össze az egészet.
+Az irány ugyanaz, mint az előző játékokban: lefelé hívunk, felfelé jelzünk. Az `Enemy` nem tud a pontszámról, a `Weapon` nem tud a kártyákról. Mindkettő csak a saját dolgát végzi, a `Game` rakja össze az egészet.
 
 ## 8.2. Új projekt és beállítások
 
@@ -145,7 +145,7 @@ public partial class Candle : CharacterBody2D
         _flame = GetNode<AnimatedSprite2D>("Top/Flame");
         _light = GetNode<PointLight2D>("Top/Light");
 
-        _wax = _maxWax;
+        ChangeWax(_maxWax);
     }
 
     public override void _Process(double delta)
@@ -333,7 +333,7 @@ public partial class EnemySpawner : Node2D
 
 Fordíts, és töltsd ki: **Enemy Scene** az `enemy.tscn`, a **Kinds** listába a `moth.tres`, a **Target** a `Candle` node.
 
-- **A `GetPositionInDarkness`** véletlen irányba mutat, és arra lép 720 képpontot. A `Vector2.FromAngle` egy egység hosszú nyilat ad a megadott irányba. A `Tau` a teljes kör. A képernyő sarka 661 képpontra van a közepétől, tehát mindig a képen kívül születnek.
+- **A `GetPositionInDarkness`** véletlen irányba mutat, és arra lép 720 képpontot. A `Vector2.FromAngle` egy egység hosszú nyilat ad a megadott irányba. A `Tau` a teljes kör. Az ablak sarka 661 képpontra van a közepétől, tehát a képen kívül születnek. (Ha a játékos szélesre húzza az ablakot, a kép is szélesebb lesz. Ahhoz nagyobb szám kell.)
 - **A `BringBackLostEnemies`** azért kell, mert te gyorsabb vagy a molynál. Aki messze lemaradt, az többé nem érne utol, de a helyet foglalná. Áttesszük máshová. A sötétben úgysem tűnik fel, hogy ő az.
 - **A `_maxEnemies`** a gépedet védi. Százötven körül a játék már tele van, több nem lenne se szebb, se nehezebb, csak lassabb.
 
@@ -915,7 +915,7 @@ A `Paused` értéke **túléli a scene újratöltését**, mert nem a scene-hez 
 
 ### A gyertya jelez
 
-A `Candle.cs` új signalja, és a `GoOut` utolsó sora:
+A `Candle.cs` új signalja, és a `GoOut` két új sora. A fegyverek eltűnnek, mert a leállított szikrák különben izzva a levegőben maradnának:
 
 ```csharp
 [Signal] public delegate void BurnedDownEventHandler();
@@ -926,6 +926,7 @@ private void GoOut()
 {
     _flame.Hide();
     _light.Enabled = false;
+    _weaponPlace.Hide();
     ProcessMode = ProcessModeEnum.Disabled;
     EmitSignal(SignalName.BurnedDown);
 }
@@ -1054,7 +1055,7 @@ Fordíts. Új mappa, `upgrades`, benne egyelőre négy resource. Az első `Weapo
 |---|---|---|---|---|
 | `spark.tres` | Szikra | Gyorsabban szórod a szikrákat. A 3. és az 5. szinten eggyel többet is. | `spark.svg` | **Weapon Scene:** `spark_thrower.tscn` |
 | `fresh-wax.tres` | Friss viasz | Magasabbra nőhetsz, és most rögtön vissza is nősz egy jó darabot. | `icon-wax.svg` | **Stat** Wax, **Amount** `20` |
-| `draught.tres` | Hátszél | Gyorsabban siklasz a padlón. | `icon-speed.svg` | **Stat** Speed, **Amount** `22` |
+| `tailwind.tres` | Hátszél | Gyorsabban siklasz a padlón. | `icon-speed.svg` | **Stat** Speed, **Amount** `22` |
 | `long-wick.tres` | Hosszú kanóc | Messzebbről is hozzád repülnek a viaszcseppek. | `icon-reach.svg` | **Stat** Reach, **Amount** `0.35` |
 
 ![A szikra kártyája](img/spark-tres.png)
@@ -1493,6 +1494,7 @@ public void Rest()
 {
     SetPhysicsProcess(false);
     SetProcess(false);
+    Modulate = Colors.White;
     CreateTween().TweenProperty(_light, "energy", 0f, 3);
 }
 ```
@@ -1675,7 +1677,7 @@ public partial class HawkMoth : Enemy
 
 Az első `switch` a váltásokról dönt, a második arról, mi a sebesség az adott állapotban. A `base.GetNextVelocity(delta)` az eredeti metódus: amikor csak közeledik, ugyanazt csinálja, mint egy moly.
 
-A célzás a lényeg. Ha szó nélkül rontana rád, az igazságtalan lenne. Az a nyolctized másodperc elég ahhoz, hogy oldalra lépj, de csak akkor, ha figyelsz. A nagyobb játékok ezt **telegraph**-nak hívják: a veszély előre szól.
+A célzás a lényeg. Ha szó nélkül rontana rád, az igazságtalan lenne. Az a nyolctized másodperc azt üzeni: indulj el oldalra, és menj, amíg el nem suhan melletted. Aki közben megáll, azt eltalálja. A nagyobb játékok ezt **telegraph**-nak hívják: a veszély előre szól.
 
 ### Örökölt scene
 
@@ -1687,7 +1689,7 @@ A lepkének nagyobb kör kell és másik script, a többi maradhat. Ezért nem m
 
 A sárga nevű node-ok az örököltek. Ha holnap az `enemy.tscn` kap egy árnyékot, a lepkének is lesz.
 
-> A 3. lépésben azért kell új kör, mert a régi közös. Ha annak írnád át a sugarát, minden moly is akkora lenne.
+> A 3. lépésben azért kell új kör, mert a régi az `enemy.tscn` része. Innen át sem írható, ott pedig minden moly akkora lenne.
 
 A `kinds` mappába `hawk-moth.tres`: **Frames** a `hawk-moth-1.svg` és a `hawk-moth-2.svg`, `7` FPS, **Eyes** `hawk-moth-eyes.svg`, **Speed** `100`, **Health** `600`, **Damage** `45`, **Drops** `30`, **First Hour** `6`.
 
@@ -1854,9 +1856,10 @@ Kapcsold fel a hangot, kapcsold le a lámpát, és tarts ki hajnalig.
 | Szintlépéskor megjelennek a kártyák, de nem lehet rájuk kattintani. | Az `UpgradeMenu` is áll. | **When Paused**. |
 | `Object is locked and can't be freed` | `Free` áll a `QueueFree` helyén a `Choose` metódusban. | `card.QueueFree();` |
 | `Can't change this state while flushing queries` | A csepp az ütközés közben kerül a fába. | `CallDeferred`, ahogy az `OnEnemyDied` metódusban. |
-| `NullReferenceException` az `Enemy` `_Ready` metódusában | A `Kind` üres. | A `Kind` és a `Target` az `AddChild` *előtt* kapjon értéket, és a **Kinds** listában ne legyen üres elem. |
+| `NullReferenceException` az `Enemy` `_Ready` metódusában | A `Kind` üres. | A `Kind` és a `Target` az `AddChild` *előtt* kapjon értéket. |
+| `NullReferenceException` a `GetRandomKind` metódusban | Üres elem van a **Kinds** listában. | Töltsd ki, vagy töröld. |
 | Az ellenfeleknek csak a szeme látszik, közelről is. | Üres a `.tres` **Frames** mezője. | Két kép, `default` nevű animációban. |
-| Minden ellenfél hatalmas körrel lökdösődik. | A lepke köre közös a többiével. | Új **CircleShape2D** a `hawk_moth.tscn` scene-ben. |
+| Minden ellenfél hatalmas körrel lökdösődik. | A lepkének szánt sugár az `enemy.tscn` scene-be került. | Ott `14`, és új **CircleShape2D** a `hawk_moth.tscn` scene-ben. |
 | Senkiből nem lesz csepp, a számláló is áll. | Az `EnemySpawner` nem adja tovább a jelzést. | Kell az `enemy.Died += …` sor a `Spawn` metódusba. |
 
 ## Ha tovább építenéd
@@ -1874,4 +1877,4 @@ Kapcsold fel a hangot, kapcsold le a lámpát, és tarts ki hajnalig.
 - [2D lights and shadows](https://docs.godotengine.org/en/4.8/tutorials/2d/2d_lights_and_shadows.html): fények és árnyékok, `LightOccluder2D`
 - [Pausing games and process mode](https://docs.godotengine.org/en/4.8/tutorials/scripting/pausing_games.html): a szünet minden részlete
 - [Resources](https://docs.godotengine.org/en/4.8/tutorials/scripting/resources.html): saját adatlapok, és mikor osztoznak rajtuk
-- A következő fejezet: **9. Pingvines Sokoban**. Itt senki sem siet: egy jégtábla, néhány láda, és egy pingvin, aki csak tolni tud, húzni nem.
+- A következő fejezet: **9. Sokoban: Elgurult a tojás!** Itt senki sem siet: egy jégtábla, huszonnégy tojás, és egy pingvin, aki csak tolni tud, húzni nem.

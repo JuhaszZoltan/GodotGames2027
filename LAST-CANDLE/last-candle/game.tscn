@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://cm40oqmgffrwt" path="res://upgrades/firefly.tres" id="3"]
 [ext_resource type="Resource" uid="uid://gulcn357mw5q" path="res://upgrades/hot-wax.tres" id="4"]
 [ext_resource type="Resource" uid="uid://d2x005jcbv1a0" path="res://upgrades/fresh-wax.tres" id="5"]
-[ext_resource type="Resource" uid="uid://cufyjs362bvc2" path="res://upgrades/draught.tres" id="6"]
+[ext_resource type="Resource" uid="uid://cufyjs362bvc2" path="res://upgrades/tailwind.tres" id="6"]
 [ext_resource type="Resource" uid="uid://bjwhoqieu21x1" path="res://upgrades/long-wick.tres" id="7"]
 [ext_resource type="PackedScene" uid="uid://5ntjwbkklkk2" path="res://wax_drop.tscn" id="8"]
 [ext_resource type="Texture2D" uid="uid://ekl4in3iwixh" path="res://images/floor.svg" id="9"]

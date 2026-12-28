@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://cip6shscyrb1j"]
+
+[ext_resource type="Script" uid="uid://dixsbavxutg1w" path="res://Game.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://dd53wdjtbu33e" path="res://egg.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://w77mgrir6whe" path="res://sea.tscn" id="3"]
+[ext_resource type="TileSet" uid="uid://dtvnyx7tfajct" path="res://ground.tres" id="4"]
+[ext_resource type="PackedScene" uid="uid://cvbcx14aaenj2" path="res://penguin.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://dhg3k8pwwapn4" path="res://snowfall.tscn" id="6"]
+[ext_resource type="AudioStream" uid="uid://cvqsx0ss2ppti" path="res://sounds/undo.wav" id="7"]
+[ext_resource type="AudioStream" uid="uid://blids8w546yn0" path="res://sounds/hatched.wav" id="8"]
+
+[node name="Game" type="Node2D" unique_id=1422388781]
+script = ExtResource("1")
+_eggScene = ExtResource("2")
+
+[node name="Sea" parent="." unique_id=279033248 instance=ExtResource("3")]
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1517356866]
+tile_set = ExtResource("4")
+
+[node name="Eggs" type="Node2D" parent="." unique_id=126300008]
+
+[node name="Penguin" parent="." unique_id=1046236909 instance=ExtResource("5")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2074786901]
+
+[node name="Snowfall" parent="." unique_id=546779601 instance=ExtResource("6")]
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=188986642]
+
+[node name="TitleLabel" type="Label" parent="Hud" unique_id=1542082857]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 14.0
+offset_right = 700.0
+offset_bottom = 54.0
+theme_override_font_sizes/font_size = 34
+text = "1. Az első tojás"
+
+[node name="MovesLabel" type="Label" parent="Hud" unique_id=247999743]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -240.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 54.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 34
+text = "0 lépés"
+horizontal_alignment = 2
+
+[node name="HelpLabel" type="Label" parent="Hud" unique_id=395914347]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -42.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Nyilak vagy WASD: lépés    Z: vissza    R: elölről    Esc: pályák"
+horizontal_alignment = 1
+
+[node name="SolvedPanel" type="PanelContainer" parent="Hud" unique_id=584327987]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Hud/SolvedPanel" unique_id=1322780249]
+layout_mode = 2
+
+[node name="HeadLabel" type="Label" parent="Hud/SolvedPanel/VBoxContainer" unique_id=1692372999]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.106, 0.196, 0.294, 1)
+theme_override_font_sizes/font_size = 44
+text = "Mindenki megvan!"
+horizontal_alignment = 1
+
+[node name="SolvedLabel" type="Label" parent="Hud/SolvedPanel/VBoxContainer" unique_id=757186473]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.106, 0.196, 0.294, 1)
+theme_override_font_sizes/font_size = 26
+text = "7 lépés, a legjobb: 7"
+horizontal_alignment = 1
+
+[node name="NextLabel" type="Label" parent="Hud/SolvedPanel/VBoxContainer" unique_id=156116357]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.106, 0.196, 0.294, 1)
+theme_override_font_sizes/font_size = 20
+text = "Enter: tovább    Esc: pályák"
+horizontal_alignment = 1
+
+[node name="UndoSound" type="AudioStreamPlayer" parent="." unique_id=1082737469]
+stream = ExtResource("7")
+volume_db = -6.0
+
+[node name="HatchSound" type="AudioStreamPlayer" parent="." unique_id=2048451403]
+stream = ExtResource("8")
+volume_db = -2.0

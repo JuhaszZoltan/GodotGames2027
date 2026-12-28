@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://w77mgrir6whe"]
+
+[ext_resource type="Texture2D" uid="uid://pfdpq14gaxrv" path="res://images/sea.svg" id="1"]
+
+[node name="Sea" type="Parallax2D" unique_id=1112232857]
+z_index = -10
+repeat_size = Vector2(256, 256)
+autoscroll = Vector2(9, 5)
+repeat_times = 15
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1989774001]
+texture = ExtResource("1")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dd53wdjtbu33e"]
+
+[ext_resource type="Script" uid="uid://bce0o17ixbnhr" path="res://Egg.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://c1t6ytlbe1iis" path="res://images/egg-cold.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://dtwoy7yugsflj" path="res://images/egg-warm.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://d0jtmnsjbqisa" path="res://images/chick.svg" id="4"]
+[ext_resource type="AudioStream" uid="uid://cw2gwadj1wi4w" path="res://sounds/push.wav" id="5"]
+[ext_resource type="AudioStream" uid="uid://gwk01h08jq0o" path="res://sounds/slide.wav" id="6"]
+[ext_resource type="AudioStream" uid="uid://baalpctnmgu4v" path="res://sounds/home.wav" id="7"]
+
+[node name="Egg" type="Node2D" unique_id=666939114]
+z_index = 1
+script = ExtResource("1")
+_cold = ExtResource("2")
+_warm = ExtResource("3")
+_chick = ExtResource("4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=78535854]
+texture = ExtResource("2")
+
+[node name="RollSound" type="AudioStreamPlayer" parent="." unique_id=1684965298]
+stream = ExtResource("5")
+volume_db = -4.0
+
+[node name="SlideSound" type="AudioStreamPlayer" parent="." unique_id=1447824924]
+stream = ExtResource("6")
+volume_db = -2.0
+
+[node name="HomeSound" type="AudioStreamPlayer" parent="." unique_id=2120179922]
+stream = ExtResource("7")
+volume_db = -4.0

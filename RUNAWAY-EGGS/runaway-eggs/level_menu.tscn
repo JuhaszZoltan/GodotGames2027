@@ -1,0 +1,75 @@
+[gd_scene format=4 uid="uid://bx750wg2wxx80"]
+
+[ext_resource type="Script" uid="uid://cbuuxyc0dmtw" path="res://LevelMenu.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://bwty5wfytylfg" path="res://level_button.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://d0jtmnsjbqisa" path="res://images/chick.svg" id="3"]
+[ext_resource type="PackedScene" uid="uid://w77mgrir6whe" path="res://sea.tscn" id="4"]
+[ext_resource type="TileSet" uid="uid://dtvnyx7tfajct" path="res://ground.tres" id="5"]
+[ext_resource type="Texture2D" uid="uid://dx3dthmixx3jk" path="res://images/penguin-side.svg" id="6"]
+[ext_resource type="PackedScene" uid="uid://dhg3k8pwwapn4" path="res://snowfall.tscn" id="7"]
+
+[node name="LevelMenu" type="Node2D" unique_id=1634949258]
+script = ExtResource("1")
+_buttonScene = ExtResource("2")
+_chick = ExtResource("3")
+
+[node name="Sea" parent="." unique_id=929432446 instance=ExtResource("4")]
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=2117625661]
+position = Vector2(115, 406)
+scale = Vector2(0.6, 0.6)
+tile_map_data = PackedByteArray("AAAAAAAAAAAEAAAAAAABAAAAAAAFAAAAAAACAAAAAAAEAAAAAAADAAAAAAAFAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAEAAAAAAAHAAAAAAAFAAAAAAAIAAAAAAAEAAAAAAAJAAAAAAAFAAAAAAAKAAAAAAAEAAAAAAALAAAAAAAFAAAAAAAMAAAAAAAEAAAAAAANAAAAAAAFAAAAAAAOAAAAAAAEAAAAAAAPAAAAAAAFAAAAAAAAAAEAAAAFAAAAAAABAAEAAAABAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAACAAAAAAAGAAEAAAACAAAAAAAHAAEAAAACAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAABAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAAABAAAAAAAOAAEAAAAAAAAAAAAPAAEAAAAEAAAAAAAAAAIAAAAEAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAABAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAACAAAAAAAGAAIAAAACAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAALAAIAAAABAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAAFAAAAAAAAAAMAAAAFAAAAAAABAAMAAAAEAAAAAAACAAMAAAAFAAAAAAADAAMAAAAEAAAAAAAEAAMAAAAFAAAAAAAFAAMAAAAEAAAAAAAGAAMAAAAFAAAAAAAHAAMAAAAEAAAAAAAIAAMAAAAFAAAAAAAJAAMAAAAEAAAAAAAKAAMAAAAFAAAAAAALAAMAAAAEAAAAAAAMAAMAAAAFAAAAAAANAAMAAAAEAAAAAAAOAAMAAAAFAAAAAAAPAAMAAAAEAAAAAAA=")
+tile_set = ExtResource("5")
+
+[node name="Chicks" type="Node2D" parent="." unique_id=2052543969]
+z_index = 2
+position = Vector2(286, 486)
+scale = Vector2(0.85, 0.85)
+
+[node name="Penguin" type="Sprite2D" parent="." unique_id=1770122431]
+z_index = 2
+position = Vector2(216, 494)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("6")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=208380072]
+position = Vector2(576, 324)
+
+[node name="Snowfall" parent="." unique_id=278796438 instance=ExtResource("7")]
+
+[node name="Hud" type="CanvasLayer" parent="." unique_id=991930199]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Hud" unique_id=1272358404]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 22.0
+offset_bottom = 430.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="Hud/VBoxContainer" unique_id=1525166504]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Elgurult a tojás!"
+horizontal_alignment = 1
+
+[node name="StoryLabel" type="Label" parent="Hud/VBoxContainer" unique_id=1200279554]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Egy tüsszentés volt az egész.
+Gyűjtsd össze őket, mielőtt anyáék hazaérnek!"
+horizontal_alignment = 1
+
+[node name="Buttons" type="GridContainer" parent="Hud/VBoxContainer" unique_id=610971007]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 6
+
+[node name="LevelLabel" type="Label" parent="Hud/VBoxContainer" unique_id=1823128066]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Az első tojás"
+horizontal_alignment = 1

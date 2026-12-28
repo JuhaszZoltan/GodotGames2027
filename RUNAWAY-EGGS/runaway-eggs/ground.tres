@@ -1,0 +1,19 @@
+[gd_resource type="TileSet" format=3 uid="uid://dtvnyx7tfajct"]
+
+[ext_resource type="Texture2D" uid="uid://b7s34d3g77oqq" path="res://images/tiles.svg" id="1"]
+
+[sub_resource type="TileSetAtlasSource" id="Tiles"]
+texture = ExtResource("1")
+texture_region_size = Vector2i(128, 160)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+4:0/0/z_index = 1
+5:0/0 = 0
+5:0/0/z_index = 1
+
+[resource]
+tile_size = Vector2i(96, 96)
+sources/0 = SubResource("Tiles")

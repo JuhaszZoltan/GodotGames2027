@@ -44,7 +44,7 @@ public partial class Candle : CharacterBody2D
         _dropSound = GetNode<AudioStreamPlayer>("DropSound");
 
         _pickupArea.AreaEntered += OnPickupAreaEntered;
-        _wax = _maxWax;
+        ChangeWax(_maxWax);
     }
 
     public override void _Process(double delta)
@@ -115,6 +115,7 @@ public partial class Candle : CharacterBody2D
     {
         SetPhysicsProcess(false);
         SetProcess(false);
+        Modulate = Colors.White;
         CreateTween().TweenProperty(_light, "energy", 0f, 3);
     }
 
@@ -147,6 +148,7 @@ public partial class Candle : CharacterBody2D
     {
         _flame.Hide();
         _light.Enabled = false;
+        _weaponPlace.Hide();
         ProcessMode = ProcessModeEnum.Disabled;
         EmitSignal(SignalName.BurnedDown);
     }

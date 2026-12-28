@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bwty5wfytylfg"]
+
+[node name="LevelButton" type="Button" unique_id=1031787140]
+custom_minimum_size = Vector2(120, 78)
+theme_override_constants/icon_max_width = 46
+theme_override_font_sizes/font_size = 36
+text = "1"

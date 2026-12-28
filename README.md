@@ -29,7 +29,7 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 | 6 | [Space Invaders: Nem adjuk Riskát!](COW-INVADERS/cow-invaders.md) | `COW-INVADERS` | kész |
 | 7 | [Aknakereső: Pszt, alszanak!](SLEEPING-HEDGEHOGS/sleeping-hedgehogs.md) | `SLEEPING-HEDGEHOGS` | kész |
 | 8 | [Túlélő aréna: Csonkig égve](LAST-CANDLE/last-candle.md) | `LAST-CANDLE` | kész |
-| 9 | Pingvines Sokoban | | terv |
+| 9 | [Sokoban: Elgurult a tojás!](RUNAWAY-EGGS/runaway-eggs.md) | `RUNAWAY-EGGS` | kész |
 | 10 | A Ködhágó 3.: harc és zsákmány | | terv |
 | | **III. Nagyobb falatok** | | |
 | 11 | Match-3 | | terv |
@@ -47,6 +47,7 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 - **Bungee** (`COW-INVADERS`): betűtípus, © 2023 The Bungee Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Mali** (`SLEEPING-HEDGEHOGS`): betűtípus, © 2018 The Mali Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **Grenze Gotisch** (`LAST-CANDLE`): betűtípus, © 2020 The Grenze Gotisch Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
+- **Grandstander** (`RUNAWAY-EGGS`): betűtípus, © 2020 The Grandstander Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **SRD 5.2.1** (`MISTY-PASS-2`): a kasztok, a képességek és a próbák szabályai, egyszerűsítve és magyarra fordítva. This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
 - Minden más rajz, hang és szöveg (a Ködhágó története és jelenetképei, a többi játék rajzai és hangjai) ehhez a jegyzethez készült. Az aknakereső záró dallama Johannes Brahms bölcsődala (1868), közkincs.
 
@@ -74,6 +75,6 @@ A Windowson indítható játékokat a `tools/export_games.py` készíti, a Godot
 
 ## Licenc
 
-- **A jegyzet szövege, ábrái, valamint a játékok saját rajzai, hangjai és történetei** (a `story.json` fájlok): [Creative Commons Nevezd meg! – Ne add el! – Így add tovább! 4.0 Nemzetközi](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu) (CC BY-NC-SA 4.0). A teljes szöveg a [LICENSE](LICENSE) fájlban van.
+- **A jegyzet szövege, ábrái, valamint a játékok saját rajzai, hangjai, történetei és pályái** (a `story.json` és a `levels.txt` fájlok): [Creative Commons Nevezd meg! – Ne add el! – Így add tovább! 4.0 Nemzetközi](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu) (CC BY-NC-SA 4.0). A teljes szöveg a [LICENSE](LICENSE) fájlban van.
 - **A játékok kódja** (a projektmappák C#-fájljai és scene-jei): MIT, a szövege minden projektmappában ott van (`LICENSE-CODE`). A saját játékodhoz szabadon felhasználhatod.
 - A fent felsorolt idegen anyagokra a saját licencük érvényes.

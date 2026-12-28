@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cvbcx14aaenj2"]
+
+[ext_resource type="Script" uid="uid://biyt81j6vo4ib" path="res://Penguin.cs" id="1"]
+[ext_resource type="Texture2D" uid="uid://y6rcjyknt6ib" path="res://images/penguin-front.svg" id="2"]
+[ext_resource type="Texture2D" uid="uid://bs8yuf7q2rmu7" path="res://images/penguin-back.svg" id="3"]
+[ext_resource type="Texture2D" uid="uid://dx3dthmixx3jk" path="res://images/penguin-side.svg" id="4"]
+[ext_resource type="AudioStream" uid="uid://dxqcss3cnn7u7" path="res://sounds/step.wav" id="5"]
+[ext_resource type="AudioStream" uid="uid://0rivx0g03um8" path="res://sounds/bump.wav" id="6"]
+
+[node name="Penguin" type="Node2D" unique_id=1365026337]
+z_index = 2
+script = ExtResource("1")
+_front = ExtResource("2")
+_back = ExtResource("3")
+_side = ExtResource("4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1976157506]
+position = Vector2(0, 38)
+texture = ExtResource("2")
+offset = Vector2(0, -46)
+
+[node name="StepSound" type="AudioStreamPlayer" parent="." unique_id=1125568473]
+stream = ExtResource("5")
+volume_db = -6.0
+
+[node name="BumpSound" type="AudioStreamPlayer" parent="." unique_id=463560059]
+stream = ExtResource("6")
+volume_db = -4.0
