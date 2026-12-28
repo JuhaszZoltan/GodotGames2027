@@ -5,6 +5,7 @@ using Godot;
 public partial class BattleScreen : Control
 {
     private const int OilDropWidth = 48;
+    private const int MostOilDrops = 4;
     private const float LungeDistance = 50;
     private const float LightPerOil = 0.2f;
 
@@ -17,6 +18,7 @@ public partial class BattleScreen : Control
     private Label _nameLabel;
     private Label _complaintLabel;
     private TextureRect _oilRow;
+    private Label _oilLabel;
     private Badge _drawPile;
     private Badge _discardPile;
     private Button _endTurnButton;
@@ -40,6 +42,7 @@ public partial class BattleScreen : Control
         _nameLabel = GetNode<Label>("NameLabel");
         _complaintLabel = GetNode<Label>("ComplaintLabel");
         _oilRow = GetNode<TextureRect>("OilRow");
+        _oilLabel = GetNode<Label>("OilLabel");
         _drawPile = GetNode<Badge>("DrawPile");
         _discardPile = GetNode<Badge>("DiscardPile");
         _endTurnButton = GetNode<Button>("EndTurnButton");
@@ -128,7 +131,8 @@ public partial class BattleScreen : Control
         _enemyView.Show(_battle.Enemy);
         _handView.Show(_battle);
 
-        _oilRow.Size = new Vector2(OilDropWidth * _battle.Oil, _oilRow.Size.Y);
+        _oilLabel.Text = $"{_battle.Oil} csepp";
+        _oilRow.Size = new Vector2(OilDropWidth * Mathf.Min(_battle.Oil, MostOilDrops), _oilRow.Size.Y);
         _oilRow.Visible = _battle.Oil > 0;
         CreateTween().TweenProperty(_lampLight, "scale", Vector2.One * (0.5f + LightPerOil * _battle.Oil), 0.3);
         _drawPile.Show("draw-pile", $"{_battle.Deck.DrawCount}", "Innen húzol. Ha elfogy, az eldobott lapokból lesz új.");
@@ -140,7 +144,8 @@ public partial class BattleScreen : Control
 
         foreach (Effect effect in _battle.NextMove.Effects)
         {
-            _moveRow.Add(effect.Icon, effect.GetValue(_battle.Enemy, _battle.Guard), "Erre készül.");
+            string hint = effect is StatusEffect statusEffect ? statusEffect.Status.GetHint() : "Erre készül.";
+            _moveRow.Add(effect.Icon, effect.GetValue(_battle.Enemy, _battle.Guard), hint);
         }
     }
 

@@ -31,7 +31,7 @@ public partial class CardChoice : Control
         {
             CardView view = _cardScene.Instantiate<CardView>();
             view.Show(card);
-            view.Released += view => _choice.TrySetResult(view.Card);
+            view.Released += OnCardReleased;
             _cardRow.AddChild(view);
         }
 
@@ -45,5 +45,14 @@ public partial class CardChoice : Control
         }
 
         return chosenCard;
+    }
+
+    /// <summary>Aki a kártya mellett engedi el az egeret, az meggondolta magát.</summary>
+    private void OnCardReleased(CardView view)
+    {
+        if (view.GetGlobalRect().HasPoint(view.GetGlobalMousePosition()))
+        {
+            _choice.TrySetResult(view.Card);
+        }
     }
 }

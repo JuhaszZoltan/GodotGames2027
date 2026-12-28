@@ -818,7 +818,7 @@ public partial class CardChoice : Control
         {
             CardView view = _cardScene.Instantiate<CardView>();
             view.Show(card);
-            view.Released += view => _choice.TrySetResult(view.Card);
+            view.Released += OnCardReleased;
             _cardRow.AddChild(view);
         }
 
@@ -833,10 +833,21 @@ public partial class CardChoice : Control
 
         return chosenCard;
     }
+
+    /// <summary>Aki a kártya mellett engedi el az egeret, az meggondolta magát.</summary>
+    private void OnCardReleased(CardView view)
+    {
+        if (view.GetGlobalRect().HasPoint(view.GetGlobalMousePosition()))
+        {
+            _choice.TrySetResult(view.Card);
+        }
+    }
 }
 ```
 
 A `Choose` a 10. fejezet mozdulatválasztójának a rokona. Kiteríti a lapokat, aztán az `await _choice.Task` sornál megáll, akár egy órára is. Közben a játék megy tovább. Amikor a `TrySetResult` megkapja a választ, a metódus onnan folytatódik, összeszedi a lapokat, és visszaadja, amelyiket választottad.
+
+A kártya mindig szól, ha elengeded, akkor is, ha közben lehúztad róla az egeret. Itt a választás végleges, ezért az `OnCardReleased` megnézi, a kártya fölött jársz-e még.
 
 Fordíts, és húzd a `card_view.tscn` fájlt a **Card Scene** mezőbe.
 
@@ -1214,7 +1225,7 @@ public void FlyAway(Vector2 position)
 }
 ```
 
-Fordíts, és a `card_view.tscn` gyökerén állítsd be: **Changed Color** `8a2bc2`.
+Fordíts, és a `card_view.tscn` gyökerén állítsd be: **Changed Color** `8a2bc2`. Aztán futtasd: a húsz lapnak ugyanúgy kell kinéznie, mint eddig. Ez a szakasz sok kis darabból állt, tehát most érdemes megnézni, minden a helyére került-e. Ha valami hiányzik, a mintaprojekt `CardView.cs` fájljában egyben látod az egészet.
 
 ### Legyező
 
@@ -1338,6 +1349,7 @@ public void Lunge(float distance)
 | `GuardView` | `fighter_view.tscn` | `24`, `104` | | **Stamina Icon** `courage.svg` |
 | `EnemyView` | `fighter_view.tscn` | `850`, `104` | | **Stamina Icon** `alert.svg` |
 | `OilRow` | `TextureRect` | `24`, `500` | `144`, `48` | `oil.svg`, **Expand Mode** **Ignore Size**, **Stretch Mode** **Tile** |
+| `OilLabel` | `Label` | `28`, `456` | `160`, `40` | **Text** `3 csepp`, **Vertical Alignment** **Bottom** |
 | `DrawPile` | `badge.tscn` | `24`, `584` | `80`, `48` | |
 | `DiscardPile` | `badge.tscn` | `1050`, `584` | `80`, `48` | |
 | `EndTurnButton` | `Button` | `950`, `500` | `178`, `52` | **Text** `Kör vége` |
@@ -1355,12 +1367,14 @@ using Godot;
 public partial class BattleScreen : Control
 {
     private const int OilDropWidth = 48;
+    private const int MostOilDrops = 4;
     private const float LungeDistance = 50;
 
     private FighterView _guardView;
     private FighterView _enemyView;
     private HandView _handView;
     private TextureRect _oilRow;
+    private Label _oilLabel;
     private Badge _drawPile;
     private Badge _discardPile;
     private Button _endTurnButton;
@@ -1374,6 +1388,7 @@ public partial class BattleScreen : Control
         _enemyView = GetNode<FighterView>("EnemyView");
         _handView = GetNode<HandView>("HandView");
         _oilRow = GetNode<TextureRect>("OilRow");
+        _oilLabel = GetNode<Label>("OilLabel");
         _drawPile = GetNode<Badge>("DrawPile");
         _discardPile = GetNode<Badge>("DiscardPile");
         _endTurnButton = GetNode<Button>("EndTurnButton");
@@ -1430,7 +1445,8 @@ public partial class BattleScreen : Control
         _enemyView.Show(_battle.Enemy);
         _handView.Show(_battle);
 
-        _oilRow.Size = new Vector2(OilDropWidth * _battle.Oil, _oilRow.Size.Y);
+        _oilLabel.Text = $"{_battle.Oil} csepp";
+        _oilRow.Size = new Vector2(OilDropWidth * Mathf.Min(_battle.Oil, MostOilDrops), _oilRow.Size.Y);
         _oilRow.Visible = _battle.Oil > 0;
         _drawPile.Show("draw-pile", $"{_battle.Deck.DrawCount}", "Innen húzol. Ha elfogy, az eldobott lapokból lesz új.");
         _discardPile.Show("discard-pile", $"{_battle.Deck.DiscardCount}", "Az eldobott lapok.");
@@ -1444,6 +1460,8 @@ public partial class BattleScreen : Control
 ```
 
 A `Play` metódust olvasd úgy, mint egy receptet. Amíg nincs vége: kezdődjön a kör, mutasd meg, várd meg a játékost, zárd le a kört, mutasd meg, várj fél másodpercet. A szabályokat mindig a `Battle` hívásai végzik, egy pillanat alatt. A várakozás csak a szemednek kell.
+
+**Az olaj** számmal is látszik. A *Második műszak* és a többi olajos lap után nyolc csepp is lehet, annyinak viszont a kártyák mellett már nincs helye: négynél több sosem látszik belőle.
 
 **A `_turnEnd.Task`** kétféleképpen fejeződhet be: megnyomod a gombot, vagy a kijátszott lap eldönti a csatát. A `TrySetResult` a második hívásnál nem csinál semmit, és nem is hibázik.
 
@@ -1699,11 +1717,12 @@ _moveRow.Clear();
 
 foreach (Effect effect in _battle.NextMove.Effects)
 {
-    _moveRow.Add(effect.Icon, effect.GetValue(_battle.Enemy, _battle.Guard), "Erre készül.");
+    string hint = effect is StatusEffect statusEffect ? statusEffect.Status.GetHint() : "Erre készül.";
+    _moveRow.Add(effect.Icon, effect.GetValue(_battle.Enemy, _battle.Guard), hint);
 }
 ```
 
-Az ikon mellé a `GetValue` írja a számot, felcserélt szereplőkkel: most az ellenfél csinálja, és te kapod. Ha zavarban van, a szám magától kisebb lesz.
+Az ikon mellé a `GetValue` írja a számot, felcserélt szereplőkkel: most az ellenfél csinálja, és te kapod. Ha zavarban van, a szám magától kisebb lesz. Az állapotok ikonja a buborékban a magyarázatot is megkapja, a kérdőjel tehát itt sem rejtély.
 
 És a recept új lépései. A `Play` teljes egészében:
 
@@ -1887,7 +1906,7 @@ public class Night(Random random)
 | `Places` | `Control` | | | **Full Rect**, **Mouse > Filter** **Ignore** |
 | `Guard` | `TextureRect` | `20`, `240` | `64`, `84` | `guard.svg`, **Ignore Size**, **Keep Aspect Centered**, **Mouse > Filter** **Ignore** |
 | `Courage` | `badge.tscn` | `28`, `24` | `130`, `36` | |
-| `DeckButton` | `Button` | `916`, `20` | `208`, `46` | **Text** `A paklid: 10 lap` |
+| `DeckButton` | `Button` | `916`, `20` | `208`, `46` | **Text** `A paklid: 10 lap`, **Focus > Mode** **None** |
 
 A scriptje (`MapScreen.cs`):
 
@@ -2037,6 +2056,7 @@ Fordíts, és állítsd be a két színt: **Path Color** `b8c2eb`, **Walked Colo
 - **A `GetPoint`** az adatból számolja ki a helyet: az óra adja az oszlopot, az azonos órájú pontok közötti sorszám a sort. A `night.json` fájlban ezért nincs egyetlen koordináta sem. Ha beszúrsz egy új pontot, a többi magától odébb húzódik.
 - **A pont helye a kép méretéből jön**, és nem a gomb `Size` értékéből. A gomb a fába kerülésig 0 × 0 képpontos.
 - **A `Choose`** megint ígéret: megvárja a kattintást, odasétál, eltünteti magát, és visszaadja a helyet.
+- **A `DeckButton` nem kér fókuszt.** Egy megnyomott gomb különben magánál tartja a billentyűzetet, és a szóköz újra megnyomná, miközben a paklidat nézed.
 
 ### Összekötés
 
@@ -2617,7 +2637,9 @@ Mit mond ez?
 - **A robotot is méred, nemcsak a lapot.** A *Biztatás* a Kapkodónál a legjobb, a Figyelmesnél a két leggyengébb egyike. Nem a lap rossz: a Figyelmes keveset vár tőle, ezért a kör végére hagyja, amikor már nincs mit erősítenie. Ha a `Rate` metódusban 6 helyett 20-at ér az önbizalom, a *Biztatás* 35 százalékról 44-re ugrik.
 - **Egyik lap sem nyeri meg helyetted.** Ha valamelyiknél 80 állna, a többi tizenkilencet ki lehetne dobni.
 
-> **Vigyázz a számokkal!** Aki már az első sírnál hazaszalad, az egyetlen jutalmat sem kapott, és csak az alaplapok átlagát rontja. Aki sok lapot gyűjtött, az már attól túlélő. A jutalomlapok ezért mind kicsit jobbnak látszanak, mint amilyenek. Ez a **túlélési torzítás**. Egymással összehasonlíthatod őket, a *Csitt!* 41 százalékával csak óvatosan.
+> **Vigyázz a számokkal!** Aki már az első sírnál hazaszalad, az egyetlen jutalmat sem kapott, és csak az alaplapok átlagát rontja. Aki sok lapot gyűjtött, az már attól túlélő. A jutalomlapok ezért mind kicsit jobbnak látszanak, mint amilyenek. Ez a **túlélési torzítás**. A ritka lapokra ez még jobban igaz, mert azok későn jönnek, és a számok maguk is ingadoznak két-három pontot.
+>
+> **A tisztább mérés:** tedd a lapot a kezdőpakliba (`GetStartingCards`), és nézd meg, mennyit változik *az összes* éjszaka. A *Dunyha* így 41-ről 48-ra, az *Ásó* 47-re, a *Biztatás* 46-ra viszi a Figyelmest, tehát egyikük sem rossz lap. Egy hatodik *Csitt!* viszont 36-ra rontja.
 
 Kipróbáltam azt is, mi történik, ha a robotok soha nem fogadnak el új lapot. Négyezer éjszakából egyetlenegyszer jött el a reggel. A jutalom tehát nem ráadás, hanem maga a játék.
 
@@ -2627,20 +2649,21 @@ Kipróbáltam azt is, mi történik, ha a robotok soha nem fogadnak el új lapot
 2. Vedd ki a `StartTurn` metódusból a `Where(move => move != NextMove)` részt. Jobb lett a játék, vagy rosszabb?
 3. Cseréld ki a `Card` osztályt rekordra: `public record Card(CardKind Kind);`, és indíts egy csatát. Hány lap látszik a kezedben, és hová lett a többi?
 4. Írj be a `cards.json` fájlba egy saját lapot. Kód nem kell hozzá, kép viszont igen: a `cards` mappába egy `.svg`, amelynek a neve a lap `id`-je. A `Balance` scene megmondja, túl erős lett-e.
-5. Készíts új hatást: **Bátorítás**, amely visszaad a felhasználó bátorságából. Hány fájlhoz kell hozzányúlni?
+5. Készíts új hatást: **Bátorítás**, amely visszaad a felhasználó bátorságából. Hány fájlhoz kell hozzányúlni? A `Rate` metódusba is írj neki egy sort, különben a Figyelmes robot nullára becsüli, és mindig utoljára hagyja.
 6. Tanítsd meg a robotot selejtezni: ha a padnál 30-nál több a bátorsága, tea helyett dobjon ki egy *Csitt!*-et. Előbb tippeld meg, mennyit javul. (Nálam 41-ről 31 százalékra *javult*.)
 
 ## Ellenőrizd
 
-- ☐ A kártyák húzásakor a legyező összezárul, elengedve a lap visszatalál a helyére.
+- ☐ Ha kijátszol egy lapot, a legyező összezárul. Ha lejjebb engeded el, a lap visszatalál a helyére.
 - ☐ Amire nincs elég olaj, az szürke, és felhúzva is visszajön.
-- ☐ Ha az ellenfél ásít, a kártyákon lila, nagyobb szám van, és pontosan annyi fogy.
+- ☐ Ha az ellenfél ásít, a kártyákon lila, nagyobb szám van. Ha nincs takarása, pontosan annyi fogy.
 - ☐ Amikor a húzópakli elfogy, a dobott lapok száma nullára ugrik, a húzópaklié megnő.
 - ☐ Az egyszeri lap a csata végéig nem jön vissza, a következő csatában viszont megint ott van.
 - ☐ Az ellenfél azt teszi, ami a feje fölött állt, és kétszer egymás után sosem ugyanazt.
 - ☐ A libabőr a csata után eltűnik a pakliból.
 - ☐ A térképen csak azok a pontok világítanak, amelyekhez út vezet.
 - ☐ A paklidat nézegetve nem választasz véletlenül semmit.
+- ☐ Jutalomnál meggondolhatod magad: ha a lap mellett engeded el az egeret, nem történik semmi.
 - ☐ Ugyanazzal a **Seed** értékkel az első ellenfél ugyanaz.
 - ☐ El tudod mondani, miért nem kell a `BattleScreen` osztálynak tudnia, mit csinál az *Esti mese*.
 

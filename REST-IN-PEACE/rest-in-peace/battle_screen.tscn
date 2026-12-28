@@ -111,6 +111,15 @@ texture = ExtResource("7")
 expand_mode = 1
 stretch_mode = 1
 
+[node name="OilLabel" type="Label" parent="." unique_id=896514236]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 456.0
+offset_right = 188.0
+offset_bottom = 496.0
+text = "3 csepp"
+vertical_alignment = 2
+
 [node name="DrawPile" parent="." unique_id=2100118722 instance=ExtResource("8")]
 layout_mode = 0
 offset_left = 24.0
