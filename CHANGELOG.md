@@ -2,8 +2,18 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintáját követi. A verziószám második tagja a legutolsó kész fejezet sorszáma.
 
-## [0.5] – 2026-12-28
+## [0.5.0] – 2026-12-28
+
+Az első kiadás: a jegyzet I. része.
 
 ### Új
 
-- I. rész: 0. Bevezető, 1. A Ködhágó, 2. Pong, 3. Flappy, 4. Snake, 5. A Ködhágó 2. Mindegyik mellett ott a kész Godot-projekt (Godot 4.8, .NET 10).
+- 0. Bevezető: az első Godot-projekt, a szerkesztő, scene, node, script
+- 1. A Ködhágó: lapozgatós kalandkönyv (felület, JSON-ból olvasott történet)
+- 2. Pong: két játékosnak, vagy a gép ellen (ütközés, műveletek, hang)
+- 3. Flappy: dongó a ceruzák között (saját jelzések, születő és eltűnő scene-ek, állapotok)
+- 4. Snake: rács, mentés fájlba, cserélhető kinézet
+- 5. A Ködhágó 2.: hős és kocka (kasztok, próbák, licencek, stáblista)
+- Mindegyik mellett ott a kész Godot-projekt (Godot 4.8, .NET 10).
+
+[0.5.0]: https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.5.0

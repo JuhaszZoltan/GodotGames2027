@@ -607,10 +607,10 @@ A gép a labda magasságát követi, ennél egyszerűbb ellenfél nincs. A tök�
 
 ## Próbáld ki
 
-1. Indíts egy meccset, és ne nyúlj semmihez: a gép önmagával játszik. Aztán menet közben vedd át az egyik ütőt, végül hívj valakit a másikhoz.
+1. Indíts egy meccset, és a Szóközön kívül ne nyúlj semmihez: a gép önmagával játszik, neked csak az adogatásokat kell elindítanod. Aztán menet közben vedd át az egyik ütőt, végül hívj valakit a másikhoz.
 2. Állítgasd a `Ball` **Start Speed** és **Speed Up** értékét. Hol van az a pont, ahol még izgalmas, de már majdnem játszhatatlan?
 3. Vedd fel az **Input Map** fülön a `serve` művelethez az **Entert** is. A kódhoz nem kell nyúlnod.
-4. Legyen kisebb mindkét ütő! Hány helyen kell átírnod a méretet? (Öt van: kettő a scene-ben, három a kódban. Melyik marad ki könnyen?) Csak az egyiket így nem tudod kicsinyíteni, mert a két példány ugyanazt az alakot és ugyanazokat az állandókat használja.
+4. Legyen kisebb mindkét ütő! Hány helyen kell átírnod a méretet? (Hat szám van: három a scene-ben, három a kódban. Melyik marad ki könnyen?) Csak az egyiket így nem tudod kicsinyíteni, mert a két példány ugyanazt az alakot és ugyanazokat az állandókat használja.
 5. Írd át úgy, hogy a győzelemhez legalább két pont előny kelljen.
 
 ## Ellenőrizd
@@ -635,7 +635,7 @@ A gép a labda magasságát követi, ennél egyszerűbb ellenfél nincs. A tök�
 | A labda átmegy az ütőn vagy a falon. | Hiányzik vagy rossz méretű a `CollisionShape2D`. | **Debug > Visible Collision Shapes**, és nézd meg futás közben. |
 | Sárga háromszög a test mellett. | Nincs alakja. | Kerüljön alá egy `CollisionShape2D`. |
 | `Node not found: "%LeftScoreLabel"` | A felirat nem kapott egyedi nevet. | Jobb gomb, **Access as Unique Name**. |
-| `NullReferenceException`, és a sor a `GetComputerDirection` metódusban van. | Az egyik ütőnél üres a **Followed Ball**. | Mindkét ütőnél válaszd ki a `Ball` node-ot. |
+| `NullReferenceException`, és a sor a `GetComputerDirection` metódusban van. | Az egyik ütőnél üres a **Followed Ball**. | Mindkét ütőnél válaszd ki a `Ball` node-ot. Ha a `paddle.tscn` scene-t magában futtatod (**F6**), a hiba természetes: ott nincs labda. |
 | Az Inspectorban nincs **Followed Ball**. | A Godot még a régi kódot ismeri. | Fordíts: kalapács ikon. |
 
 ## Ha tovább építenéd

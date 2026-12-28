@@ -4,9 +4,11 @@ Jegyzet kezdőknek: minden fejezet egy kész kis játék, más műfajban és má
 
 Minden játéknak saját mappája van. Benne a fejezet szövege (`.md`), a képei (`img`) és a kész Godot-projekt. A Godotban a projektet a Project Manager **Import** gombjával nyitod meg, a benne lévő `project.godot` fájlt kiválasztva.
 
-**Verzió:** 0.5 (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** a jegyzet [CC BY-NC-SA 4.0](LICENSE), a játékok kódja [MIT](LICENSE-CODE)
+**Verzió:** [0.5.0](https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.5.0) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** a jegyzet [CC BY-NC-SA 4.0](LICENSE), a játékok kódja [MIT](LICENSE-CODE)
 
-A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
+Legfrissebb verzió: https://github.com/JuhaszZoltan/GodotGames2027/releases/latest
+
+A kiadás oldaláról részenként egy PDF és a játékok projektjei tölthetők le, egy zipben. A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 
 | # | Fejezet | Mappa | Állapot |
 |---|---|---|---|
@@ -38,6 +40,22 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 - **Jersey 10** (`SNAKE`): betűtípus, © 2023 The Soft Type Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **SRD 5.2.1** (`MISTY-PASS-2`): a kasztok, a képességek és a próbák szabályai, egyszerűsítve és magyarra fordítva. This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
 - Minden más rajz, hang és szöveg (a Ködhágó története és jelenetképei, a Flappy és a Snake rajzai, a Pong, a Flappy és a Snake hangjai) ehhez a jegyzethez készült.
+
+## A PDF elkészítése
+
+Kell hozzá: Python 3, [pandoc](https://pandoc.org/), Node.js és [Playwright](https://playwright.dev/) (Chromiummal), valamint az [Inter](https://rsms.me/inter/) és a [JetBrains Mono](https://www.jetbrains.com/lp/mono/) betűtípus.
+
+```sh
+sh tools/build.sh 1
+```
+
+Az eredmény a `godot-games-part-1.pdf`: az I. rész fejezetei egy fájlban, borítóval.
+
+## Verziószámozás
+
+- **1.0:** minden fejezet kész és lektorált.
+- **0.N:** N a legutolsó kész fejezet sorszáma. A 0.5 a 0–5. fejezetet tartalmazza.
+- **0.N.x:** javítás a meglévő fejezetekben.
 
 ## Közreműködők
 

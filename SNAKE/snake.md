@@ -1004,7 +1004,7 @@ public partial class BoardSkin : Resource
 
 Fordíts (kalapács), aztán készítsd el a két skint:
 
-1. A mintaprojektből másold át a `duckling.svg` és a `mother-duck.svg` képet az `images`, a `peep.wav` hangot a `sounds` mappába.
+1. Nézd meg, hogy az `images` mappában ott van-e a `duckling.svg` és a `mother-duck.svg`, a `sounds` mappában pedig a `peep.wav`. Ha az elején nem az egész mappákat másoltad át, most hozd át őket a mintaprojektből.
 2. A **FileSystem** ablakban hozz létre egy `skins` mappát.
 3. Jobb gomb a mappán, **Create New > Resource…**. Keresd meg a `BoardSkin` sort, **Create**, a neve pedig `display.tres`. Ugyanígy a másik: `ducks.tres`.
 4. Kattints duplán az egyikre. Az Inspectorban most nem egy node, hanem a skin adatai látszanak. Töltsd ki, és mentsd el fent a lemez ikonnal (**Save**). Aztán jöhet a másik.
@@ -1020,6 +1020,8 @@ Fordíts (kalapács), aztán készítsd el a két skint:
 | **Head Texture** | *üres* | `mother-duck.svg` |
 | **Body Texture** | *üres* | `duckling.svg` |
 | **Eat Sound** | `eat.wav` | `peep.wav` |
+
+A kacsák nem vetnek árnyékot, ezért náluk a **Shadow Color** nem látszik. Akkor sem baj, ha elhagyod.
 
 ![Balra a ducks.tres az Inspectorban, jobbra a Game node Skins listája](img/skin-inspector.png)
 
@@ -1237,12 +1239,12 @@ Fordíts, jelöld ki a `Game` node-ot, és nyisd le a **Skins** listát. Kétsze
 
 ![A választó](img/skin-menu.png)
 
-Futtasd! Indíts egy játékot, gyűjts pár almát, állítsd meg, és nyomj egy jobbra nyilat. Ugyanaz a kígyó, ugyanott, csak most kiskacsákból áll. Ennél jobban semmi sem mutatja meg, hogy a szabályok és a kinézet tényleg külön vannak.
+Futtasd! Indíts egy játékot, gyűjts pár almát, állítsd meg a tábla szélén, ahol a felirat nem takarja a kígyót, és nyomj egy jobbra nyilat. Ugyanaz a kígyó, ugyanott, csak most kiskacsákból áll. Ennél jobban semmi sem mutatja meg, hogy a szabályok és a kinézet tényleg külön vannak.
 
 ## Próbáld ki
 
 1. Hangold a sebességet: mi történik, ha a **Speed Up** `0.01`? És ha `0`?
-2. Legyen kisebb a tábla: 20 × 10 mező, 54 képpontos mezőkkel. Hány számot kell átírnod? (Hármat. Az alma képe magától nő, mert a `GetCellRect` adja a méretét. A szemeké viszont nem: melyik számok miatt?)
+2. Legyen kisebb a tábla: 20 × 10 mező, 54 képpontos mezőkkel. Hány számot kell átírnod? (Hármat. Az alma képe magától nő, mert a `GetCellRect` adja a méretét. A szemeké viszont nem: melyik számok miatt? A kacsák is kicsik maradnak, mert a `DrawDuck` a képet a saját méretében rajzolja. Cseréld benne a `DrawTexture` hívást `DrawTextureRect`-re.)
 3. Tedd átjárhatóvá a falat: aki jobbra kimegy, bal oldalt jöjjön vissza. A `head` kiszámítása után kell egy sor, és a [`%` operátor](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/arithmetic-operators) segít. Vigyázz, C#-ban a `-1 % 30` értéke `-1`, nem `29`. A `Mathf.PosMod` épp erre való. Utána két meglepetés vár: a kígyó átéréskor egy egész sornyi csíkká nyúlik, mert a `Merge` a tábla két szélét is összeköti, a kacsák közül pedig az egyik hátrafelé néz. Mindkettőn ugyanaz a kérdés segít: szomszédos-e a két mező?
 4. Írd bele a `save.json` fájlba, hogy `alma`, és indítsd el a játékot. Mit látsz a **Debugger** ablakban?
 5. A mentésbe kerüljön be az is, hány játszmát játszottál. Hová kell ehhez új tulajdonság, és hol nő eggyel?

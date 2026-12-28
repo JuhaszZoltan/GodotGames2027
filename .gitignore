@@ -6,3 +6,9 @@ desktop.ini
 .godot/
 .vs/
 *.user
+# A PDF-ek és a kiadás fájljai a forrásból készülnek
+*.pdf
+/release/
+*.tmp.md
+*.tmp.html
+__pycache__/
