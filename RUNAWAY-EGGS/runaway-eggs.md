@@ -48,7 +48,7 @@ A két zöld doboz nem node. A `Level` a pálya, a `Board` a szabályok, és egy
 1. **Project Name:** `RunawayEggs`, **Renderer:** **Compatibility**.
 2. A [mintaprojektből](runaway-eggs) másold át az `images`, a `fonts` és a `sounds` mappát, meg az [`ice_theme.tres`](runaway-eggs/ice_theme.tres) és a [`levels.txt`](runaway-eggs/levels.txt) fájlt.
 3. **Project Settings > Display > Window**: a **Stretch > Mode** **canvas_items**, a **Stretch > Aspect** **expand**.
-4. **GUI > Theme**: a **Custom** mezőbe az `ice_theme.tres`.
+4. **GUI > Theme**: a **Custom** mezőbe az `ice_theme.tres`. Alul megjelenik a **Save & Restart** gomb, kattints rá: a szerkesztő csak újraindítás után mér az új betűvel.
 5. **Rendering > Environment**: a **Default Clear Color** `2f6f92`. Ez a tenger színe, ha valahová nem jutna hullám.
 6. Az **Input Map** fülön nyolc művelet: `move_left`, `move_right`, `move_up`, `move_down` (nyilak és **WASD**), `undo` (**Z** és **Backspace**), `restart` (**R**), `menu` (**Escape**), `next` (**Enter** és **Space**).
 
@@ -245,7 +245,7 @@ private char GetMark(Vector2I cell)
 1. Új scene, a gyökere **2D Scene**, a neve `Game`. Mentsd el: `game.tscn`. Illeszd be a `sea.tscn` scene-t.
 2. Alá egy `TileMapLayer`, a neve `Ground`. A **Tile Set** mezőbe húzd be a `ground.tres` fájlt. Festeni nem kell rá.
 3. Egy `Camera2D`.
-4. Egy `CanvasLayer`, a neve `Hud`, alá egy `Label`, a neve `TitleLabel`, egyedi névvel, a **Font Size** `34`, a **Position** `24` és `14`, a **Size** `676` és `47`.
+4. Egy `CanvasLayer`, a neve `Hud`, alá egy `Label`, a neve `TitleLabel`, egyedi névvel, a **Font Size** `34`, a **Position** `24` és `14`, a **Size** `676` és `40`.
 5. A `Game` scriptje ([`Game.cs`](runaway-eggs/Game.cs)):
 
 ```csharp

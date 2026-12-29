@@ -58,7 +58,7 @@ A szaggatott vonal alatt nincs egyetlen node sem, és onnan felfelé egyetlen ny
 1. **Project Name:** `RestInPeace`, **Renderer:** **Compatibility**.
 2. A [mintaprojektből](rest-in-peace) másold át az `images`, a `cards`, a `fonts` és a `sounds` mappát, a [`cemetery_theme.tres`](rest-in-peace/cemetery_theme.tres) fájlt, meg a három `.json` fájlt.
 3. **Project Settings > Display > Window**: a **Stretch > Mode** **canvas_items**.
-4. **GUI > Theme**: a **Custom** mezőbe a `cemetery_theme.tres`.
+4. **GUI > Theme**: a **Custom** mezőbe a `cemetery_theme.tres`. Alul megjelenik a **Save & Restart** gomb, kattints rá: a szerkesztő csak újraindítás után mér az új betűvel.
 5. Új scene, a gyökere **User Interface**, a neve `Game`. Mentsd el: `game.tscn`. Ez a főscene.
 6. Alá egy `TextureRect`, a neve `Night`, a **Texture** a `cemetery.svg`, az anchor menüben **Full Rect**, a **Mouse > Filter** **Ignore**.
 
@@ -296,7 +296,7 @@ Fordíts, és húzd a `badge.tscn` fájlt a **Badge Scene** mezőbe.
 | `StaminaIcon` | `TextureRect` | `4`, `286` | `42`, `42` | `alert.svg`, **Ignore Size**, **Keep Aspect Centered** |
 | `Cover` | `badge.tscn` | `226`, `289` | `66`, `36` | |
 | `StatusRow` | `badge_row.tscn` | `40`, `328` | `200`, `36` | |
-| `LossLabel` | `Label` | `80`, `90` | `100`, `67` | `TitleLabel`, **Text** `–6`, **Font Size** `48`, **Font Color** `ff6b66`, **Font Outline Color** `171a2e`, **Outline Size** `10`, mindkét **Alignment** **Center**, **Visibility > Modulate** átlátszó (`ffffff00`) |
+| `LossLabel` | `Label` | `80`, `90` | `100`, `72` | `TitleLabel`, **Text** `–6`, **Font Size** `48`, **Font Color** `ff6b66`, **Font Outline Color** `171a2e`, **Outline Size** `10`, mindkét **Alignment** **Center**, **Visibility > Modulate** átlátszó (`ffffff00`) |
 
 A scriptje ([`FighterView.cs`](rest-in-peace/FighterView.cs)) hosszú, mert sok a gyerek:
 
@@ -666,7 +666,7 @@ public class Card(CardKind kind)
 | `OilDrop` | `TextureRect` | `-8`, `22` | `40`, `44` | `oil.svg`, **Ignore Size**, **Keep Aspect Centered** |
 | `OilLabel` | `Label` | `-8`, `29` | `40`, `34` | **Text** `1`, **Font Size** `22`, **Font Color** `171a2e`, mindkét **Alignment** **Center** |
 | `EffectLabel` | `RichTextLabel` | `10`, `121` | `132`, `60` | **BBCode Enabled**, **Text** `Álmosítás: [b]6[/b]`, **Scroll Active** kikapcsolva, **Horizontal Alignment** **Center**, **Default Color** `171a2e`, **Line Separation** `-4`, **Normal Font Size** `16`, **Bold Font Size** `17` |
-| `NoteLabel` | `Label` | `12`, `176` | `128`, `30` | **Text** `Suttogva, de határozottan.`, **Custom Minimum Size** `128` és `0`, **Autowrap Mode** **Word (Smart)**, **Font Size** `12`, **Line Spacing** `-5`, **Font Color** `615c6b`, mindkét **Alignment** **Center** |
+| `NoteLabel` | `Label` | `12`, `176` | `128`, `31` | **Text** `Suttogva, de határozottan.`, **Custom Minimum Size** `128` és `0`, **Autowrap Mode** **Word (Smart)**, **Font Size** `12`, **Line Spacing** `-5`, **Font Color** `615c6b`, mindkét **Alignment** **Center** |
 
 A három `TextureRect` és az `EffectLabel` **Mouse > Filter** értéke is **Ignore**. A kattintás a gyökéré.
 
@@ -1396,7 +1396,7 @@ public void Lunge(float distance)
 
 | Node | Típus | Position | Size | Egyéb |
 |---|---|---|---|---|
-| `NameLabel` | `Label` | `326`, `28` | `500`, `64` | `TitleLabel`, **Text** `Csontos úr`, **Font Size** `46`, mindkét **Alignment** **Center** |
+| `NameLabel` | `Label` | `326`, `28` | `500`, `69` | `TitleLabel`, **Text** `Csontos úr`, **Font Size** `46`, mindkét **Alignment** **Center** |
 | `ComplaintLabel` | `Label` | `366`, `86` | `420`, `60` | **Text** `Hiányzik egy csontja. Már kétszer átszámolta.`, **Custom Minimum Size** `420` és `0`, **Autowrap Mode** **Word (Smart)**, **Horizontal Alignment** **Center** |
 | `GuardView` | `fighter_view.tscn` | `24`, `104` | | **Stamina Icon** `courage.svg` |
 | `EnemyView` | `fighter_view.tscn` | `850`, `104` | | **Stamina Icon** `alert.svg` |
@@ -2251,7 +2251,7 @@ Hiányzik, amitől a pakliépítős pakliépítős: a jutalom. És persze a hird
 | Node | Típus | Position | Size | Egyéb |
 |---|---|---|---|---|
 | `Letter` | `TextureRect` | `266`, `104` | `620`, `440` | `letter.svg`, **Ignore Size** |
-| `Letter/TitleLabel` | `Label` | `40`, `34` | `578`, `60` | `TitleLabel`, **Text** `Éjszakai temetőőrt keresünk`, **Font Size** `42`, **Font Color** `171a2e`, mindkét **Alignment** **Center** |
+| `Letter/TitleLabel` | `Label` | `40`, `34` | `540`, `63` | `TitleLabel`, **Text** `Éjszakai temetőőrt keresünk`, **Font Size** `42`, **Font Color** `171a2e`, mindkét **Alignment** **Center** |
 | `Letter/TextLabel` | `Label` | `55`, `104` | `510`, `220` | **Text** `Könnyű munka, csendes környezet.`, **Custom Minimum Size** `510` és `0`, **Autowrap Mode** **Word (Smart)**, **Font Size** `23`, **Font Color** `171a2e`, mindkét **Alignment** **Center** |
 | `Letter/AnswerRow` | `HBoxContainer` | `30`, `344` | `560`, `52` | **Separation** `20`, **Alignment** **Center** |
 

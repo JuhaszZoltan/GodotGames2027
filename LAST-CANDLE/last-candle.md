@@ -48,7 +48,7 @@ Az irány ugyanaz, mint az előző játékokban: lefelé hívunk, felfelé jelz�
 1. **Project Name:** `LastCandle`, **Renderer:** **Compatibility**.
 2. A [mintaprojektből](last-candle) másold át az `images`, a `fonts` és a `sounds` mappát, meg az [`attic_theme.tres`](last-candle/attic_theme.tres) fájlt.
 3. **Project Settings > Display > Window**: a **Stretch > Mode** legyen **canvas_items**, a **Stretch > Aspect** **expand**.
-4. **Project Settings > GUI > Theme**: a **Custom** mezőbe húzd be az `attic_theme.tres` fájlt.
+4. **Project Settings > GUI > Theme**: a **Custom** mezőbe húzd be az `attic_theme.tres` fájlt. Alul megjelenik a **Save & Restart** gomb, kattints rá: a szerkesztő csak újraindítás után mér az új betűvel.
 5. **Project Settings > Layer Names > 2D Physics**: az első három réteg neve `candle`, `enemies`, `drops`.
 6. Az **Input Map** fülön hat művelet: `move_left`, `move_right`, `move_up`, `move_down` (nyilak és **WASD**), `start` (**Enter**), `pause` (**Escape**).
 7. Új scene, a gyökere **2D Scene**, a neve `Game`. Mentsd el: `game.tscn`.

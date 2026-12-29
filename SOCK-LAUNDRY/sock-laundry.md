@@ -50,7 +50,7 @@ A dobban 56 zokni van, és mindegyiknek két élete. Van a szabályok zoknija, a
 1. **Project Name:** `SockLaundry`, **Renderer:** **Compatibility**.
 2. A [mintaprojektből](sock-laundry) másold át az `images`, a `fonts` és a `sounds` mappát, meg a [`laundry_theme.tres`](sock-laundry/laundry_theme.tres) és az [`orders.json`](sock-laundry/orders.json) fájlt.
 3. **Project Settings > Display > Window**: a **Stretch > Mode** **canvas_items**, a **Stretch > Aspect** **expand**.
-4. **GUI > Theme**: a **Custom** mezőbe a `laundry_theme.tres`.
+4. **GUI > Theme**: a **Custom** mezőbe a `laundry_theme.tres`. Alul megjelenik a **Save & Restart** gomb, kattints rá: a szerkesztő csak újraindítás után mér az új betűvel.
 5. Új scene, a gyökere **User Interface**, a neve `Game`. Mentsd el: `game.tscn`. Ez a főscene.
 6. Alá egy `TextureRect`, a neve `Room`, a **Texture** a `room.svg`. Az **Expand Mode** **Ignore Size**, a **Stretch Mode** **Keep Aspect Covered**, az anchor menüben **Full Rect**.
 7. A `Room` alá (testvérnek) még egy `TextureRect`, a neve `Machine`, a **Texture** a `machine.svg`. Az anchor menüben **Bottom Left**, utána a **Position** `12` és `10`.
@@ -921,10 +921,10 @@ A `SetUp` keresi meg a `Label` node-ot is, és nem a `_Ready`. A sort előbb be�
 |---|---|---|---|---|---|
 | `TextureRect` | `Picture` | `Counter` | `0`, `212` | | **Texture** `odon.svg`, egyedi név |
 | `TextureRect` | `Speech` | `Counter` | `16`, `8` | | **Texture** `speech.svg` |
-| `Label` | `NameLabel` | `Speech` | `26`, `12` | `392`, `32` | **Text** `Név`, **Font Size** `24`, **Font Color** `cf5442`, egyedi név |
+| `Label` | `NameLabel` | `Speech` | `26`, `12` | `392`, `39` | **Text** `Név`, **Font Size** `24`, **Font Color** `cf5442`, egyedi név |
 | `Label` | `SpeechLabel` | `Speech` | `26`, `44` | `392`, `112` | **Text** `Ide kerül, mit kér.`, **Custom Minimum Size** `392` és `0`, **Autowrap Mode** **Word (Smart)**, egyedi név |
 | `TextureRect` | `Slip` | `Counter` | `334`, `220` | | **Texture** `slip.svg` |
-| `Label` | `TitleLabel` | `Slip` | `8`, `26` | `116`, `30` | **Text** `Kell még`, **Font Size** `20`, **Horizontal Alignment** **Center** |
+| `Label` | `TitleLabel` | `Slip` | `8`, `26` | `116`, `33` | **Text** `Kell még`, **Font Size** `20`, **Horizontal Alignment** **Center** |
 | `VBoxContainer` | `OrderList` | `Slip` | `20`, `64` | `100`, `170` | **Separation** `6`, egyedi név |
 | `Button` | `NextButton` | `Counter` | `338`, `498` | `140`, `58` | **Text** `Következő!`, **Visible** kikapcsolva, egyedi név |
 
@@ -1019,8 +1019,8 @@ A `Machine` alá három új node:
 
 | Típus | Név | Position | Size | Egyéb |
 |---|---|---|---|---|
-| `Label` | `ManualLabel` | `28`, `16` | `160`, `42` | **Text** két sorban: `Húzd a zoknit` és `a szomszédja helyére!`, **Font Size** `15`, mindkét **Alignment** **Center** |
-| `Label` | `TimeLabel` | `214`, `16` | `112`, `42` | **Text** `0:10`, mindkét **Alignment** **Center**, **Font** `VT323-Regular.ttf`, **Font Size** `44`, **Font Color** `6dff9e`, egyedi név |
+| `Label` | `ManualLabel` | `28`, `16` | `160`, `46` | **Text** két sorban: `Húzd a zoknit` és `a szomszédja helyére!`, **Font Size** `15`, mindkét **Alignment** **Center** |
+| `Label` | `TimeLabel` | `214`, `16` | `112`, `45` | **Text** `0:10`, mindkét **Alignment** **Center**, **Font** `VT323-Regular.ttf`, **Font Size** `44`, **Font Color** `6dff9e`, egyedi név |
 | `Button` | `SpinButton` | `420`, `13` | `200`, `48` | **Text** `Centrifuga (3 perc)`, **Font Size** `20`, egyedi név |
 
 ### Egy műszak
@@ -1409,7 +1409,7 @@ A láncreakció harmadik tagja izgalmasabb, mint az első. Szóljon is úgy. A `
 | Tulajdonság | Érték |
 |---|---|
 | **Text** | `2×` |
-| **Position**, **Size** | `200`, `258` és `240`, `160` |
+| **Position**, **Size** | `200`, `258` és `240`, `193` |
 | Mindkét **Alignment** | **Center** |
 | **Font Size**, **Font Color** | `120`, `ffd84a` |
 | **Font Outline Color**, **Outline Size** | `cf5442`, `24` |

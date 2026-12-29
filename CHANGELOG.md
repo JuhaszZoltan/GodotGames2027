@@ -15,7 +15,8 @@ Mind a tizennégy játék újra felépült a szerkesztőben, lépésről lépés
 - 13.3., 14.5. és 14.7. Fordítás kell, mielőtt az Inspectorban megjelenik az új mező. A 14.7. pontban a **Battle** mező kitöltése a fejezetrész végére került.
 - 14.5. A napló felirata felülről indul, nem középről
 - 2.7. A felirat mérete előbb kap értéket, mint a helye, különben arrébb csúszik
-- 12. és 13. fejezet: a feliratok magassága akkora, amekkora a betűhöz tényleg kell
+- 7–9. és 11–13. fejezet: a téma beállítása után újra kell indítani a szerkesztőt (**Save & Restart**), különben a régi betűvel méri a feliratokat
+- 11. és 13. fejezet: a feliratok magassága akkora, amekkora a betűhöz tényleg kell
 
 ### Pontosítva
 
