@@ -833,7 +833,7 @@ Az adatok a képernyő alján lesznek, egy hímzett terítőn. Új scene, a gyö
 | `JarRow` | `TextureRect` | `16`, `30` | `220`, `30` | `jar.svg`, **Expand Mode** **Ignore Size**, **Stretch Mode** **Tile** |
 | `Embroidery` | `TextureRect` | `128`, `74` | `116`, `50` | `embroidery.svg`, **Ignore Size**, **Keep Aspect Centered** |
 | `Heart` | `TextureRect` | `18`, `82` | `32`, `30` | `heart.svg` |
-| `PraiseLabel` | `Label` | `58`, `70` | `120`, `52` | **Text** `120`, **Font Size** `40`, **Vertical Alignment** **Center** |
+| `PraiseLabel` | `Label` | `58`, `70` | `120`, `55` | **Text** `120`, **Font Size** `40`, **Vertical Alignment** **Center** |
 | `InfoLabel` | `Label` | `736`, `28` | `240`, `100` | **Custom Minimum Size** `240` és `0`, **Autowrap Mode** **Word (Smart)**, **Font Size** `17` |
 | `BusButton` | `Button` | `990`, `28` | `146`, `60` | **Text** `Jöhet a busz!`, **Font Size** `19` |
 | `BusLabel` | `Label` | `990`, `94` | `96`, `34` | **Text** `1. busz / 12`, **Font Size** `17`, **Vertical Alignment** **Center** |
@@ -905,7 +905,7 @@ Az eleje és a vége egy búcsúi szívre kerül. Új scene, a gyökere `ColorRe
 | Node | Típus | Position | Size | Egyéb |
 |---|---|---|---|---|
 | `Heart` | `TextureRect` | `266`, `44` | `620`, `540` | `gingerbread.svg` |
-| `Heart/TitleLabel` | `Label` | `80`, `186` | `460`, `60` | **Text** `Egyél még!`, **Font Size** `46`, **Font Color** fehér, mindkét **Alignment** **Center** |
+| `Heart/TitleLabel` | `Label` | `80`, `186` | `460`, `64` | **Text** `Egyél még!`, **Font Size** `46`, **Font Color** fehér, mindkét **Alignment** **Center** |
 | `Heart/TextLabel` | `Label` | `80`, `252` | `460`, `120` | **Custom Minimum Size** `460` és `0`, **Autowrap Mode** **Word (Smart)**, **Font Size** `20`, **Line Spacing** `3`, fehér, középen |
 | `Heart/Button` | `Button` | `230`, `384` | `160`, `44` | **Text** `Kezdjük!`, **Font Size** `22` |
 
@@ -1470,8 +1470,8 @@ Futtasd, tedd félre a szívet a gombjával, és járd be az egérrel a falut. R
 |---|---|---|---|---|
 | `Picture` | `TextureRect` | `2`, `2` | `66`, `74` | `rozsi.svg`, **Ignore Size**, **Keep Aspect Centered**, **Mouse > Filter** **Ignore** |
 | `Heart` | `TextureRect` | `75`, `14` | `24`, `22` | `heart.svg`, a többi ugyanaz |
-| `PriceLabel` | `Label` | `66`, `38` | `42`, `28` | **Font Size** `22`, vízszintesen középen |
-| `NameLabel` | `Label` | `0`, `79` | `112`, `20` | **Font Size** `15`, vízszintesen középen |
+| `PriceLabel` | `Label` | `66`, `38` | `42`, `31` | **Font Size** `22`, vízszintesen középen |
+| `NameLabel` | `Label` | `0`, `79` | `112`, `23` | **Font Size** `15`, vízszintesen középen |
 
 2. A scriptje ([`GrandmaCard.cs`](eat-some-more/GrandmaCard.cs)):
 

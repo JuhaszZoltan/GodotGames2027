@@ -245,7 +245,7 @@ private char GetMark(Vector2I cell)
 1. Új scene, a gyökere **2D Scene**, a neve `Game`. Mentsd el: `game.tscn`. Illeszd be a `sea.tscn` scene-t.
 2. Alá egy `TileMapLayer`, a neve `Ground`. A **Tile Set** mezőbe húzd be a `ground.tres` fájlt. Festeni nem kell rá.
 3. Egy `Camera2D`.
-4. Egy `CanvasLayer`, a neve `Hud`, alá egy `Label`, a neve `TitleLabel`, egyedi névvel, a **Font Size** `34`: **Offset Left** `24`, **Top** `14`, **Right** `700`, **Bottom** `54`.
+4. Egy `CanvasLayer`, a neve `Hud`, alá egy `Label`, a neve `TitleLabel`, egyedi névvel, a **Font Size** `34`, a **Position** `24` és `14`, a **Size** `676` és `47`.
 5. A `Game` scriptje ([`Game.cs`](runaway-eggs/Game.cs)):
 
 ```csharp
@@ -868,8 +868,8 @@ private void ShowBoard()
 
 A `Hud` alá két új `Label`:
 
-- `MovesLabel`, egyedi névvel: a **Text** `0 lépés`, **Font Size** `34`, jobbra igazítva, anchor **Top Right**, **Offset Left** `-240`, **Top** `14`, **Right** `-24`, **Bottom** `54`.
-- `HelpLabel`: a **Text** `Nyilak vagy WASD: lépés    Z: vissza    R: elölről    Esc: pályák`, **Font Size** `20`, középre igazítva, anchor **Bottom Wide**, **Offset Top** `-42`, **Bottom** `-10`.
+- `MovesLabel`, egyedi névvel: a **Text** `0 lépés`, **Font Size** `34`, jobbra igazítva, anchor **Top Right**, majd **Layout > Anchors Preset** **Custom**, és az **Anchor Offsets** részben **Left** `-240`, **Top** `14`, **Right** `-24`, **Bottom** `54`.
+- `HelpLabel`: a **Text** `Nyilak vagy WASD: lépés    Z: vissza    R: elölről    Esc: pályák`, **Font Size** `20`, középre igazítva, anchor **Bottom Wide**, **Custom**, **Anchor Offsets > Top** `-42`, **Bottom** `-10`.
 
 A visszavonáshoz a képeknek semmit sem kellett tanulniuk. A `ShowBoard` ugyanaz, mint lépésnél: *itt a helyed, menj oda*. A pingvin hátrál, a tojás visszagurul, és ha fészekben volt, leveszi a sapkáját. Az `R` is ezt használja: új `Board` készül, és mindenki hazasétál.
 
@@ -1186,7 +1186,7 @@ public bool IsOpen(Level level)
 | `Camera2D` | | **Position** `576` és `324`: a kép közepe |
 | `CanvasLayer` | `Hud` | |
 
-3. A `Hud` alá egy `VBoxContainer`: anchor **Top Wide**, **Offset Top** `22`, a **Separation** `10`. Benne sorban:
+3. A `Hud` alá egy `VBoxContainer`: anchor **Top Wide**, **Custom**, **Anchor Offsets > Top** `22`, a **Separation** `10`. Benne sorban:
 
 | Node | Név | Beállítás |
 |---|---|---|

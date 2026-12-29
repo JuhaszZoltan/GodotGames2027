@@ -286,7 +286,7 @@ Fordíts, és húzd a `badge.tscn` fájlt a **Badge Scene** mezőbe.
 
 ### A szereplő a képernyőn
 
-Új scene, a gyökere `Control`, a neve `FighterView`, a **Size** `260` és `370`. Mentsd el: `fighter_view.tscn`. A gyerekei:
+Új scene, a gyökere `Control` (most az **Other Node** gombbal, mert a **User Interface** az egész ablakra nyújtaná), a neve `FighterView`, a **Size** `260` és `370`. Mentsd el: `fighter_view.tscn`. A gyerekei:
 
 | Node | Típus | Position | Size | Egyéb |
 |---|---|---|---|---|
@@ -296,7 +296,7 @@ Fordíts, és húzd a `badge.tscn` fájlt a **Badge Scene** mezőbe.
 | `StaminaIcon` | `TextureRect` | `4`, `286` | `42`, `42` | `alert.svg`, **Ignore Size**, **Keep Aspect Centered** |
 | `Cover` | `badge.tscn` | `226`, `289` | `66`, `36` | |
 | `StatusRow` | `badge_row.tscn` | `40`, `328` | `200`, `36` | |
-| `LossLabel` | `Label` | `80`, `90` | `100`, `60` | `TitleLabel`, **Text** `–6`, **Font Size** `48`, **Font Color** `ff6b66`, **Font Outline Color** `171a2e`, **Outline Size** `10`, mindkét **Alignment** **Center**, **Visibility > Modulate** átlátszó (`ffffff00`) |
+| `LossLabel` | `Label` | `80`, `90` | `100`, `67` | `TitleLabel`, **Text** `–6`, **Font Size** `48`, **Font Color** `ff6b66`, **Font Outline Color** `171a2e`, **Outline Size** `10`, mindkét **Alignment** **Center**, **Visibility > Modulate** átlátszó (`ffffff00`) |
 
 A scriptje ([`FighterView.cs`](rest-in-peace/FighterView.cs)) hosszú, mert sok a gyerek:
 
@@ -395,7 +395,7 @@ private void ShowLoss(int loss)
 
 ### Összeismerkednek
 
-A `game.tscn` scene-ben a `Game` alá két `fighter_view.tscn`:
+Fordíts, aztán a `game.tscn` scene-ben a `Game` alá két `fighter_view.tscn`:
 
 | Node | Position | Stamina Icon |
 |---|---|---|
@@ -656,7 +656,7 @@ public class Card(CardKind kind)
 
 ### Egy kártya a képernyőn
 
-Új scene, a gyökere `Control`, a neve `CardView`. Mentsd el: `card_view.tscn`. A **Custom Minimum Size** és a **Size** is `152` és `212`, a **Pivot Offset** `76` és `212`. Alá egy `Control`, a neve `Front`: **Full Rect**, ugyanez a **Pivot Offset**, **Mouse > Filter** **Ignore**. A `Front` gyerekei:
+Új scene, a gyökere `Control` (**Other Node**), a neve `CardView`. Mentsd el: `card_view.tscn`. A **Custom Minimum Size** és a **Size** is `152` és `212`, a **Pivot Offset** `76` és `212`. Alá egy `Control`, a neve `Front`: **Full Rect**, ugyanez a **Pivot Offset**, **Mouse > Filter** **Ignore**. A `Front` gyerekei:
 
 | Node | Típus | Position | Size | Egyéb |
 |---|---|---|---|---|
@@ -866,7 +866,11 @@ Fordíts, és húzd a `card_view.tscn` fájlt a **Card Scene** mezőbe.
 
 ### Lapozd át
 
-A `game.tscn` scene-ben a két `FighterView` most útban lenne, töröld őket. Illeszd be a `card_choice.tscn` scene-t. A `Game.cs` erre a szakaszra:
+A `game.tscn` scene-ben a két `FighterView` most útban lenne, töröld őket. Illeszd be a `card_choice.tscn` scene-t, és az anchor menüben a példány is legyen **Full Rect**.
+
+> **Tipikus hiba:** a példányon kimarad a **Full Rect**. A szerkesztőben enélkül is jónak látszik, futás közben viszont a mérete nulla, és a sötét háttér eltűnik. Így van minden scene, amelynek a gyökere nem sima `Control`, hanem például `ColorRect`, és egy másik `Control` alá kerül.
+
+A `Game.cs` erre a szakaszra:
 
 ```csharp
 using System.Linq;
@@ -1266,7 +1270,7 @@ Fordíts, és a `card_view.tscn` gyökerén állítsd be: **Changed Color** `8a2
 
 ![Öt lap a kézben](img/fan.svg)
 
-Új scene, a gyökere `Control`, a neve `HandView`, a **Size** `700` és `212`. Mentsd el: `hand_view.tscn`. A scriptje ([`HandView.cs`](rest-in-peace/HandView.cs)):
+Új scene, a gyökere `Control` (**Other Node**), a neve `HandView`, a **Size** `700` és `212`. Mentsd el: `hand_view.tscn`. A scriptje ([`HandView.cs`](rest-in-peace/HandView.cs)):
 
 ```csharp
 using System;
@@ -1392,7 +1396,7 @@ public void Lunge(float distance)
 
 | Node | Típus | Position | Size | Egyéb |
 |---|---|---|---|---|
-| `NameLabel` | `Label` | `326`, `28` | `500`, `54` | `TitleLabel`, **Text** `Csontos úr`, **Font Size** `46`, mindkét **Alignment** **Center** |
+| `NameLabel` | `Label` | `326`, `28` | `500`, `64` | `TitleLabel`, **Text** `Csontos úr`, **Font Size** `46`, mindkét **Alignment** **Center** |
 | `ComplaintLabel` | `Label` | `366`, `86` | `420`, `60` | **Text** `Hiányzik egy csontja. Már kétszer átszámolta.`, **Custom Minimum Size** `420` és `0`, **Autowrap Mode** **Word (Smart)**, **Horizontal Alignment** **Center** |
 | `GuardView` | `fighter_view.tscn` | `24`, `104` | | **Stamina Icon** `courage.svg` |
 | `EnemyView` | `fighter_view.tscn` | `850`, `104` | | **Stamina Icon** `alert.svg` |
@@ -2148,7 +2152,7 @@ Show();
 Hide();
 ```
 
-A `game.tscn` scene-ben a `BattleScreen` **Visible** mezőjét kapcsold ki, és illeszd be elé a `map_screen.tscn` scene-t. A sorrend felülről: `Night`, `MapScreen`, `BattleScreen`, `CardChoice`. A `Game.cs`:
+A `game.tscn` scene-ben a `BattleScreen` **Visible** mezőjét kapcsold ki, és illeszd be elé a `map_screen.tscn` scene-t, **Full Rect** beállítással. A sorrend felülről: `Night`, `MapScreen`, `BattleScreen`, `CardChoice`. A `Game.cs`:
 
 ```csharp
 using System;
@@ -2228,6 +2232,8 @@ private async void OnMapDeckPressed()
 }
 ```
 
+Fordíts, és futtasd.
+
 ![Éjjel egy óra](img/map.png)
 
 Olvasd el a `PlayNight` metódust hangosan. *Amíg van hová menni: menj oda, amit a térképen választottál. Ha pad, igyál teát. Ha nem, csatázz, és ha elfogyott a bátorságod, vége.* Ez az egész játék, és abban a sorrendben van leírva, ahogy történik. Az `await` nélkül ugyanez metódusokra, jelzésekre és egy „hol is tartunk” változóra esne szét.
@@ -2245,7 +2251,7 @@ Hiányzik, amitől a pakliépítős pakliépítős: a jutalom. És persze a hird
 | Node | Típus | Position | Size | Egyéb |
 |---|---|---|---|---|
 | `Letter` | `TextureRect` | `266`, `104` | `620`, `440` | `letter.svg`, **Ignore Size** |
-| `Letter/TitleLabel` | `Label` | `40`, `34` | `540`, `60` | `TitleLabel`, **Text** `Éjszakai temetőőrt keresünk`, **Font Size** `42`, **Font Color** `171a2e`, mindkét **Alignment** **Center** |
+| `Letter/TitleLabel` | `Label` | `40`, `34` | `578`, `60` | `TitleLabel`, **Text** `Éjszakai temetőőrt keresünk`, **Font Size** `42`, **Font Color** `171a2e`, mindkét **Alignment** **Center** |
 | `Letter/TextLabel` | `Label` | `55`, `104` | `510`, `220` | **Text** `Könnyű munka, csendes környezet.`, **Custom Minimum Size** `510` és `0`, **Autowrap Mode** **Word (Smart)**, **Font Size** `23`, **Font Color** `171a2e`, mindkét **Alignment** **Center** |
 | `Letter/AnswerRow` | `HBoxContainer` | `30`, `344` | `560`, `52` | **Separation** `20`, **Alignment** **Center** |
 
@@ -2333,7 +2339,7 @@ A síremlék lakója mindig ritka lapot ad, a többieknél száz lapból tizenö
 
 ### A Game összeáll
 
-A `game.tscn` scene-ben a `Night` után egy `TextureRect`, a neve `Dawn`: `dawn.svg`, **Full Rect**, **Mouse > Filter** **Ignore**, a **Visible** kikapcsolva. A `MapScreen` **Visible** mezőjét is kapcsold ki, és a legvégére illeszd be a `message_panel.tscn` scene-t.
+A `game.tscn` scene-ben a `Night` után egy `TextureRect`, a neve `Dawn`: `dawn.svg`, **Full Rect**, **Mouse > Filter** **Ignore**, a **Visible** kikapcsolva. A `MapScreen` **Visible** mezőjét is kapcsold ki, és a legvégére illeszd be a `message_panel.tscn` scene-t, ezt is **Full Rect** beállítással.
 
 A `Game.cs` elejére két szöveg:
 
@@ -2668,6 +2674,7 @@ Kipróbáltam azt is, mi történik, ha a robotok soha nem fogadnak el új lapot
 | A kártyán ez áll: `[b]6[/b]`. | Nincs bekapcsolva a **BBCode Enabled**. | Az `EffectLabel` node-on. |
 | `NullReferenceException` a `HandView` `AddView` metódusában. | Üres a **Draw Pile** vagy a **Card Scene**. | Az előbbit a `battle_screen.tscn`, az utóbbit a `hand_view.tscn` scene-ben kell kitölteni. |
 | Az első **Kör vége** után a körök maguktól peregnek. | A `_turnEnd` még a régi, és az már teljesült. | A `WaitForPlayer` minden hívása új `TaskCompletionSource`-szal kezdődjön. |
+| A kártyák, a térkép vagy a levél mögül hiányzik a sötét háttér. | A `game.tscn` scene-be illesztett példány mérete nulla. | Az anchor menüben a példány is legyen **Full Rect**. |
 | A megnőtt kártya teteje le van vágva. | Kicsi a `Margin` felső margója. | **Theme Overrides > Constants > Margin Top** `70`. |
 | A köd helyén egy világos téglalap van. | A `Fog` node-on nincs anyag, vagy üres a **Noise**. | **Material**, benne a shader, abban a zajtextúra. |
 | A ködben függőleges vonal látszik. | A zajkép két széle nem illik össze. | **Seamless** bekapcsolva. |

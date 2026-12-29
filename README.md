@@ -4,7 +4,7 @@ Jegyzet kezdőknek: minden fejezet egy kész kis játék, más műfajban és má
 
 Minden játéknak saját mappája van. Benne a fejezet szövege (`.md`), a képei (`img`) és a kész Godot-projekt. A szövegben a kód magyarázott darabokban jön, a fájlnevek pedig a kész projekt fájljára mutatnak. A Godotban a projektet a Project Manager **Import** gombjával nyitod meg, a benne lévő `project.godot` fájlt kiválasztva. Az első megnyitáskor a Godot feldolgozza a képeket és a betűtípusokat. Közben az **Output** ablakban megjelenhet néhány piros sor, a következő megnyitáskor már nem lesz ott.
 
-**Verzió:** [0.14.1](https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.14.1) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [0.14.2](https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.14.2) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/GodotGames2027/releases/latest
 

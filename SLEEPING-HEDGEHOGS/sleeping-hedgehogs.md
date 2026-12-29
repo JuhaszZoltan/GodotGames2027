@@ -123,6 +123,14 @@ Ugyanaz a kupac két helyen is szerepel. A `_cells` kétdimenziós tömbben a he
 
 ![Mit jelent a szám?](img/neighbours.svg)
 
+A `Garden.cs` elejére ez a három `using` kerül, az osztály végére pedig egy metódus, amely összeszedi egy kupac szomszédait:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+```
+
 ```csharp
 private List<Cell> GetNeighbours(Cell cell)
 {
@@ -148,14 +156,6 @@ A szomszédok az eggyel kisebbtől az eggyel nagyobb sorig és oszlopig tartanak
 > **`Math` vagy `Mathf`?** A `Mathf` a Godoté, a `Math` a .NET-é. Ez az osztály nem ismeri a Godotot, ezért itt a `Math` kell.
 
 ### Hová bújnak a sünök?
-
-A `Garden.cs` elejére ez a három `using` kerül:
-
-```csharp
-using System;
-using System.Collections.Generic;
-using System.Linq;
-```
 
 Az osztály fölé az állapotok, bele egy új mező és két tulajdonság:
 
@@ -355,7 +355,7 @@ Fordíts, és a **Leaf Piles** tömbbe tedd be a három `leaves` képet.
 
 ## 7.5. A kert összerakása
 
-1. A `game.tscn` scene-ben a `Background` alá (testvérnek) egy `CenterContainer`, **Full Rect**, de az **Offset Top** `72`: fölötte lesz a fejléc.
+1. A `game.tscn` scene-ben a `Background` alá (testvérnek) egy `CenterContainer`, **Full Rect**, de fent `72` képpontnyi hely kell a fejlécnek. Az Inspectorban a **Layout > Anchors Preset** legyen **Custom**. Ettől megjelenik alatta az **Anchor Offsets** rész, és abban a **Top** legyen `72`.
 2. A `CenterContainer` alá egy `GridContainer`, a neve `TileGrid`, egyedi névvel. A **Theme Overrides > Constants** alatt a **H Separation** és a **V Separation** `0`.
 3. Script a `Game` node-ra ([`Game.cs`](sleeping-hedgehogs/Game.cs)):
 
@@ -396,6 +396,8 @@ public partial class Game : Control
 ```
 
 4. Fordíts, és húzd a `tile.tscn` fájlt a **Tile Scene** mezőre.
+
+> **Mit jelent az Anchor Offsets?** Az anchor azt mondja meg, az ablak melyik széléhez igazodik a node, az offset pedig azt, hogy hány képponttal arrébb. A **Left** és a **Right** jobbra, a **Top** és a **Bottom** lefelé számol, tehát a jobb és az alsó szélnél a negatív szám visz befelé.
 
 A `GridContainer` csak annyit tud, hány oszlop van. Balról jobbra pakol, és ha betelt a sor, újat kezd. A `Cells` lista pont ebben a sorrendben készült.
 
@@ -658,7 +660,7 @@ A `game.tscn` scene-ben, a `CenterContainer` után, a `Game` alá:
 | Node | Név | Beállítás |
 |---|---|---|
 | `ColorRect` | `Night` | **Full Rect**, **Color** `141a4d`, átlátszósága (**A**) `140`; **Visibility > Modulate** átlátszósága `0`; **Mouse > Filter** **Ignore** |
-| `HBoxContainer` | `Header` | anchor: **Top Wide**, **Offset Top** `8`, **Offset Bottom** `60`; **Alignment** **Center**, **Separation** `12` |
+| `HBoxContainer` | `Header` | anchor: **Top Wide**, majd **Anchors Preset** **Custom**, **Anchor Offsets > Top** `8`, **Bottom** `60`; **Alignment** **Center**, **Separation** `12` |
 | `CenterContainer` | `MessageScreen` | **Full Rect** |
 
 A `Header` alá:
@@ -669,7 +671,7 @@ A `Header` alá:
 
 Mindkét felirat **Custom Minimum Size** értéke `120` és `0`, a **Font Size** `30`, a **Font Outline Color** `33211a`, az **Outline Size** `8`.
 
-A `MessageScreen` alá egy `PanelContainer`, a neve `MessagePanel`. A **Theme Overrides > Styles > Panel** legyen új **StyleBoxFlat**: **BG Color** `f5ebd1`, **Border Width** mindenhol `4`, **Border Color** `6b4a32`, **Corner Radius** mindenhol `14`, **Content Margins** bal és jobb oldalon `36`, fent `22`, lent `28`. Bele egy `VBoxContainer`, **Separation** `16`, abba pedig:
+A `MessageScreen` alá egy `PanelContainer`, a neve `MessagePanel`. A **Theme Overrides > Styles > Panel** legyen új **StyleBoxFlat**: **BG Color** `f5ebd1`, átlátszósága (**A**) `245`, **Border Width** mindenhol `4`, **Border > Color** `6b4a32`, **Corner Radius** mindenhol `14`, **Content Margins** bal és jobb oldalon `36`, fent `22`, lent `28`. Bele egy `VBoxContainer`, **Separation** `16`, abba pedig:
 
 - `Label`, a neve `TitleLabel`, a **Text** `Pszt, alszanak!`, **Font Size** `44`, **Font Color** `6b3d1f`, középen
 - `Label`, a neve `MessageLabel`, a **Text** két sor (itt alább), **Font Color** `402e21`, középen

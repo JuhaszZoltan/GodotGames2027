@@ -509,7 +509,7 @@ A Flappyban az újrakezdés az egész scene újratöltése volt. Itt elég vissz
 1. A `Game` alá egy `CanvasLayer`, a neve `Hud`.
 2. A `Hud` alá egy `Label`, a neve `ScoreLabel`, a **Text** `PONT 000`. A **Position** `36` és `8`, a **Size** `300` és `52`, a **Vertical Alignment** **Center**. A **Theme Overrides** részben: **Font** `Jersey10.ttf`, **Font Size** `48`, **Font Color** `2b3a1c`.
 3. **Ctrl+D**: a másolat neve `BestLabel`, a **Text** `REKORD 000`, a **Position** `816` és `8`, a **Horizontal Alignment** **Right**.
-4. A `Hud` alá egy `PanelContainer`, a neve `MessagePanel`. A **Theme Overrides > Styles > Panel** mellett válaszd a **StyleBoxFlat** típust, és kattints rá. A **BG Color** `bccb8d`, a **Border Width** mind a négy oldalon `4`, a **Border Color** `2b3a1c`. A **Content Margins** részben bal és jobb `32`, fent `16`, lent `20`.
+4. A `Hud` alá egy `PanelContainer`, a neve `MessagePanel`. A **Theme Overrides > Styles > Panel** mellett válaszd a **StyleBoxFlat** típust, és kattints rá. A **BG Color** `bccb8d`, a **Border Width** mind a négy oldalon `4`, a **Border > Color** `2b3a1c`. A **Content Margins** részben bal és jobb `32`, fent `16`, lent `20`.
 5. A `MessagePanel` alá egy `Label`, a neve `MessageLabel`, ugyanazzal a betűvel, mérettel és színnel. A **Text** két sor: `Nyilak: fordulás`, `Szóköz: indulás`. Mindkét **Alignment** **Center**.
 6. Jelöld ki a `MessagePanel` node-ot. A **Layout > Custom Minimum Size** legyen `400` és `140`, utána az anchor menüben válaszd a **Center** elrendezést.
 7. A két felső felirat, a `MessagePanel` és a `MessageLabel` kapjon egyedi nevet (**Access as Unique Name**).

@@ -174,7 +174,7 @@ public partial class SockView : Sprite2D
 }
 ```
 
-3. Még egy scene, a gyökere `Control`, a neve `Drum`. Mentsd el: `drum.tscn`. A **Layout > Transform > Size** `544` és `476`, vagyis nyolcszor és hétszer 68 képpont.
+3. Még egy scene, a gyökere `Control` (most az **Other Node** gombbal, mert a **User Interface** az egész ablakra nyújtaná), a neve `Drum`. Mentsd el: `drum.tscn`. A **Layout > Transform > Size** `544` és `476`, vagyis nyolcszor és hétszer 68 képpont.
 4. A **Layout > Clip Contents** legyen bekapcsolva. Az új zoknik a dob fölül esnek be, és amíg nem érnek be az ablakba, ne látsszanak.
 5. A scriptje [`Drum.cs`](sock-laundry/Drum.cs). Az eleje egy új mosás kezdete:
 
@@ -913,7 +913,7 @@ A `SetUp` keresi meg a `Label` node-ot is, és nem a `_Ready`. A sort előbb be�
 
 ### A pult
 
-Új scene, a gyökere `Control`, a neve `Counter`. Mentsd el: `counter.tscn`. A **Size** `476` és `632`. A gyerekei:
+Új scene, a gyökere `Control` (ez is az **Other Node** gombbal), a neve `Counter`. Mentsd el: `counter.tscn`. A **Size** `476` és `632`. A gyerekei:
 
 ![A pult a szerkesztőben](img/counter-scene.png)
 

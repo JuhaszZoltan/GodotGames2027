@@ -267,7 +267,7 @@ A `game.tscn` scene-ben tegyél a `Game` alá egy `CanvasLayer` node-ot, a neve 
 |---|---|---|---|---|
 | `LeftScoreLabel` | `0` | **Position** `376`, `60`, **Size** `100`, `70` | **Horizontal Alignment:** Right | 64 |
 | `RightScoreLabel` | `0` | **Position** `676`, `60`, **Size** `100`, `70` | Left | 64 |
-| `MessageLabel` | `Szóköz: adogatás` | előbb az anchor menüben **Bottom Wide**, utána **Position** `y: 468`, **Size** `y: 90` | Center | 24 |
+| `MessageLabel` | `Szóköz: adogatás` | előbb az anchor menüben **Bottom Wide**, utána **Size** `y: 90`, végül **Position** `y: 468` | Center | 24 |
 
 A betűtípust mindháromnál a **Theme Overrides** részben állítod be: **Fonts > Font** a `PressStart2P.ttf`, a méret pedig a **Font Sizes > Font Size**. Ez egy 8 × 8-as rácsra rajzolt betűtípus, ezért a 8 többszöröseinél a legélesebb.
 

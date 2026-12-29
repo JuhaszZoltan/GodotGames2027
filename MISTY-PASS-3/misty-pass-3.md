@@ -633,7 +633,7 @@ A csata képernyője ugyanúgy épül fel, mint a könyvé: balra kép, jobbra s
 4. Az `Illustration` új neve `Picture`, a **Texture** a `goblin.svg`. A `Die` marad alatta, csak a **Number Changes** legyen `8`: itt sokat fogunk dobni, pörögjön gyorsabban.
 5. A `PageLabel` új neve `LogLabel`, a szövege `Ide kerül, mi történt.` A `TitleLabel` szövege `Ellenfél`.
 6. Töröld a `HeroLabel` és az `ItemsLabel` node-ot. A `ChoiceList` új neve `MoveList`.
-7. Húzd rá a `health_bar.tscn` fájlt a `Picture` node-ra. A neve `EnemyBar`, egyedi névvel. **Anchor preset** **Top Wide**, **Offset Left** és **Top** `20`, **Right** `-20`, **Bottom** `58`.
+7. Húzd rá a `health_bar.tscn` fájlt a `Picture` node-ra. A neve `EnemyBar`, egyedi névvel. **Anchor preset** **Top Wide**, majd **Layout > Anchors Preset** **Custom**, és az **Anchor Offsets** részben **Left** és **Top** `20`, **Right** `-20`, **Bottom** `58`.
 8. Húzz egy másikat a `TextColumn` alá, a `LogLabel` és a `MoveList` közé. A neve `HeroBar`, ez is egyedi névvel. A **Fill** stílusa itt legyen egy új **StyleBoxFlat**: `3e7954`, a sarkai `6`.
 
 ![A battle.tscn. A két hang csak a fejezet végén kerül bele.](img/battle-scene.png)

@@ -967,7 +967,7 @@ Most lesz belőle játék: indulás, egyre nehezebb éjszakák, pontszám és v�
 1. A `Game` alá egy `CanvasLayer`, a neve `Hud`.
 2. A `Hud` alá egy `Label`, a neve `ScoreLabel`, a **Text** `00000`. A **Position** `24` és `8`, a **Size** `400` és `44`, a **Vertical Alignment** **Center**. A **Theme Overrides** részben: **Font** `Bungee.ttf`, **Font Size** `28`, **Font Color** `ffd23f`.
 3. **Ctrl+D**: a másolat neve `NightLabel`, a **Text** üres, a **Position** `728` és `8`, a **Horizontal Alignment** **Right**.
-4. A `Hud` alá egy `PanelContainer`, a neve `MessagePanel`. A **Theme Overrides > Styles > Panel** legyen új **StyleBoxFlat**: a **BG Color** `14122b`, az átlátszósága (**A**) `230`, a **Border Width** mindenhol `4`, a **Border Color** `ffd23f`, a **Content Margins** bal és jobb oldalon `32`, fent és lent `24`.
+4. A `Hud` alá egy `PanelContainer`, a neve `MessagePanel`. A **Theme Overrides > Styles > Panel** legyen új **StyleBoxFlat**: a **BG Color** `14122b`, az átlátszósága (**A**) `230`, a **Border Width** mindenhol `4`, a **Border > Color** `ffd23f`, a **Content Margins** bal és jobb oldalon `32`, fent és lent `24`.
 5. A `MessagePanel` alá egy `VBoxContainer`, az **Alignment** **Center**, a **Theme Overrides > Constants > Separation** `16`.
 6. A `VBoxContainer` alá két `Label`, mindkettőn **Bungee** és középre igazítás:
    - `TitleLabel`: **Text** `Nem adjuk Riskát!`, **Font Size** `48`, **Font Color** `ffd23f`

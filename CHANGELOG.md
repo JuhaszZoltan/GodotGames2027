@@ -4,6 +4,29 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintájá
 
 ## [Unreleased]
 
+## [0.14.2] – 2026-12-29
+
+Mind a tizennégy játék újra felépült a szerkesztőben, lépésről lépésre, csak a szöveg alapján. Ezek azok a helyek, ahol a szöveg nem volt elég.
+
+### Javítva
+
+- 8.5. Az ellenfél `Hurt` metódusa a szikra után jön, így a fejezet közepén is lefordul a projekt
+- 13.4., 13.7. és 13.8. A beillesztett teljes képernyős scene-ek a példányon is **Full Rect** beállítást kapnak. Enélkül futás közben eltűnt a sötét háttér.
+- 13.3., 14.5. és 14.7. Fordítás kell, mielőtt az Inspectorban megjelenik az új mező. A 14.7. pontban a **Battle** mező kitöltése a fejezetrész végére került.
+- 14.5. A napló felirata felülről indul, nem középről
+- 2.7. A felirat mérete előbb kap értéket, mint a helye, különben arrébb csúszik
+- 12. és 13. fejezet: a feliratok magassága akkora, amekkora a betűhöz tényleg kell
+
+### Pontosítva
+
+- 7–10. fejezet: hol van az Inspectorban az **Anchor Offsets** rész, és mikor látszik
+- 7.3. A `Garden.cs` három `using` sora oda került, ahol az elsőre már szükség van
+- 8.3. A **Position Smoothing** kapcsolója a rész fejlécében van
+- 11. és 13. fejezet: mikor kell a gyökérhez az **Other Node** a **User Interface** helyett
+- 4., 6. és 7. fejezet: a keret színe az Inspectorban **Border > Color**
+
+A játékok nem változtak. A Windowson indítható zipek ezért a 0.14.0-s kiadáséi.
+
 ## [0.14.1] – 2026-12-29
 
 ### Átalakítva
@@ -60,5 +83,7 @@ Az első kiadás: a jegyzet I. része.
 - 5. A Ködhágó 2.: hős és kocka (kasztok, próbák, licencek, stáblista)
 - Mindegyik mellett ott a kész Godot-projekt (Godot 4.8, .NET 10), és minden játék letölthető Windowson indítható változatban is. A Ködhágó két része egyetlen játék.
 
+[0.14.2]: https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.14.2
+[0.14.1]: https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.14.1
 [0.14.0]: https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.14.0
 [0.5.0]: https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.5.0

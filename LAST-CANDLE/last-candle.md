@@ -71,7 +71,7 @@ Alá sorban:
 | `Sprite2D` | `Wax` | **Texture:** `wax.svg`, **Offset > Offset** `0` és `-28` |
 | `Node2D` | `Top` | **Position** `0` és `-56` |
 | `CollisionShape2D` | | **CircleShape2D**, **Radius** `14`, **Position** `0` és `-8` |
-| `Camera2D` | | **Position** `0` és `-24`, **Position Smoothing > Enabled** bekapcsolva |
+| `Camera2D` | | **Position** `0` és `-24`, a **Position Smoothing** rész bekapcsolva: a jelölőnégyzet a rész fejlécében van, a jobb szélen |
 
 A `Top` alá:
 
@@ -474,6 +474,39 @@ public partial class Spark : Area2D
 
 > Az `IsQueuedForDeletion` azért kell, mert a szikra egyszerre két ellenfélhez is hozzáérhet. A `QueueFree` csak a képkocka végén töröl, addig a második találat is megérkezne.
 
+### Akit eltalál
+
+A `Spark.cs` már szól az ellenfélnek, hogy megégett, csak ő ezt még nem érti. Az `Enemy.cs` kap egy mezőt, a `_Ready` metódusba egy sort, és egy új metódust:
+
+```csharp
+private int _health;
+```
+
+```csharp
+_health = Kind.Health;
+```
+
+```csharp
+public void Hurt(int damage)
+{
+    if (_health <= 0)
+    {
+        return;
+    }
+
+    _health -= damage;
+
+    if (_health <= 0)
+    {
+        QueueFree();
+        return;
+    }
+
+    _sprite.Modulate = Colors.OrangeRed;
+    CreateTween().TweenProperty(_sprite, "modulate", Colors.White, 0.2);
+}
+```
+
 ### Aki dobja
 
 1. Új scene, a gyökere `Node2D`, a neve `SparkThrower`. Mentsd el: `spark_thrower.tscn`.
@@ -542,37 +575,6 @@ private float GetDistance(Enemy enemy)
 A `Throw` egy mondatban: vedd az összes ellenfelet, tartsd meg, aki elég közel van, állítsd őket sorba távolság szerint, és vedd le az elejéről, amennyi kell. A LINQ-ban pont ez a négy sor áll. A `(Level + 1) / 2` egész osztás: az 1. és a 2. szinten egy, a 3. szinttől kettő, az 5.-en három.
 
 ### Kapja meg a gyertya
-
-Az ellenfélnek most már meg lehet égnie. Az `Enemy.cs`:
-
-```csharp
-private int _health;
-```
-
-```csharp
-_health = Kind.Health;
-```
-
-```csharp
-public void Hurt(int damage)
-{
-    if (_health <= 0)
-    {
-        return;
-    }
-
-    _health -= damage;
-
-    if (_health <= 0)
-    {
-        QueueFree();
-        return;
-    }
-
-    _sprite.Modulate = Colors.OrangeRed;
-    CreateTween().TweenProperty(_sprite, "modulate", Colors.White, 0.2);
-}
-```
 
 A `candle.tscn` scene-be egy `Node2D`, a neve `Weapons`, a **Position** `0` és `-24`. A `Candle.cs` elejére egy `using`, bele két mező, a `_Ready` metódusba egy sor, és jön egy metódus:
 
@@ -765,8 +767,8 @@ A `game.tscn` scene-ben:
 
 1. A `Darkness` alá (testvérnek) egy `Node2D`, a neve `Drops`. A fában a `Candle` *fölött* legyen, így a cseppek a gyertya mögött látszanak.
 2. A legvégére egy `CanvasLayer`, a neve `Hud`.
-3. A `Hud` alá egy `ProgressBar`, a neve `DropBar`: anchor **Top Wide**, **Offset Left** `16`, **Top** `12`, **Right** `-16`, **Bottom** `28`. A **Max Value** `5`, a **Show Percentage** kikapcsolva.
-4. A `Hud` alá egy `Label`, a neve `KillsLabel`, a **Text** `0`, jobbra igazítva: anchor **Top Right**, **Offset Left** `-140`, **Top** `40`, **Right** `-20`, **Bottom** `80`.
+3. A `Hud` alá egy `ProgressBar`, a neve `DropBar`: anchor **Top Wide**, majd az **Anchor Offsets** részben **Left** `16`, **Top** `12`, **Right** `-16`, **Bottom** `28`. (Ez a rész akkor látszik, ha a **Layout > Anchors Preset** értéke **Custom**, ahogy a 7.5. pontban.) A **Max Value** `5`, a **Show Percentage** kikapcsolva.
+4. A `Hud` alá egy `Label`, a neve `KillsLabel`, a **Text** `0`, jobbra igazítva: anchor **Top Right**, **Anchor Offsets > Left** `-140`, **Top** `40`, **Right** `-20`, **Bottom** `80`.
 5. A `DropBar` és a `KillsLabel` kapjon egyedi nevet.
 
 A `Game.cs` eddig csak a fegyvert adta oda. Most új mezőket kap, és két jelzésre is feliratkozik:
@@ -1543,7 +1545,7 @@ public void Rest()
 }
 ```
 
-A `game.tscn` scene-ben a `Hud` alá egy `Label`, a neve `ClockLabel`, egyedi névvel, a **Text** `22:00`, középre igazítva, a **Font Size** `46`: anchor **Center Top**, **Offset Left** `-80`, **Top** `34`, **Right** `80`, **Bottom** `90`.
+A `game.tscn` scene-ben a `Hud` alá egy `Label`, a neve `ClockLabel`, egyedi névvel, a **Text** `22:00`, középre igazítva, a **Font Size** `46`: anchor **Center Top**, majd **Anchors Preset** **Custom**, **Anchor Offsets > Left** `-80`, **Top** `34`, **Right** `80`, **Bottom** `90`.
 
 A `Game.cs` új sorai:
 
@@ -1646,7 +1648,7 @@ private async void EndNight()
 
 ![Megvirradt](img/dawn.png)
 
-Ha gyorsan ki akarod próbálni a végét, írj az **Hour Length** mezőbe `3`-at.
+Fordíts, és futtasd. Ha gyorsan ki akarod próbálni a végét, előbb írj az **Hour Length** mezőbe `3`-at.
 
 ## 8.11. A halálfejes lepke
 

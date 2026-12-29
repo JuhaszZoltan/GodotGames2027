@@ -609,7 +609,7 @@ A séta két dolog egyszerre: csúszik a helyére, és közben megbillen, minden
 | `TextColumn` | `VBoxContainer` | `Columns` | **Custom Minimum Size** `x` `300`, **Separation** `16` |
 | `TitleLabel` % | `Label` | `TextColumn` | **Text** `A szint neve`, **Font Size** `36`, **Autowrap** **Word (Smart)**, **Custom Minimum Size** `x` `300` |
 | `StatsLabel` % | `Label` | `TextColumn` | **Text** `Ellátsz: 6 mezőre`, **Font Size** `18`, **Font Color** `e8cf9a` |
-| `LogLabel` % | `Label` | `TextColumn` | **Text** `Ide kerül, mi történt.`, **Font Size** `20`, **Autowrap** **Word (Smart)**, **Custom Minimum Size** `x` `300`, **Vertical** **Expand** |
+| `LogLabel` % | `Label` | `TextColumn` | **Text** `Ide kerül, mi történt.`, **Font Size** `20`, **Autowrap** **Word (Smart)**, **Custom Minimum Size** `x` `300`, **Vertical** **Fill** és **Expand** (a `Label` alapból középen lebegne) |
 
 A `%` azt jelöli, hogy egyedi neve van (**Access as Unique Name**).
 
@@ -869,7 +869,7 @@ private async Task Wait(double seconds)
 }
 ```
 
-A `cave_screen.tscn` scene-ben húzd a `token.tscn` fájlt a `CaveScreen` node **Token Scene** mezőjébe.
+Fordíts, és a `cave_screen.tscn` scene-ben húzd a `token.tscn` fájlt a `CaveScreen` node **Token Scene** mezőjébe.
 
 ### Barlang a könyvben
 
@@ -1624,7 +1624,7 @@ A `Chase` a négy szomszédos mező közül arra lép, amelyiken a legkisebb sz�
 
 ### A képernyőn
 
-A `token.tscn` scene-ben a `Token` alá egy második `Sprite2D`, a neve `SleepSign`, a **Texture** a `sleep.svg`, a **Position** `18` és `-44`, a **Scale** `0.6` és `0.6`. A szem ikonnal rejtsd el. A `Token.cs`:
+A `token.tscn` scene-ben a `Token` alá egy második `Sprite2D`, a neve `SleepSign`, a **Texture** az `images/tokens/sleep.svg`, a **Position** `18` és `-44`, a **Scale** `0.6` és `0.6`. A szem ikonnal rejtsd el. A `Token.cs`:
 
 ```csharp
 private Sprite2D _sleepSign;
@@ -1670,8 +1670,6 @@ A `_Ready` metódusba:
 ```csharp
 _heroBar = GetNode<HealthBar>("%HeroBar");
 ```
-
-Az első mezőt a `game.tscn` scene-ben kell kitölteni, mert a csata ott van: jelöld ki a `CaveScreen` node-ot, és a **Battle** mezőjébe húzd bele a `Battle` node-ot.
 
 A `_creatures` szótár köti össze a szabályokat a képpel: melyik szörnyhöz melyik figura tartozik. Az `Explore` első két sora helyett ez a hat áll. A mag mezőbe kerül, és feliratkozunk az eseményekre:
 
@@ -1800,7 +1798,7 @@ foreach (KeyValuePair<string, CavePlan> entry in CavePlan.All)
 }
 ```
 
-Fordíts, és futtasd.
+Fordíts. A `_battle` mezőt a `game.tscn` scene-ben kell kitölteni, mert a csata ott van: jelöld ki a `CaveScreen` node-ot, és a **Battle** mezőjébe húzd bele a `Battle` node-ot. Utána futtasd.
 
 ![Felébredt](img/bat-fight.png)
 
