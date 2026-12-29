@@ -48,7 +48,7 @@ A dobban 56 zokni van, és mindegyiknek két élete. Van a szabályok zoknija, a
 ## 11.2. Új projekt és beállítások
 
 1. **Project Name:** `SockLaundry`, **Renderer:** **Compatibility**.
-2. A mintaprojektből másold át az `images`, a `fonts` és a `sounds` mappát, meg a `laundry_theme.tres` és az `orders.json` fájlt.
+2. A [mintaprojektből](sock-laundry) másold át az `images`, a `fonts` és a `sounds` mappát, meg a [`laundry_theme.tres`](sock-laundry/laundry_theme.tres) és az [`orders.json`](sock-laundry/orders.json) fájlt.
 3. **Project Settings > Display > Window**: a **Stretch > Mode** **canvas_items**, a **Stretch > Aspect** **expand**.
 4. **GUI > Theme**: a **Custom** mezőbe a `laundry_theme.tres`.
 5. Új scene, a gyökere **User Interface**, a neve `Game`. Mentsd el: `game.tscn`. Ez a főscene.
@@ -65,7 +65,7 @@ Mielőtt továbbmegyünk, nézd meg a zoknikat. Az alsó sor ugyanaz, színek n�
 
 ### Ami a dobban van
 
-Egy zokniról egyetlen dolgot kell tudni. `Sock.cs`:
+Egy zokniról egyetlen dolgot kell tudni. [`Sock.cs`](sock-laundry/Sock.cs):
 
 ```csharp
 /// <summary>Egy zokni a dobban.</summary>
@@ -76,7 +76,7 @@ public class Sock(string pattern)
 }
 ```
 
-`Board.cs`:
+A [`Board.cs`](sock-laundry/Board.cs), egyelőre esés nélkül:
 
 ```csharp
 using System;
@@ -113,33 +113,6 @@ public class Board
 
         Fall();
     }
-
-    /// <summary>Minden zokni leesik az alatta lévő lyukba, felülre pedig újak jönnek.</summary>
-    public void Fall()
-    {
-        for (int x = 0; x < Size.X; x++)
-        {
-            List<Sock> column = [];
-
-            for (int y = Size.Y - 1; y >= 0; y--)
-            {
-                if (_socks[x, y] is Sock sock)
-                {
-                    column.Add(sock);
-                }
-            }
-
-            while (column.Count < Size.Y)
-            {
-                column.Add(new Sock(_patterns[_random.Next(_patterns.Length)]));
-            }
-
-            for (int i = 0; i < Size.Y; i++)
-            {
-                _socks[x, Size.Y - 1 - i] = column[i];
-            }
-        }
-    }
 }
 ```
 
@@ -152,12 +125,41 @@ A `Fall` a legfontosabb metódus. Oszloponként dolgozik:
 
 ![Egy oszlop leesik](img/fall.svg)
 
+```csharp
+/// <summary>Minden zokni leesik az alatta lévő lyukba, felülre pedig újak jönnek.</summary>
+public void Fall()
+{
+    for (int x = 0; x < Size.X; x++)
+    {
+        List<Sock> column = [];
+
+        for (int y = Size.Y - 1; y >= 0; y--)
+        {
+            if (_socks[x, y] is Sock sock)
+            {
+                column.Add(sock);
+            }
+        }
+
+        while (column.Count < Size.Y)
+        {
+            column.Add(new Sock(_patterns[_random.Next(_patterns.Length)]));
+        }
+
+        for (int i = 0; i < Size.Y; i++)
+        {
+            _socks[x, Size.Y - 1 - i] = column[i];
+        }
+    }
+}
+```
+
 A legelején minden hely üres. Ilyenkor a `Fall` hét új zoknit tesz minden oszlopba, vagyis a dob megtöltése is ugyanez a metódus. Nem kellett külön megírni.
 
 ### Ami látszik
 
 1. Új scene, a gyökere `Sprite2D`, a neve `Sock`. Mentsd el: `sock.tscn`. A **Texture** a `striped.svg`, hogy lássunk valamit.
-2. A scriptje `SockView.cs`, mert `Sock` osztályunk már van:
+2. A scriptje [`SockView.cs`](sock-laundry/SockView.cs), mert `Sock` osztályunk már van:
 
 ```csharp
 using Godot;
@@ -174,7 +176,7 @@ public partial class SockView : Sprite2D
 
 3. Még egy scene, a gyökere `Control`, a neve `Drum`. Mentsd el: `drum.tscn`. A **Layout > Transform > Size** `544` és `476`, vagyis nyolcszor és hétszer 68 képpont.
 4. A **Layout > Clip Contents** legyen bekapcsolva. Az új zoknik a dob fölül esnek be, és amíg nem érnek be az ablakba, ne látsszanak.
-5. A scriptje `Drum.cs`:
+5. A scriptje [`Drum.cs`](sock-laundry/Drum.cs). Az eleje egy új mosás kezdete:
 
 ```csharp
 using System;
@@ -206,62 +208,70 @@ public partial class Drum : Control
         _board = board;
         await MoveSocks();
     }
+}
+```
 
-    /// <summary>Minden zoknit oda visz, ahol a táblán van. Aki új, az felülről esik be.</summary>
-    public async Task MoveSocks()
+A `MoveSocks` az egész képernyős rész lelke:
+
+```csharp
+/// <summary>Minden zoknit oda visz, ahol a táblán van. Aki új, az felülről esik be.</summary>
+public async Task MoveSocks()
+{
+    Tween tween = CreateTween().SetParallel();
+    tween.TweenInterval(0);     // ha senki sem mozdul, akkor is véget érjen
+
+    for (int x = 0; x < _board.Size.X; x++)
     {
-        Tween tween = CreateTween().SetParallel();
-        tween.TweenInterval(0);     // ha senki sem mozdul, akkor is véget érjen
+        int newCount = 0;
 
-        for (int x = 0; x < _board.Size.X; x++)
+        for (int y = _board.Size.Y - 1; y >= 0; y--)
         {
-            int newCount = 0;
+            Sock sock = _board[new Vector2I(x, y)];
 
-            for (int y = _board.Size.Y - 1; y >= 0; y--)
+            if (!_views.TryGetValue(sock, out SockView view))
             {
-                Sock sock = _board[new Vector2I(x, y)];
+                newCount++;
+                view = AddView(sock, GetCenter(new Vector2I(x, -newCount)));
+            }
 
-                if (!_views.TryGetValue(sock, out SockView view))
-                {
-                    newCount++;
-                    view = AddView(sock, GetCenter(new Vector2I(x, -newCount)));
-                }
+            view.ShowSock(sock);
+            Vector2 target = GetCenter(new Vector2I(x, y));
 
-                view.ShowSock(sock);
-                Vector2 target = GetCenter(new Vector2I(x, y));
-
-                if (view.Position != target)
-                {
-                    double time = 0.16 * Math.Sqrt(view.Position.DistanceTo(target) / CellSize);
-                    tween.TweenProperty(view, "position", target, time)
-                        .SetTrans(Tween.TransitionType.Quad)
-                        .SetEase(Tween.EaseType.In);
-                }
+            if (view.Position != target)
+            {
+                double time = 0.16 * Math.Sqrt(view.Position.DistanceTo(target) / CellSize);
+                tween.TweenProperty(view, "position", target, time)
+                    .SetTrans(Tween.TransitionType.Quad)
+                    .SetEase(Tween.EaseType.In);
             }
         }
-
-        await ToSignal(tween, Tween.SignalName.Finished);
     }
 
-    private SockView AddView(Sock sock, Vector2 position)
-    {
-        SockView view = _sockScene.Instantiate<SockView>();
-        view.Position = position;
-        AddChild(view);
-        _views[sock] = view;
-        return view;
-    }
+    await ToSignal(tween, Tween.SignalName.Finished);
+}
+```
 
-    private static Vector2 GetCenter(Vector2I place)
-    {
-        return ((Vector2)place + new Vector2(0.5f, 0.5f)) * CellSize;
-    }
+Két rövid segítője van. Az egyik új képet tesz ki egy zokninak, a másik megmondja, hol van egy hely közepe:
+
+```csharp
+private SockView AddView(Sock sock, Vector2 position)
+{
+    SockView view = _sockScene.Instantiate<SockView>();
+    view.Position = position;
+    AddChild(view);
+    _views[sock] = view;
+    return view;
+}
+
+private static Vector2 GetCenter(Vector2I place)
+{
+    return ((Vector2)place + new Vector2(0.5f, 0.5f)) * CellSize;
 }
 ```
 
 6. Fordíts, és húzd a `sock.tscn` fájlt a **Sock Scene** mezőbe.
 
-A `MoveSocks` az egész képernyős rész lelke. Nem kérdezi meg, mi változott. Végigmegy a dobon, és minden zoknit oda küld, ahol a tábla szerint lennie kell. Aki már ott van, marad. Akinek még nincs képe, az új, és felülről jön. Emiatt ugyanez az egy metódus kell majd a cserénél, az esésnél és a centrifugánál is.
+A `MoveSocks` nem kérdezi meg, mi változott. Végigmegy a dobon, és minden zoknit oda küld, ahol a tábla szerint lennie kell. Aki már ott van, marad. Akinek még nincs képe, az új, és felülről jön. Emiatt ugyanez az egy metódus kell majd a cserénél, az esésnél és a centrifugánál is.
 
 **Mit keres ott egy nulla hosszú `TweenInterval`?** Egy `Tween`, amelynek nincs dolga, sosem ér véget, és akkor az `await` az idők végezetéig várna. Így mindig van legalább egy feladata: semmit sem csinálni, nulla másodpercig.
 
@@ -270,7 +280,7 @@ A `MoveSocks` az egész képernyős rész lelke. Nem kérdezi meg, mi változott
 ### Összerakva
 
 1. A `game.tscn` scene-ben a `Machine` alá illeszd be a `drum.tscn` scene-t. A **Position** `48` és `100`. Kapjon egyedi nevet (**Access as Unique Name**).
-2. Script a `Game` node-ra (`Game.cs`):
+2. Script a `Game` node-ra ([`Game.cs`](sock-laundry/Game.cs)):
 
 ```csharp
 using System;
@@ -318,7 +328,7 @@ Futtasd!
 
 ## 11.4. Húzás
 
-Egy cseréhez két hely kell. `Move.cs`:
+Egy cseréhez két hely kell. [`Move.cs`](sock-laundry/Move.cs):
 
 ```csharp
 using Godot;
@@ -448,7 +458,7 @@ A sorokat az *elejüknél* fogjuk meg. Egy zokni akkor kezd sort, ha a bal szoms
 private static readonly Vector2I[] Directions = [Vector2I.Right, Vector2I.Down];
 ```
 
-A metódusok:
+A keresés, két segítővel:
 
 ```csharp
 /// <summary>Minden sor és oszlop, amelyben legalább három egyforma van egymás mellett.</summary>
@@ -472,23 +482,6 @@ public List<Vector2I[]> FindLines()
     return lines;
 }
 
-/// <summary>Kiveszi a sorokat a dobból. Megadja, mi került ki.</summary>
-public List<Sock> Remove(List<Vector2I[]> lines)
-{
-    List<Sock> removed = [];
-
-    foreach (Vector2I place in lines.SelectMany(line => line))
-    {
-        if (this[place] is Sock sock)
-        {
-            this[place] = null;
-            removed.Add(sock);
-        }
-    }
-
-    return removed;
-}
-
 /// <summary>Hány ugyanolyan zokni van közvetlenül egymás után az adott irányban.</summary>
 private int CountSame(Vector2I place, Vector2I direction)
 {
@@ -510,8 +503,30 @@ private bool AreSame(Vector2I a, Vector2I b)
 
 - **Egy sor helyek tömbje**, tehát a `FindLines` tömbök listáját adja vissza. A `[.. ]` belsejében lévő `Select` sorolja fel a helyeket az elejétől.
 - **Az `AreSame`** a dobon kívüli helyre mindig azt mondja, hogy nem egyforma. A `CountSame` ciklusa ezért magától megáll a szélén, és nem kell mindenhol azt figyelni, hogy ki ne lógjunk.
+
+Amit megtaláltunk, azt ki is kell venni:
+
+```csharp
+/// <summary>Kiveszi a sorokat a dobból. Megadja, mi került ki.</summary>
+public List<Sock> Remove(List<Vector2I[]> lines)
+{
+    List<Sock> removed = [];
+
+    foreach (Vector2I place in lines.SelectMany(line => line))
+    {
+        if (this[place] is Sock sock)
+        {
+            this[place] = null;
+            removed.Add(sock);
+        }
+    }
+
+    return removed;
+}
+```
+
 - **A `SelectMany`** a sorok listájából egyetlen hosszú felsorolást készít: az első sor helyei, aztán a másodiké, és így tovább.
-- **Miért kell az `if` a `Remove` ciklusában?** Mert egy zokni egyszerre lehet vízszintes és függőleges sorban is, például a sarokban. Másodszorra ott már `null` van, és nem szabad kétszer beleszámolni.
+- **Miért kell az `if` a ciklusban?** Mert egy zokni egyszerre lehet vízszintes és függőleges sorban is, például a sarokban. Másodszorra ott már `null` van, és nem szabad kétszer beleszámolni.
 
 ### Eltűnni szépen
 
@@ -637,6 +652,18 @@ public List<Move> FindMoves()
     return moves;
 }
 
+private bool IsInLine(Vector2I place)
+{
+    return CountSame(place, Vector2I.Left) + CountSame(place, Vector2I.Right) >= 2
+        || CountSame(place, Vector2I.Up) + CountSame(place, Vector2I.Down) >= 2;
+}
+```
+
+A `FindMoves` 97 cserét próbál ki: ennyi szomszédos pár van egy 8 × 7-es dobban. Az `IsInLine` csak a két megmozdult zokni környékét nézi, mert máshol nem változhatott semmi.
+
+Innen már könnyű jól megkeverni a dobot:
+
+```csharp
 /// <summary>Addig keveri a zoknikat, amíg nincs kész sor, de van mit cserélni.</summary>
 public void Shuffle()
 {
@@ -653,23 +680,16 @@ public void Shuffle()
     }
     while (FindLines().Count > 0 || FindMoves().Count == 0);
 }
-
-private bool IsInLine(Vector2I place)
-{
-    return CountSame(place, Vector2I.Left) + CountSame(place, Vector2I.Right) >= 2
-        || CountSame(place, Vector2I.Up) + CountSame(place, Vector2I.Down) >= 2;
-}
 ```
+
+- **A `Shuffle`** találomra kever, és addig ismétli, amíg jó nem lesz. Buta módszer? Az. Viszont biztosan működik, és a másodperc töredéke alatt kész.
+- **A `do … while`** legalább egyszer lefut. Keverni mindig kell, a feltételt csak utána érdemes megnézni.
 
 A konstruktor utolsó sora, a `Fall();` után:
 
 ```csharp
 Shuffle();
 ```
-
-- **A `FindMoves`** 97 cserét próbál ki: ennyi szomszédos pár van egy 8 × 7-es dobban. Az `IsInLine` csak a két megmozdult zokni környékét nézi, mert máshol nem változhatott semmi.
-- **A `Shuffle`** találomra kever, és addig ismétli, amíg jó nem lesz. Buta módszer? Az. Viszont biztosan működik, és a másodperc töredéke alatt kész.
-- **A `do … while`** legalább egyszer lefut. Keverni mindig kell, a feltételt csak utána érdemes megnézni.
 
 ### Centrifuga
 
@@ -743,27 +763,18 @@ _hintTimer.Stop();
 EndTurn();
 ```
 
-5. A mosás a végén megnézi, maradt-e csere, és jön három új metódus:
+5. A `Wash` a végén, a ciklus után, megnézi, maradt-e csere:
 
 ```csharp
-/// <summary>Kiveszi a kész sorokat, és újra megnézi, mert a leeső zoknikból is lehet sor.</summary>
-private async Task Wash()
+if (_board.FindMoves().Count == 0)
 {
-    while (_board.FindLines() is { Count: > 0 } lines)
-    {
-        List<Sock> removed = _board.Remove(lines);
-
-        await _drum.RemoveSocks(removed);
-        _board.Fall();
-        await _drum.MoveSocks();
-    }
-
-    if (_board.FindMoves().Count == 0)
-    {
-        await Spin();
-    }
+    await Spin();
 }
+```
 
+6. És jön három új metódus:
+
+```csharp
 private async Task Spin()
 {
     _board.Shuffle();
@@ -808,7 +819,7 @@ Az `orders.json` nyolc rendelést tartalmaz. Az első:
 }
 ```
 
-Az `Order.cs`:
+Az [`Order.cs`](sock-laundry/Order.cs):
 
 ```csharp
 using System.Collections.Generic;
@@ -834,9 +845,9 @@ public record Order(
 }
 ```
 
-A beolvasó ugyanaz a `JsonFile.cs`, mint a Ködhágóban. Másold át onnan, egy betűt sem kell rajta változtatni.
+A beolvasó ugyanaz a [`JsonFile.cs`](sock-laundry/JsonFile.cs), mint a Ködhágóban. Másold át onnan, egy betűt sem kell rajta változtatni.
 
-A rendelés azt mondja meg, mit *kértek*, és nem változik. Hogy miből mennyi hiányzik még, azt a kosár tudja (`Basket.cs`):
+A rendelés azt mondja meg, mit *kértek*, és nem változik. Hogy miből mennyi hiányzik még, azt a kosár tudja ([`Basket.cs`](sock-laundry/Basket.cs)):
 
 ```csharp
 using System;
@@ -874,7 +885,7 @@ public class Basket(Order order)
 1. Új scene, a gyökere `HBoxContainer`, a neve `OrderRow`. Mentsd el: `order_row.tscn`. A **Theme Overrides > Constants > Separation** `8`.
 2. Alá egy `TextureRect`, a neve `Icon`: **Texture** `striped.svg`, **Custom Minimum Size** `48` és `48`, **Expand Mode** **Ignore Size**, **Stretch Mode** **Keep Aspect Centered**.
 3. És egy `Label`, a neve `CountLabel`, a **Text** `9`, a **Font Size** `30`.
-4. A scriptje (`OrderRow.cs`):
+4. A scriptje ([`OrderRow.cs`](sock-laundry/OrderRow.cs)):
 
 ```csharp
 using Godot;
@@ -919,7 +930,7 @@ A `SetUp` keresi meg a `Label` node-ot is, és nem a `_Ready`. A sort előbb be�
 
 A képeknél nem kell méretet beállítani, akkorák, amekkora a képfájl.
 
-A scriptje (`Counter.cs`):
+A scriptje ([`Counter.cs`](sock-laundry/Counter.cs)) a szokásos mezőkkel kezdődik:
 
 ```csharp
 using System.Collections.Generic;
@@ -948,42 +959,50 @@ public partial class Counter : Control
         _nextButton = GetNode<Button>("%NextButton");
         _nextButton.Pressed += () => EmitSignal(SignalName.NextPressed);
     }
+}
+```
 
-    /// <summary>Megmutatja, ki áll a pultnál, és mit mond. Ha nincs gombfelirat, a gomb eltűnik.</summary>
-    public void ShowCustomer(string image, string name, string speech, string buttonText = null)
+A megrendelő képe és szövege:
+
+```csharp
+/// <summary>Megmutatja, ki áll a pultnál, és mit mond. Ha nincs gombfelirat, a gomb eltűnik.</summary>
+public void ShowCustomer(string image, string name, string speech, string buttonText = null)
+{
+    _picture.Texture = GD.Load<Texture2D>($"res://images/{image}.svg");
+    _nameLabel.Text = name;
+    _speechLabel.Text = speech;
+    _nextButton.Text = buttonText;
+    _nextButton.Visible = buttonText is not null;
+}
+```
+
+A cédula minden rendelésnél újra készül, a számok pedig minden mosás után frissülnek:
+
+```csharp
+/// <summary>Új cédula: mintánként egy sor.</summary>
+public void AddOrderRows(IEnumerable<string> patterns)
+{
+    foreach (OrderRow row in _orderRows.Values)
     {
-        _picture.Texture = GD.Load<Texture2D>($"res://images/{image}.svg");
-        _nameLabel.Text = name;
-        _speechLabel.Text = speech;
-        _nextButton.Text = buttonText;
-        _nextButton.Visible = buttonText is not null;
+        row.QueueFree();
     }
 
-    /// <summary>Új cédula: mintánként egy sor.</summary>
-    public void AddOrderRows(IEnumerable<string> patterns)
+    _orderRows.Clear();
+
+    foreach (string pattern in patterns)
     {
-        foreach (OrderRow row in _orderRows.Values)
-        {
-            row.QueueFree();
-        }
-
-        _orderRows.Clear();
-
-        foreach (string pattern in patterns)
-        {
-            OrderRow row = _orderRowScene.Instantiate<OrderRow>();
-            row.SetUp(pattern);
-            _orderList.AddChild(row);
-            _orderRows[pattern] = row;
-        }
+        OrderRow row = _orderRowScene.Instantiate<OrderRow>();
+        row.SetUp(pattern);
+        _orderList.AddChild(row);
+        _orderRows[pattern] = row;
     }
+}
 
-    public void ShowMissing(IReadOnlyDictionary<string, int> missing)
+public void ShowMissing(IReadOnlyDictionary<string, int> missing)
+{
+    foreach ((string pattern, int count) in missing)
     {
-        foreach ((string pattern, int count) in missing)
-        {
-            _orderRows[pattern].ShowMissing(count);
-        }
+        _orderRows[pattern].ShowMissing(count);
     }
 }
 ```
@@ -1050,7 +1069,7 @@ public override void _Ready()
 }
 ```
 
-Egy rendelés eleje, és a vége:
+Egy rendelés eleje:
 
 ```csharp
 private async void StartOrder()
@@ -1068,7 +1087,22 @@ private async void StartOrder()
     await _drum.Fill(_board);
     EndTurn();
 }
+```
 
+A műszerfalat és a cédulát egyetlen metódus tartja frissen:
+
+```csharp
+private void ShowProgress()
+{
+    _timeLabel.Text = $"0:{_minutes:00}";
+    _spinButton.Disabled = _minutes <= SpinMinutes;
+    _counter.ShowMissing(_basket.Missing);
+}
+```
+
+Az `EndTurn` a folyamatábra alja, ez kerül a régi helyére:
+
+```csharp
 /// <summary>Kész a rendelés? Letelt az idő? Ha egyik sem, jöhet a következő csere.</summary>
 private void EndTurn()
 {
@@ -1089,7 +1123,14 @@ private void EndTurn()
         _hintTimer.Start();
     }
 }
+```
 
+- **Ha nem oldja fel az `_isBusy` értékét**, a dob süket marad, és csak a pult gombja működik.
+- **A sorrend számít.** Előbb nézzük, hogy tele van-e a kosár, és csak utána az időt. Aki az utolsó percben készül el, az elkészült.
+
+Végül a pult gombja:
+
+```csharp
 private void OnCounterNextPressed()
 {
     if (_orderIndex == Order.All.Length)
@@ -1113,18 +1154,9 @@ private void OnCounterNextPressed()
         StartOrder();
     }
 }
-
-private void ShowProgress()
-{
-    _timeLabel.Text = $"0:{_minutes:00}";
-    _spinButton.Disabled = _minutes <= SpinMinutes;
-    _counter.ShowMissing(_basket.Missing);
-}
 ```
 
-- **Az `EndTurn`** a folyamatábra alja. Ha nem oldja fel az `_isBusy` értékét, a dob süket marad, és csak a pult gombja működik.
-- **A sorrend számít.** Előbb nézzük, hogy tele van-e a kosár, és csak utána az időt. Aki az utolsó percben készül el, az elkészült.
-- **Az `OnCounterNextPressed`** háromféle gombot szolgál ki. Hogy melyiket, azt az állapotból tudja: ha tele a kosár, a következő jön, ha nem, akkor ugyanaz még egyszer, a zárás után pedig minden elölről.
+Háromféle gombot szolgál ki. Hogy melyiket, azt az állapotból tudja: ha tele a kosár, a következő jön, ha nem, akkor ugyanaz még egyszer, a zárás után pedig minden elölről.
 
 A mosás számolja a perceket és a zoknikat. Az `OnDrumDragged` metódusban, az `await Wash();` elé:
 
@@ -1132,27 +1164,15 @@ A mosás számolja a perceket és a zoknikat. Az `OnDrumDragged` metódusban, az
 _minutes--;
 ```
 
+A `Wash` ciklusának pedig ez az új eleje:
+
 ```csharp
-/// <summary>Kiveszi a kész sorokat, és újra megnézi, mert a leeső zoknikból is lehet sor.</summary>
-private async Task Wash()
+while (_board.FindLines() is { Count: > 0 } lines)
 {
-    while (_board.FindLines() is { Count: > 0 } lines)
-    {
-        List<Sock> removed = _board.Remove(lines);
-        _washedCount += removed.Count;
-        _basket.Add(removed);
-        ShowProgress();
-
-        await _drum.RemoveSocks(removed);
-        _board.Fall();
-        await _drum.MoveSocks();
-    }
-
-    if (_board.FindMoves().Count == 0)
-    {
-        await Spin();
-    }
-}
+    List<Sock> removed = _board.Remove(lines);
+    _washedCount += removed.Count;
+    _basket.Add(removed);
+    ShowProgress();
 ```
 
 És a centrifuga gombja:
@@ -1196,7 +1216,9 @@ A `Sock` új tulajdonsága:
 public bool HasBubble { get; set; }
 ```
 
-A `Board` két metódusa:
+Egy buborék elérhet egy másik buborékot, az egy harmadikat, és így tovább. Hogyan ne felejtsünk ki egyet sem? Az aknakeresőben a mező saját magát hívta meg a szomszédaira. Itt egy **sor** áll a pult előtt: a `Queue`. Aki bekerül, a végére áll, és mindig az első következik. Ha buborékos, a szomszédait is odaküldi a sor végére. Amikor nincs több várakozó, kész vagyunk.
+
+A `Board` `Remove` metódusát cseréld le:
 
 ```csharp
 /// <summary>Kiveszi a sorokat, és mindent, amit egy buborék elér. Megadja, mi került ki.</summary>
@@ -1249,18 +1271,21 @@ public List<Sock> Remove(List<Vector2I[]> lines)
 
     return removed;
 }
+```
 
+- **Ha valaki kétszer áll sorba**, másodszorra a helyén már `null` van, és a `continue` továbblép. Emiatt nem kergethetik egymást a buborékok a végtelenségig.
+- **A `bubbles`** azok listája, akik most kapnak buborékot: a háromnál hosszabb sorok közepe, ha ott még nincs. Ők is beállnak a sorba, de a `Contains` mindig átugorja őket. Akkor is a dobban maradnak, ha egy másik sor keresztezi őket, vagy ha eléri őket egy régebbi buborék. A legszebb húzásért járjon a legtöbb.
+
+A szomszédok, a sarkokkal együtt:
+
+```csharp
 private IEnumerable<Vector2I> GetNeighbors(Vector2I place)
 {
     return Places.Where(other => (other - place).LengthSquared() is 1 or 2);
 }
 ```
 
-Egy buborék elérhet egy másik buborékot, az egy harmadikat, és így tovább. Hogyan ne felejtsünk ki egyet sem? Az aknakeresőben a mező saját magát hívta meg a szomszédaira. Itt egy **sor** áll a pult előtt: a `Queue`. Aki bekerül, a végére áll, és mindig az első következik. Ha buborékos, a szomszédait is odaküldi a sor végére. Amikor nincs több várakozó, kész vagyunk.
-
-- **Ha valaki kétszer áll sorba**, másodszorra a helyén már `null` van, és a `continue` továbblép. Emiatt nem kergethetik egymást a buborékok a végtelenségig.
-- **A `bubbles`** azok listája, akik most kapnak buborékot: a háromnál hosszabb sorok közepe, ha ott még nincs. Ők is beállnak a sorba, de a `Contains` mindig átugorja őket. Akkor is a dobban maradnak, ha egy másik sor keresztezi őket, vagy ha eléri őket egy régebbi buborék. A legszebb húzásért járjon a legtöbb.
-- **A `LengthSquared() is 1 or 2`**: a négy oldalszomszéd távolságának négyzete 1, a négy sarokszomszédé 1 + 1 = 2. Négyzetgyököt vonni ehhez fölösleges.
+A négy oldalszomszéd távolságának négyzete 1, a négy sarokszomszédé 1 + 1 = 2. Négyzetgyököt vonni ehhez fölösleges.
 
 A képe:
 
@@ -1306,91 +1331,34 @@ public bool Needs(Sock sock)
 }
 ```
 
-Új scene, a gyökere egy sima `Node`, a neve `Balance`. Mentsd el: `balance.tscn`. A scriptje (`Balance.cs`):
+Új scene, a gyökere egy sima `Node`, a neve `Balance`. Mentsd el: `balance.tscn`. A scriptje nem a játék része, csak mér, ezért nem kell begépelned: másold át a mintaprojektből a [`Balance.cs`](sock-laundry/Balance.cs) fájlt, és tedd a node-ra. Kétszáz mosást játszik végig minden rendelésből, kép és várakozás nélkül, ugyanazzal a `Board` és `Basket` osztállyal, mint a játék. Ezért volt jó, hogy a szabályok semmit sem tudnak a képernyőről.
+
+A két robot csak abban különbözik, hogyan választ:
 
 ```csharp
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Godot;
-
-/// <summary>Két robot végigmossa az összes rendelést, és kiírja, hányszor készültek el időben.</summary>
-public partial class Balance : Node
+/// <summary>A kapkodó robot az első cserét választja, ami a szeme elé kerül.</summary>
+private Move PickAny(Board board, Basket basket)
 {
-    [Export] private int _washes = 200;
+    List<Move> moves = board.FindMoves();
+    return moves[_random.Next(moves.Count)];
+}
 
-    private Random _random;
+/// <summary>A figyelmes robot azt, amelyik a legtöbb hiányzó zoknit mossa ki.</summary>
+private Move PickBest(Board board, Basket basket)
+{
+    return board.FindMoves().MaxBy(move => CountNeeded(board, basket, move));
+}
 
-    public override void _Ready()
-    {
-        Order.Load();
-
-        foreach (Order order in Order.All)
-        {
-            double hasty = GetPercent(order, PickAny);
-            double careful = GetPercent(order, PickBest);
-            GD.Print($"{order.Customer}: kapkodó {hasty:F0}%, figyelmes {careful:F0}%");
-        }
-
-        GetTree().Quit();
-    }
-
-    private double GetPercent(Order order, Func<Board, Basket, Move> pick)
-    {
-        _random = new Random(1);
-        int successes = Enumerable.Range(0, _washes).Count(_ => Wash(order, pick));
-        return 100.0 * successes / _washes;
-    }
-
-    /// <summary>Egy teljes mosás. Igazat ad, ha a kosár időben megtelt.</summary>
-    private bool Wash(Order order, Func<Board, Basket, Move> pick)
-    {
-        Board board = new(Drum.BoardSize, order.Drum, _random);
-        Basket basket = new(order);
-
-        for (int minute = 0; minute < order.Minutes && !basket.IsFull; minute++)
-        {
-            board.Swap(pick(board, basket));
-
-            while (board.FindLines() is { Count: > 0 } lines)
-            {
-                basket.Add(board.Remove(lines));
-                board.Fall();
-            }
-
-            if (board.FindMoves().Count == 0)
-            {
-                board.Shuffle();
-            }
-        }
-
-        return basket.IsFull;
-    }
-
-    /// <summary>A kapkodó robot az első cserét választja, ami a szeme elé kerül.</summary>
-    private Move PickAny(Board board, Basket basket)
-    {
-        List<Move> moves = board.FindMoves();
-        return moves[_random.Next(moves.Count)];
-    }
-
-    /// <summary>A figyelmes robot azt, amelyik a legtöbb hiányzó zoknit mossa ki.</summary>
-    private Move PickBest(Board board, Basket basket)
-    {
-        return board.FindMoves().MaxBy(move => CountNeeded(board, basket, move));
-    }
-
-    private static int CountNeeded(Board board, Basket basket, Move move)
-    {
-        board.Swap(move);
-        int count = board.FindLines().Sum(line => line.Count(place => basket.Needs(board[place])));
-        board.Swap(move);
-        return count;
-    }
+private static int CountNeeded(Board board, Basket basket, Move move)
+{
+    board.Swap(move);
+    int count = board.FindLines().Sum(line => line.Count(place => basket.Needs(board[place])));
+    board.Swap(move);
+    return count;
 }
 ```
 
-A `GetPercent` második paramétere egy metódus: egy `Func`, amely egy dobot és egy kosarat kap, és egy cserét ad vissza. A `Wash` nem tudja, melyik robot játszik. Harmadik robothoz elég egy harmadik metódus.
+A figyelmes robot a játék saját kódjával próbál ki egy cserét: megcsinálja, megszámolja, mi esne ki, és visszacsinálja. A mosást végigjátszó `Wash` pedig egy metódust kap paraméterül, egy `Func` alakjában, és nem tudja, melyik robot játszik. Harmadik robothoz elég egy harmadik metódus.
 
 Futtasd **F6**-tal, és várj türelemmel. Ez nyolcszor kétszáz mosás, mindkét robottal, nagyjából tíz másodperc.
 
@@ -1449,37 +1417,27 @@ A láncreakció harmadik tagja izgalmasabb, mint az első. Szóljon is úgy. A `
 | **Mouse > Filter** | **Ignore** |
 | **Visibility > Modulate** | az átlátszósága (**A**) `0` |
 
-A `Game` osztályban a hangok mezői mellé `private Label _chainLabel;`, a `_Ready` metódusba `_chainLabel = GetNode<Label>("%ChainLabel");`. A mosás végleges alakja:
+A `Game` osztályban a hangok mezői mellé `private Label _chainLabel;`, a `_Ready` metódusba `_chainLabel = GetNode<Label>("%ChainLabel");`. A `Wash` számolja a láncszemeket, és minden mosásnál szól is, meg ír is:
 
 ```csharp
-/// <summary>Kiveszi a kész sorokat, és újra megnézi, mert a leeső zoknikból is lehet sor.</summary>
-private async Task Wash()
+int chain = 0;
+
+while (_board.FindLines() is { Count: > 0 } lines)
 {
-    int chain = 0;
+    chain++;
+    List<Sock> removed = _board.Remove(lines);
+    _washedCount += removed.Count;
+    _basket.Add(removed);
+    ShowProgress();
+    ShowChain(chain);
 
-    while (_board.FindLines() is { Count: > 0 } lines)
-    {
-        chain++;
-        List<Sock> removed = _board.Remove(lines);
-        _washedCount += removed.Count;
-        _basket.Add(removed);
-        ShowProgress();
-        ShowChain(chain);
+    _popSound.PitchScale = 1 + 0.15f * (chain - 1);
+    _popSound.Play();
+```
 
-        _popSound.PitchScale = 1 + 0.15f * (chain - 1);
-        _popSound.Play();
+A felirat bepattan, aztán elhalványul:
 
-        await _drum.RemoveSocks(removed);
-        _board.Fall();
-        await _drum.MoveSocks();
-    }
-
-    if (_board.FindMoves().Count == 0)
-    {
-        await Spin();
-    }
-}
-
+```csharp
 private void ShowChain(int chain)
 {
     if (chain < 2)
@@ -1519,7 +1477,7 @@ A `PitchScale` minden láncszemnél magasabb. Egyetlen hangfájlból így lesz e
 | **Initial Velocity > Velocity Min**, **Max** | `30` és `90` |
 | **Scale > Scale Amount Min**, **Max** | `0.25` és `0.8` |
 
-2. A scriptje (`Foam.cs`):
+2. A scriptje ([`Foam.cs`](sock-laundry/Foam.cs)):
 
 ```csharp
 using Godot;
@@ -1535,26 +1493,21 @@ public partial class Foam : CpuParticles2D
 }
 ```
 
-3. A `Drum` új mezője, és a `RemoveSocks` végleges alakja:
+3. A `Drum` új mezője, és a `RemoveSocks` ciklusa, amely minden zokni helyén habot is fakaszt:
 
 ```csharp
 [Export] private PackedScene _foamScene;
 ```
 
 ```csharp
-public async Task RemoveSocks(List<Sock> socks)
+foreach (Sock sock in socks)
 {
-    foreach (Sock sock in socks)
-    {
-        _views.Remove(sock, out SockView view);
-        view.Shrink();
+    _views.Remove(sock, out SockView view);
+    view.Shrink();
 
-        Foam foam = _foamScene.Instantiate<Foam>();
-        foam.Position = view.Position;
-        AddChild(foam);
-    }
-
-    await ToSignal(GetTree().CreateTimer(0.26), SceneTreeTimer.SignalName.Timeout);
+    Foam foam = _foamScene.Instantiate<Foam>();
+    foam.Position = view.Position;
+    AddChild(foam);
 }
 ```
 

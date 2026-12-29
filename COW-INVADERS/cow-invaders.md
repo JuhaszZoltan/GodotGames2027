@@ -48,7 +48,7 @@ A `Game` a karmester: ő ismer mindenkit, és ő teszi a pályára, ami játék 
 ## 6.2. Új projekt és beállítások
 
 1. **Project Name:** `CowInvaders`, **Renderer:** **Compatibility**.
-2. A mintaprojektből másold át az `images`, a `fonts` és a `sounds` mappát.
+2. A [mintaprojektből](cow-invaders) másold át az `images`, a `fonts` és a `sounds` mappát.
 3. **Project Settings > Display > Window**: az **Aspect** legyen **keep**.
 4. **Project Settings > Rendering > Textures**: a **Default Texture Filter** legyen **Nearest**.
 5. **Project Settings > Layer Names > 2D Physics**: az első három réteg neve `farm`, `invaders`, `straw`. A 6.7. pontban lesz rájuk szükség.
@@ -66,7 +66,7 @@ A 4. lépés a pixeles rajzok miatt kell. Ha a képet nagyítani kell, a Godot a
 1. Új scene, a gyökere `Area2D`, a neve `Tractor`. Mentsd el: `tractor.tscn`.
 2. Alá egy `Sprite2D`, a **Texture** a `tractor.svg`.
 3. És egy `CollisionShape2D`: **RectangleShape2D**, a **Size** `64` és `40`, a **Position** `0` és `8`.
-4. Csatolj hozzá scriptet (`Tractor.cs`):
+4. Csatolj hozzá scriptet ([`Tractor.cs`](cow-invaders/Tractor.cs)):
 
 ```csharp
 using Godot;
@@ -100,7 +100,7 @@ A Pong ütője `CharacterBody2D` volt, mert a labdának le kellett pattannia ró
 2. Alá egy `Sprite2D`, a **Texture** a `corn.svg`.
 3. Egy `CollisionShape2D`: **RectangleShape2D**, a **Size** `12` és `28`.
 4. Egy `VisibleOnScreenNotifier2D`, a **Rect** mezőiben `x: -6`, `y: -14`, `w: 12`, `h: 28`.
-5. Csatolj a `Corn` node-hoz scriptet, de a neve ne `Corn.cs` legyen, hanem `Shot.cs`:
+5. Csatolj a `Corn` node-hoz scriptet, de a neve ne `Corn.cs` legyen, hanem [`Shot.cs`](cow-invaders/Shot.cs):
 
 ```csharp
 using Godot;
@@ -189,7 +189,7 @@ A `tractor.tscn` scene-ben:
 1. A `Tractor` alá kerüljön egy `Marker2D`, a neve `Muzzle`, a **Position** `0` és `-40`. Ez a cső vége.
 2. Fordíts egyet, és húzd a `corn.tscn` fájlt a **Corn Scene** mezőre.
 
-A `game.tscn` scene-ben a `Tractor` fölé tegyél egy `Node2D` node-ot, a neve `Shots`. Aztán csatolj scriptet a `Game` node-hoz (`Game.cs`):
+A `game.tscn` scene-ben a `Tractor` fölé tegyél egy `Node2D` node-ot, a neve `Shots`. Aztán csatolj scriptet a `Game` node-hoz ([`Game.cs`](cow-invaders/Game.cs)):
 
 ```csharp
 using Godot;
@@ -225,7 +225,7 @@ Futtasd, és lőj! Hiába nyomkodod gyorsan a **Szóközt**, két kukoricánál 
 
 ### Fajták
 
-Három fajta van, és csak adatokban különböznek: két képkocka és egy pontszám. Ez pont olyan feladat, mint a Snake skinjei. Hozz létre egy osztályt `InvaderKind.cs` néven:
+Három fajta van, és csak adatokban különböznek: két képkocka és egy pontszám. Ez pont olyan feladat, mint a Snake skinjei. Hozz létre egy osztályt [`InvaderKind.cs`](cow-invaders/InvaderKind.cs) néven:
 
 ```csharp
 using Godot;
@@ -243,9 +243,9 @@ Fordíts, készíts egy `kinds` mappát, és abban három erőforrást (**Create
 
 | Fájl | **Frames** | **Points** |
 |---|---|---|
-| `saucer.tres` | `saucer-1.svg`, `saucer-2.svg` | `10` |
-| `catcher.tres` | `catcher-1.svg`, `catcher-2.svg` | `20` |
-| `milker.tres` | `milker-1.svg`, `milker-2.svg` | `30` |
+| [`saucer.tres`](cow-invaders/kinds/saucer.tres) | `saucer-1.svg`, `saucer-2.svg` | `10` |
+| [`catcher.tres`](cow-invaders/kinds/catcher.tres) | `catcher-1.svg`, `catcher-2.svg` | `20` |
+| [`milker.tres`](cow-invaders/kinds/milker.tres) | `milker-1.svg`, `milker-2.svg` | `30` |
 
 ### Egy űrlény
 
@@ -253,7 +253,7 @@ Fordíts, készíts egy `kinds` mappát, és abban három erőforrást (**Create
 2. Alá egy `Sprite2D`. A **Texture** `saucer-1.svg`, de ez csak azért kell, hogy a szerkesztőben is láss valamit.
 3. Egy `CollisionShape2D`: **RectangleShape2D**, a **Size** `44` és `32`.
 4. Az `Invader` node kerüljön az `invaders` csoportba.
-5. Csatolj hozzá scriptet (`Invader.cs`):
+5. Csatolj hozzá scriptet ([`Invader.cs`](cow-invaders/Invader.cs)):
 
 ```csharp
 using Godot;
@@ -278,7 +278,7 @@ A `Kind` nem `[Export]`, mert nem az Inspectorban adjuk meg, hanem kódból. A `
 
 ### A raj
 
-A `game.tscn` scene-ben a `Shots` fölé tegyél egy `Node2D` node-ot, a neve `Fleet`, a **Position** `96` és `132`. A scriptje (`Fleet.cs`):
+A `game.tscn` scene-ben a `Shots` fölé tegyél egy `Node2D` node-ot, a neve `Fleet`, a **Position** `96` és `132`. A scriptje ([`Fleet.cs`](cow-invaders/Fleet.cs)):
 
 ```csharp
 using Godot;
@@ -382,7 +382,7 @@ private Timer _stepTimer;
 private int _direction = 1;
 ```
 
-A metódusok:
+A `_Ready` megkeresi az időzítőt, és feliratkozik rá: minden jelzésére lép egyet a raj.
 
 ```csharp
 public override void _Ready()
@@ -393,21 +393,17 @@ public override void _Ready()
 
     Arrive();
 }
+```
 
-/// <summary>Új raj érkezik.</summary>
-public void Arrive()
-{
-    for (int row = 0; row < _rows.Length; row++)
-    {
-        for (int column = 0; column < Columns; column++)
-        {
-            AddInvader(_rows[row], new Vector2(column, row) * Spacing);
-        }
-    }
+Az óra akkor indul, amikor már mindenki a helyén van. Az `Arrive` végére:
 
-    _stepTimer.Start();
-}
+```csharp
+_stepTimer.Start();
+```
 
+Egy lépés: ha a raj elérte a szélét, lejjebb megy, és visszafordul, különben oldalaz egyet. A `_direction` értéke `1` vagy `-1`, forduláskor elég az előjelét megváltoztatni.
+
+```csharp
 private void Step()
 {
     List<Invader> invaders = GetInvaders();
@@ -424,7 +420,13 @@ private void Step()
 
     GetTree().CallGroup("invaders", Invader.MethodName.NextFrame);
 }
+```
 
+A **`CallGroup`** a csoport minden tagján meghívja ugyanazt a metódust. Egy sor, ötven űrlény, és mindegyik képet vált.
+
+A `Step` két kérdést tesz fel, mindkettőnek jut egy metódus: a szélen vagyunk-e már, és kik vannak még meg?
+
+```csharp
 private bool IsAtEdge(List<Invader> invaders)
 {
     return _direction > 0
@@ -438,9 +440,7 @@ private List<Invader> GetInvaders()
 }
 ```
 
-- **A `CallGroup`** a csoport minden tagján meghívja ugyanazt a metódust. Egy sor, ötven űrlény, és mindegyik képet vált.
 - **Az `IsAtEdge`** a legszélső űrlényt nézi. Jobbra menet a legnagyobb `X` számít, balra menet a legkisebb. Ha a jobb szélső oszlop elfogy, a raj magától messzebbre jut, mielőtt fordulna. Ez a Space Invaders egyik legrégebbi trükkje: érdemes a szélső oszlopokkal kezdeni.
-- **A `_direction`** értéke `1` vagy `-1`. Forduláskor elég az előjelét megváltoztatni.
 - **A `GetInvaders`** listát készít a csoportból. A Godot `Node` típusú elemeket ad, a `Cast` alakítja őket `Invader` típusúvá, a `[.. ]` pedig listába rakja az egészet.
 
 Futtasd. A raj oldalaz, a szélén lejjebb lép, és visszafordul. A kukorica egyelőre átrepül rajtuk.
@@ -470,7 +470,7 @@ A nyíl azt mutatja, ki kire figyel. A kukorica figyel az űrlényekre és a sza
 
 ### Akit el lehet találni
 
-A lövedék most már csak azzal találkozik, akivel szabad. De mit csináljon vele? Az űrlény kipukkad, a szalma eltűnik, a traktor egy tehenet veszít. A lövedéknek ezt nem kell tudnia, elég annyi, hogy a másikat el lehet találni. Erre való az interface. Új fájl, `IHittable.cs`:
+A lövedék most már csak azzal találkozik, akivel szabad. De mit csináljon vele? Az űrlény kipukkad, a szalma eltűnik, a traktor egy tehenet veszít. A lövedéknek ezt nem kell tudnia, elég annyi, hogy a másikat el lehet találni. Erre való az interface. Új fájl, [`IHittable.cs`](cow-invaders/IHittable.cs):
 
 ```csharp
 /// <summary>Amit el lehet találni. A lövedéknek ennyit elég tudnia róla.</summary>
@@ -647,7 +647,7 @@ A `Fleet.cs` két új beállítása:
 [Export] private float _fastestStep = 0.08f;
 ```
 
-Egy új metódus, és ketten hívják:
+Egy új metódus számolja ki, milyen gyakran lépjen a raj:
 
 ```csharp
 private void UpdateStepTime()
@@ -655,22 +655,22 @@ private void UpdateStepTime()
     float remaining = (float)GetInvaders().Count / (_rows.Length * Columns);
     _stepTimer.WaitTime = Mathf.Lerp(_fastestStep, _slowestStep, remaining);
 }
+```
 
-/// <summary>Új raj érkezik.</summary>
-public void Arrive()
-{
-    for (int row = 0; row < _rows.Length; row++)
-    {
-        for (int column = 0; column < Columns; column++)
-        {
-            AddInvader(_rows[row], new Vector2(column, row) * Spacing);
-        }
-    }
+A `Mathf.Lerp` két érték között ad vissza egy arányos közbülsőt. `1`-nél a másodikat kapod, `0`-nál az elsőt, `0.5`-nél pont a felezőpontot.
 
-    UpdateStepTime();
-    _stepTimer.Start();
-}
+![A lépések közötti idő](img/speed.svg)
 
+Ketten hívják. Az `Arrive` végén, az óra indítása előtt, hogy az új raj megint lassan kezdjen:
+
+```csharp
+UpdateStepTime();
+_stepTimer.Start();
+```
+
+És minden találat után, ha maradt még űrlény:
+
+```csharp
 private void OnInvaderShotDown(int points, Vector2 position)
 {
     EmitSignal(SignalName.InvaderShotDown, points, position);
@@ -685,10 +685,6 @@ private void OnInvaderShotDown(int points, Vector2 position)
     }
 }
 ```
-
-A `Mathf.Lerp` két érték között ad vissza egy arányos közbülsőt. `1`-nél a másodikat kapod, `0`-nál az elsőt, `0.5`-nél pont a felezőpontot.
-
-![A lépések közötti idő](img/speed.svg)
 
 Az első találatnál alig érezni a különbséget. Az utolsó űrlény viszont már másodpercenként több mint tízszer lép, és neked ezt az egyet kell eltalálnod.
 
@@ -724,34 +720,22 @@ A `Fleet` alá még egy `Timer`: a neve `FireTimer`, a **Wait Time** `0.9`. A `F
 private Timer _fireTimer;
 ```
 
+A `_Ready` metódusba, a többi `GetNode` és a másik feliratkozás mellé:
+
 ```csharp
-public override void _Ready()
-{
-    _stepTimer = GetNode<Timer>("StepTimer");
-    _fireTimer = GetNode<Timer>("FireTimer");
+_fireTimer = GetNode<Timer>("FireTimer");
+_fireTimer.Timeout += Fire;
+```
 
-    _stepTimer.Timeout += Step;
-    _fireTimer.Timeout += Fire;
+Az `Arrive` végére:
 
-    Arrive();
-}
+```csharp
+_fireTimer.Start();
+```
 
-/// <summary>Új raj érkezik.</summary>
-public void Arrive()
-{
-    for (int row = 0; row < _rows.Length; row++)
-    {
-        for (int column = 0; column < Columns; column++)
-        {
-            AddInvader(_rows[row], new Vector2(column, row) * Spacing);
-        }
-    }
+A `Halt` ezt is megállítja, a lövés pedig új metódus:
 
-    UpdateStepTime();
-    _stepTimer.Start();
-    _fireTimer.Start();
-}
-
+```csharp
 /// <summary>A raj megáll, és nem lő többet.</summary>
 public void Halt()
 {
@@ -831,7 +815,7 @@ Az eredetiben az életeket kis ágyúk mutatták a képernyő alján. Nálunk ot
 1. Új scene, a gyökere **2D Scene**, a neve `Cow`. Mentsd el: `cow.tscn`. Kerüljön a `cows` csoportba.
 2. Alá egy `Polygon2D`, a neve `Light`. A **Polygon** négy pontja: `(-16, -640)`, `(16, -640)`, `(48, 24)`, `(-48, 24)`. A **Color** `6fe07a`, az átlátszósága (**A**) `89`. A szem ikonnal rejtsd el.
 3. Alá egy `Sprite2D`, a **Texture** a `cow.svg`.
-4. Csatolj a `Cow` node-hoz scriptet (`Cow.cs`):
+4. Csatolj a `Cow` node-hoz scriptet ([`Cow.cs`](cow-invaders/Cow.cs)):
 
 ```csharp
 using Godot;
@@ -902,7 +886,7 @@ A bála fala darabonként kopik: ahová lövés csapódik, ott lyuk marad. Ezér
 2. Alá egy `Sprite2D`, a **Texture** a `straw.svg`.
 3. Egy `CollisionShape2D`: **RectangleShape2D**, a **Size** `16` és `16`.
 4. **Collision:** a **Layer** 3 (`straw`), a **Mask** 2 (`invaders`).
-5. A scriptje (`Straw.cs`):
+5. A scriptje ([`Straw.cs`](cow-invaders/Straw.cs)):
 
 ```csharp
 using Godot;
@@ -927,7 +911,7 @@ A `TakeHit` a lövések miatt kell. Az `AreaEntered` akkor szólal meg, ha egy �
 A bála összerakása:
 
 1. Új scene, a gyökere **2D Scene**, a neve `Bale`. Mentsd el: `bale.tscn`.
-2. A scriptje (`Bale.cs`):
+2. A scriptje ([`Bale.cs`](cow-invaders/Bale.cs)):
 
 ```csharp
 using Godot;
@@ -1017,19 +1001,15 @@ private const int MaxNightDrops = 4;
 private Vector2 _home;
 ```
 
-A metódusok:
+A `_Ready` végén az `Arrive()` hívása helyett megjegyezzük a kiinduló helyet:
 
 ```csharp
-public override void _Ready()
-{
-    _stepTimer = GetNode<Timer>("StepTimer");
-    _fireTimer = GetNode<Timer>("FireTimer");
+_home = Position;
+```
 
-    _stepTimer.Timeout += Step;
-    _fireTimer.Timeout += Fire;
-    _home = Position;
-}
+Az `Arrive` megkapja az éjszaka sorszámát, és két dolgot nehezít vele:
 
+```csharp
 /// <summary>Új raj érkezik. Minden éjszaka egy lépéssel lejjebbről indul, legfeljebb néggyel.</summary>
 public void Arrive(int night)
 {
@@ -1050,29 +1030,22 @@ public void Arrive(int night)
     _stepTimer.Start();
     _fireTimer.Start();
 }
+```
 
-private void Step()
+A raj egyre lejjebbről indul, a negyedik lépés után viszont már nem, különben a tizedik éjszakán rögtön a réten kezdenének. A lövések pedig mindig egy tizeddel sűrűbbek: `0.9`, `0.81`, `0.729` másodperc, és így tovább. A `Pow(0.9f, night - 1)` a `0.9` hatványa.
+
+Egy éjszakának kétféleképp lehet vége, és mindkettőt a raj veszi észre. Leszálltak: ez a feltétel a `Step` végére kerül.
+
+```csharp
+if (invaders.Max(invader => invader.GlobalPosition.Y) > GroundY)
 {
-    List<Invader> invaders = GetInvaders();
-
-    if (IsAtEdge(invaders))
-    {
-        Position += Drop;
-        _direction = -_direction;
-    }
-    else
-    {
-        Position += SideStep * _direction;
-    }
-
-    GetTree().CallGroup("invaders", Invader.MethodName.NextFrame);
-
-    if (invaders.Max(invader => invader.GlobalPosition.Y) > GroundY)
-    {
-        EmitSignal(SignalName.Landed);
-    }
+    EmitSignal(SignalName.Landed);
 }
+```
 
+Vagy elfogytak:
+
+```csharp
 private void OnInvaderShotDown(int points, Vector2 position)
 {
     EmitSignal(SignalName.InvaderShotDown, points, position);
@@ -1088,8 +1061,6 @@ private void OnInvaderShotDown(int points, Vector2 position)
     }
 }
 ```
-
-A `_Ready` végéről eltűnt az `Arrive()` hívása, helyette megjegyezzük a kiinduló helyet. Két dolog nehezedik: a raj egyre lejjebbről indul, a negyedik lépés után viszont már nem, különben a tizedik éjszakán rögtön a réten kezdenének. A lövések pedig mindig egy tizeddel sűrűbbek: `0.9`, `0.81`, `0.729` másodperc, és így tovább. A `Pow(0.9f, night - 1)` a `0.9` hatványa.
 
 ### A játék menete
 
@@ -1124,7 +1095,7 @@ private int _score;
 private int _night;
 ```
 
-A metódusok közül az `OnFired` és a `Pop` marad a régi, a többi új vagy változik:
+Az `OnFired` és a `Pop` marad a régi, a többi metódus új vagy változik. A `_Ready` megkeresi a feliratokat, és feliratkozik a raj új jelzéseire is:
 
 ```csharp
 public override void _Ready()
@@ -1147,7 +1118,11 @@ public override void _Ready()
 
     _tractor.SetPhysicsProcess(false);
 }
+```
 
+A `SetPhysicsProcess(false)` leállítja a traktort. Enélkül már az üzenet mögött is lőhetne, és elpazarolná a szalmát. Az Enter indítja el:
+
+```csharp
 public override void _UnhandledInput(InputEvent @event)
 {
     if (!@event.IsActionPressed("start"))
@@ -1166,7 +1141,11 @@ public override void _UnhandledInput(InputEvent @event)
         GetTree().ReloadCurrentScene();
     }
 }
+```
 
+**Az éjszaka eleje.** Kiírjuk, hányadik éjszaka jön, várunk két másodpercet, aztán jöhet a raj. Az `await` miatt ezt sorban, egy metódusban lehet leírni. A `CreateTimer` egyszer használatos óra, node sem kell hozzá.
+
+```csharp
 private async void StartNextNight()
 {
     _night++;
@@ -1176,7 +1155,11 @@ private async void StartNextNight()
     _messagePanel.Hide();
     _fleet.Arrive(_night);
 }
+```
 
+**Az éjszaka közben.** A lelőtt űrlény pontot ér, a találat pedig egy tehénbe kerül. Az `OnTractorHit` elején már nem kell megnézni, van-e még tehén: ha elfogytak, a játék véget ért, és többé nem jön találat.
+
+```csharp
 private void OnInvaderShotDown(int points, Vector2 position)
 {
     AddScore(points);
@@ -1193,7 +1176,11 @@ private void OnTractorHit()
         EndGame("Elvitték az összes tehenet.");
     }
 }
+```
 
+**Az éjszaka vége.** Vagy elfogytak az űrlények, vagy leszálltak:
+
+```csharp
 private void OnFleetCleared()
 {
     GetTree().CallGroup("beams", Node.MethodName.QueueFree);
@@ -1204,7 +1191,13 @@ private void OnFleetLanded()
 {
     EndGame("Leszálltak a réten.");
 }
+```
 
+A `CallGroup` a beépített metódusokat is tudja hívni, itt a `QueueFree`-t. A nevét most a `Node.MethodName` adja.
+
+**A játék vége.** Az `EndGame` a levegőben lévő lövéseket is törli. Különben egy eltévedt kukorica a játék vége után is lelőhetné az utolsó űrlényt, és elindulna a következő éjszaka.
+
+```csharp
 private void EndGame(string reason)
 {
     _state = GameState.GameOver;
@@ -1216,7 +1209,11 @@ private void EndGame(string reason)
     _bestScore = Mathf.Max(_bestScore, _score);
     ShowMessage("Vége", $"{reason}\n{_score} pont, rekord: {_bestScore}\n\nEnter: új játék");
 }
+```
 
+Végül a két rövid segítő:
+
+```csharp
 private void AddScore(int points)
 {
     _score += points;
@@ -1231,12 +1228,7 @@ private void ShowMessage(string title, string text)
 }
 ```
 
-- **A `SetPhysicsProcess(false)`** a `_Ready` végén leállítja a traktort. Enélkül már az üzenet mögött is lőhetne, és elpazarolná a szalmát. Az Enter indítja el.
-- **A `StartNextNight`** kiírja, hányadik éjszaka jön, vár két másodpercet, aztán hívja a rajt. Az `await` miatt ezt sorban, egy metódusban lehet leírni. A `CreateTimer` egyszer használatos óra, node sem kell hozzá.
-- **Az `OnTractorHit`** elején már nem kell megnézni, van-e még tehén. Ha elfogytak, a játék véget ért, és többé nem jön találat.
-- **Az `EndGame`** a levegőben lévő lövéseket is törli. Különben egy eltévedt kukorica a játék vége után is lelőhetné az utolsó űrlényt, és elindulna a következő éjszaka.
-- **A `CallGroup`** a beépített metódusokat is tudja hívni, itt a `QueueFree`-t. A nevét most a `Node.MethodName` adja.
-- **A tehenek és a szalma** éjszakáról éjszakára annyi marad, amennyi volt. Az új játék tiszta lappal indul, mert a `ReloadCurrentScene` az egész scene-t újratölti.
+A tehenek és a szalma éjszakáról éjszakára annyi marad, amennyi volt. Az új játék viszont tiszta lappal indul, mert a `ReloadCurrentScene` az egész scene-t újratölti.
 
 Futtasd. Meddig jutsz?
 
@@ -1249,7 +1241,7 @@ Három tehén három hiba. Kell valami, amivel egy rossz éjszakát helyre lehet
 1. Új scene, a gyökere `Area2D`, a neve `MotherShip`. Mentsd el: `mother_ship.tscn`.
 2. Alá egy `Sprite2D` (`mother-ship.svg`), egy `CollisionShape2D` (**RectangleShape2D**, `104` és `40`) és egy `VisibleOnScreenNotifier2D` (**Rect**: `-56`, `-24`, `112`, `48`).
 3. **Collision:** a **Layer** 2 (`invaders`), a **Mask** üres.
-4. A scriptje (`MotherShip.cs`):
+4. A scriptje ([`MotherShip.cs`](cow-invaders/MotherShip.cs)):
 
 ```csharp
 using Godot;
@@ -1346,20 +1338,21 @@ _motherShipStart = GetNode<Marker2D>("MotherShipStart");
 _motherShipTimer.Timeout += OnMotherShipTimerTimeout;
 ```
 
-Az óra indul az éjszakával, megáll a játékkal, és két új metódus dolgozik neki:
+Az óra az éjszakával indul, ez a sor a `StartNextNight` végére kerül:
 
 ```csharp
-private async void StartNextNight()
-{
-    _night++;
-    _nightLabel.Text = $"{_night}. éjszaka";
-    ShowMessage($"{_night}. éjszaka", "Jönnek!");
-    await ToSignal(GetTree().CreateTimer(_nightTitleTime), SceneTreeTimer.SignalName.Timeout);
-    _messagePanel.Hide();
-    _fleet.Arrive(_night);
-    _motherShipTimer.Start();
-}
+_motherShipTimer.Start();
+```
 
+A játékkal pedig megáll. Az `EndGame` metódusba, a `_fleet.Halt();` alá:
+
+```csharp
+_motherShipTimer.Stop();
+```
+
+És két új metódus. Az egyik elindítja a hajót, a másik visszahoz egy tehenet, ha eltaláltad:
+
+```csharp
 private void OnMotherShipTimerTimeout()
 {
     if (GetTree().GetNodeCountInGroup("abducted_cows") == 0)
@@ -1382,19 +1375,6 @@ private void OnMotherShipShotDown(int points, Vector2 position)
     {
         cow.Return();
     }
-}
-
-private void EndGame(string reason)
-{
-    _state = GameState.GameOver;
-    _fleet.Halt();
-    _motherShipTimer.Stop();
-    _tractor.SetPhysicsProcess(false);
-    GetTree().CallGroup("beams", Node.MethodName.QueueFree);
-    GetTree().CallGroup("corn", Node.MethodName.QueueFree);
-
-    _bestScore = Mathf.Max(_bestScore, _score);
-    ShowMessage("Vége", $"{reason}\n{_score} pont, rekord: {_bestScore}\n\nEnter: új játék");
 }
 ```
 

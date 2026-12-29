@@ -56,7 +56,7 @@ A szaggatott vonal alatt nincs egyetlen node sem, és onnan felfelé egyetlen ny
 ## 13.2. Új projekt és beállítások
 
 1. **Project Name:** `RestInPeace`, **Renderer:** **Compatibility**.
-2. A mintaprojektből másold át az `images`, a `cards`, a `fonts` és a `sounds` mappát, a `cemetery_theme.tres` fájlt, meg a három `.json` fájlt.
+2. A [mintaprojektből](rest-in-peace) másold át az `images`, a `cards`, a `fonts` és a `sounds` mappát, a [`cemetery_theme.tres`](rest-in-peace/cemetery_theme.tres) fájlt, meg a három `.json` fájlt.
 3. **Project Settings > Display > Window**: a **Stretch > Mode** **canvas_items**.
 4. **GUI > Theme**: a **Custom** mezőbe a `cemetery_theme.tres`.
 5. Új scene, a gyökere **User Interface**, a neve `Game`. Mentsd el: `game.tscn`. Ez a főscene.
@@ -72,7 +72,7 @@ Kezdjük azzal, ami minden csatában ott lesz: két alak egymással szemben, min
 
 ### Állapotok
 
-`Status.cs`:
+[`Status.cs`](rest-in-peace/Status.cs):
 
 ```csharp
 using System.Text.Json.Serialization;
@@ -102,7 +102,7 @@ A felső attribútum miatt a `.json` fájlokba a nevük kerülhet: `"Yawning"`, 
 
 ### Aki csatázik
 
-Az őrnek a bátorsága fogy, a halottnak az ébersége. A képernyőn más ikon, a szabályokban ugyanaz. Ezért egy osztály elég. `Fighter.cs`:
+Az őrnek a bátorsága fogy, a halottnak az ébersége. A képernyőn más ikon, a szabályokban ugyanaz. Ezért egy osztály elég. A [`Fighter.cs`](rest-in-peace/Fighter.cs) eleje:
 
 ```csharp
 using System;
@@ -129,56 +129,66 @@ public class Fighter(int stamina, int maxStamina)
     {
         Cover += amount;
     }
-
-    /// <summary>Mennyi fogyna a másikból, ha most ekkora hatás érné.</summary>
-    public int GetDrain(int amount, Fighter target)
-    {
-        double drain = amount + this[Status.Confident];
-
-        if (this[Status.Confused] > 0)
-        {
-            drain *= 0.75;
-        }
-
-        if (target[Status.Yawning] > 0)
-        {
-            drain *= 1.5;
-        }
-
-        return (int)drain;
-    }
-
-    public void Lose(int amount)
-    {
-        int covered = Math.Min(Cover, amount);
-        Cover -= covered;
-        Stamina = Math.Max(0, Stamina - (amount - covered));
-    }
-
-    public void StartTurn()
-    {
-        Cover = this[Status.Cozy];
-        Stamina = Math.Max(0, Stamina - this[Status.Lullaby]);
-        Add(Status.Lullaby, -1);
-    }
-
-    public void EndTurn()
-    {
-        Add(Status.Yawning, -1);
-        Add(Status.Confused, -1);
-    }
 }
 ```
+
+Az indexelő (`this[Status status]`) miatt a `Fighter` úgy olvasható, mint egy szótár: `target[Status.Yawning]`. Ami nincs benne, az 0, és ehhez senkinek sem kell megkérdeznie, benne van-e.
 
 A számolás sorrendje:
 
 ![Mennyi fogy?](img/drain.svg)
 
-- **Az indexelő** (`this[Status status]`) miatt a `Fighter` úgy olvasható, mint egy szótár: `target[Status.Yawning]`. Ami nincs benne, az 0, és ehhez senkinek sem kell megkérdeznie, benne van-e.
-- **A `GetDrain`** csak kiszámol, a `Lose` csak elvesz. Külön vannak, mert a számot a kártyára is ki kell írni, mielőtt bárki kijátszaná.
-- **A takaró a kör elején lekerül**, és nem a végén. Amit a te körödben magadra húzol, az az ellenfél körében még rajtad van.
+Ugyanez kódban:
 
-Az állapotoknak neve, magyarázata és képe is van. `StatusText.cs`:
+```csharp
+/// <summary>Mennyi fogyna a másikból, ha most ekkora hatás érné.</summary>
+public int GetDrain(int amount, Fighter target)
+{
+    double drain = amount + this[Status.Confident];
+
+    if (this[Status.Confused] > 0)
+    {
+        drain *= 0.75;
+    }
+
+    if (target[Status.Yawning] > 0)
+    {
+        drain *= 1.5;
+    }
+
+    return (int)drain;
+}
+
+public void Lose(int amount)
+{
+    int covered = Math.Min(Cover, amount);
+    Cover -= covered;
+    Stamina = Math.Max(0, Stamina - (amount - covered));
+}
+```
+
+A `GetDrain` csak kiszámol, a `Lose` csak elvesz. Külön vannak, mert a számot a kártyára is ki kell írni, mielőtt bárki kijátszaná.
+
+Végül ami a kör elején és a végén magától történik:
+
+```csharp
+public void StartTurn()
+{
+    Cover = this[Status.Cozy];
+    Stamina = Math.Max(0, Stamina - this[Status.Lullaby]);
+    Add(Status.Lullaby, -1);
+}
+
+public void EndTurn()
+{
+    Add(Status.Yawning, -1);
+    Add(Status.Confused, -1);
+}
+```
+
+A takaró a kör **elején** kerül le, és nem a végén. Amit a te körödben magadra húzol, az az ellenfél körében még rajtad van.
+
+Az állapotoknak neve, magyarázata és képe is van. [`StatusText.cs`](rest-in-peace/StatusText.cs):
 
 ```csharp
 /// <summary>Az állapotok neve, képe és magyarázata.</summary>
@@ -226,7 +236,7 @@ A `this Status status` paramétertől a metódus úgy hívható, mintha az `enum
 | `Icon` | `TextureRect` | `cover.svg`, **Custom Minimum Size** `36` és `36`, **Expand Mode** **Ignore Size**, **Stretch Mode** **Keep Aspect Centered**, **Mouse > Filter** **Ignore** |
 | `Label` | `Label` | **Text** `5`, **Font Size** `24` |
 
-A scriptje (`Badge.cs`):
+A scriptje ([`Badge.cs`](rest-in-peace/Badge.cs)):
 
 ```csharp
 using Godot;
@@ -245,7 +255,7 @@ public partial class Badge : HBoxContainer
 
 A **`TooltipText`** a buborék, amely akkor jelenik meg, ha az egér megáll valami fölött. Minden `Control` tudja, külön node nem kell hozzá. Egy pakliépítősben ez nem dísz: senki sem jegyzi meg elsőre, mit jelent a kérdőjel.
 
-Több jelvény egymás mellett: új scene, a gyökere `HBoxContainer`, a neve `BadgeRow`, a **Separation** `12`. Mentsd el: `badge_row.tscn`. A scriptje (`BadgeRow.cs`):
+Több jelvény egymás mellett: új scene, a gyökere `HBoxContainer`, a neve `BadgeRow`, a **Separation** `12`. Mentsd el: `badge_row.tscn`. A scriptje ([`BadgeRow.cs`](rest-in-peace/BadgeRow.cs)):
 
 ```csharp
 using Godot;
@@ -288,7 +298,7 @@ Fordíts, és húzd a `badge.tscn` fájlt a **Badge Scene** mezőbe.
 | `StatusRow` | `badge_row.tscn` | `40`, `328` | `200`, `36` | |
 | `LossLabel` | `Label` | `80`, `90` | `100`, `60` | `TitleLabel`, **Text** `–6`, **Font Size** `48`, **Font Color** `ff6b66`, **Font Outline Color** `171a2e`, **Outline Size** `10`, mindkét **Alignment** **Center**, **Visibility > Modulate** átlátszó (`ffffff00`) |
 
-A scriptje (`FighterView.cs`):
+A scriptje ([`FighterView.cs`](rest-in-peace/FighterView.cs)) hosszú, mert sok a gyerek:
 
 ```csharp
 using System;
@@ -319,60 +329,67 @@ public partial class FighterView : Control
         _pictureHome = _picture.Position;
         GetNode<TextureRect>("StaminaIcon").Texture = _staminaIcon;
     }
+}
+```
 
-    /// <summary>Új csata: új arc, és ami az előzőből maradt, eltűnik.</summary>
-    public void Introduce(Fighter fighter, string picture)
+Az `Introduce` egy új csata elején hívódik, a `Show` minden változás után:
+
+```csharp
+/// <summary>Új csata: új arc, és ami az előzőből maradt, eltűnik.</summary>
+public void Introduce(Fighter fighter, string picture)
+{
+    _picture.Texture = GD.Load<Texture2D>($"res://images/{picture}.svg");
+    _picture.Position = _pictureHome;
+    _picture.Modulate = Colors.White;
+    _shownStamina = fighter.Stamina;
+    Show(fighter);
+}
+
+public void Show(Fighter fighter)
+{
+    if (fighter.Stamina < _shownStamina)
     {
-        _picture.Texture = GD.Load<Texture2D>($"res://images/{picture}.svg");
-        _picture.Position = _pictureHome;
-        _picture.Modulate = Colors.White;
-        _shownStamina = fighter.Stamina;
-        Show(fighter);
+        ShowLoss(_shownStamina - fighter.Stamina);
     }
 
-    public void Show(Fighter fighter)
+    _shownStamina = fighter.Stamina;
+    _staminaBar.MaxValue = fighter.MaxStamina;
+    _staminaBar.Value = fighter.Stamina;
+    _staminaLabel.Text = $"{fighter.Stamina} / {fighter.MaxStamina}";
+
+    _cover.Visible = fighter.Cover > 0;
+    _cover.Show("cover", $"{fighter.Cover}", "Ennyit felfog. A köre elején lekerül.");
+
+    _statusRow.Clear();
+
+    foreach (Status status in Enum.GetValues<Status>())
     {
-        if (fighter.Stamina < _shownStamina)
+        if (fighter[status] > 0)
         {
-            ShowLoss(_shownStamina - fighter.Stamina);
+            _statusRow.Add(status.GetIcon(), $"{fighter[status]}", $"{status.GetName()}: {status.GetHint()}");
         }
-
-        _shownStamina = fighter.Stamina;
-        _staminaBar.MaxValue = fighter.MaxStamina;
-        _staminaBar.Value = fighter.Stamina;
-        _staminaLabel.Text = $"{fighter.Stamina} / {fighter.MaxStamina}";
-
-        _cover.Visible = fighter.Cover > 0;
-        _cover.Show("cover", $"{fighter.Cover}", "Ennyit felfog. A köre elején lekerül.");
-
-        _statusRow.Clear();
-
-        foreach (Status status in Enum.GetValues<Status>())
-        {
-            if (fighter[status] > 0)
-            {
-                _statusRow.Add(status.GetIcon(), $"{fighter[status]}", $"{status.GetName()}: {status.GetHint()}");
-            }
-        }
-    }
-
-    private void ShowLoss(int loss)
-    {
-        _lossLabel.Text = $"–{loss}";
-
-        Tween tween = CreateTween();
-        tween.TweenProperty(_lossLabel, "position:y", 40.0, 0.7).From(90.0);
-        tween.Parallel().TweenProperty(_lossLabel, "modulate:a", 0.0, 0.7).From(1.0).SetEase(Tween.EaseType.In);
-
-        Tween shake = CreateTween();
-        shake.TweenProperty(_picture, "rotation_degrees", 5.0, 0.05);
-        shake.TweenProperty(_picture, "rotation_degrees", -5.0, 0.08);
-        shake.TweenProperty(_picture, "rotation_degrees", 0.0, 0.08);
     }
 }
 ```
 
-- **A `Show`** nem azt kapja meg, mi történt, hanem azt, *mi a helyzet most*. Ha kevesebb az éberség, mint amennyit legutóbb mutatott, abból magától tudja, mennyi fogyott, és kiírja.
+A `Show` nem azt kapja meg, mi történt, hanem azt, *mi a helyzet most*. Ha kevesebb az éberség, mint amennyit legutóbb mutatott, abból magától tudja, mennyi fogyott, és kiírja:
+
+```csharp
+private void ShowLoss(int loss)
+{
+    _lossLabel.Text = $"–{loss}";
+
+    Tween tween = CreateTween();
+    tween.TweenProperty(_lossLabel, "position:y", 40.0, 0.7).From(90.0);
+    tween.Parallel().TweenProperty(_lossLabel, "modulate:a", 0.0, 0.7).From(1.0).SetEase(Tween.EaseType.In);
+
+    Tween shake = CreateTween();
+    shake.TweenProperty(_picture, "rotation_degrees", 5.0, 0.05);
+    shake.TweenProperty(_picture, "rotation_degrees", -5.0, 0.08);
+    shake.TweenProperty(_picture, "rotation_degrees", 0.0, 0.08);
+}
+```
+
 - **A `From(90.0)`** megadja, honnan induljon az átmenet. Nélküle a második szám onnan szállna tovább, ahol az első megállt.
 - **A Pivot Offset** a talpánál van, ezért a csontváz a földön állva billeg. A közepe körül forogva úgy nézne ki, mint egy szélkakas.
 
@@ -385,7 +402,7 @@ A `game.tscn` scene-ben a `Game` alá két `fighter_view.tscn`:
 | `GuardView` | `24`, `104` | `courage.svg` |
 | `EnemyView` | `850`, `104` | `alert.svg` |
 
-Script a `Game` node-ra (`Game.cs`):
+Script a `Game` node-ra ([`Game.cs`](rest-in-peace/Game.cs)):
 
 ```csharp
 using Godot;
@@ -433,7 +450,7 @@ Futtasd, és vidd az egeret a két jelvény fölé: a buborék elmondja, mit jel
 
 ### Miből áll egy kártya?
 
-A `cards.json` legelső lapja:
+A [`cards.json`](rest-in-peace/cards.json) legelső lapja:
 
 ```json
 {
@@ -459,7 +476,7 @@ A harmadik már két dolgot csinál egymás után:
 }
 ```
 
-Egy kártya tehát **hatások** sora. Az egyik álmosít, a másik takar, a harmadik húz még egy lapot, és mindegyiknek más adata van. Kell egy közös ős, amelyik annyit tud, amennyi mindegyikben közös. `Effect.cs`:
+Egy kártya tehát **hatások** sora. Az egyik álmosít, a másik takar, a harmadik húz még egy lapot, és mindegyiknek más adata van. Kell egy közös ős, amelyik annyit tud, amennyi mindegyikben közös. [`Effect.cs`](rest-in-peace/Effect.cs):
 
 ```csharp
 using System.Text.Json.Serialization;
@@ -487,7 +504,7 @@ public abstract record Effect
 - **Az `abstract`** azt jelenti, hogy *csak úgy hatás* nincs a világon. Mindegyik valamilyen. Neve, ikonja és száma viszont mindegyiknek van, és a leszármazottnak kötelező megmondania.
 - **A `JsonDerivedType`** a beolvasónak szól. Ha a `"type"` értéke `"drain"`, akkor `DrainEffect` készüljön belőle. Új hatásnál csak ide kell egy új sor.
 
-Az öt hatás öt rövid fájl. `DrainEffect.cs`:
+Az öt hatás öt rövid fájl. [`DrainEffect.cs`](rest-in-peace/DrainEffect.cs):
 
 ```csharp
 /// <summary>Fogyaszt a másikból: az őr álmosít, a halott ijeszt.</summary>
@@ -504,7 +521,7 @@ public record DrainEffect(int Amount, int Times = 1) : Effect
 }
 ```
 
-`CoverEffect.cs`:
+[`CoverEffect.cs`](rest-in-peace/CoverEffect.cs):
 
 ```csharp
 /// <summary>Takarás: ennyit felfog a következő ijesztésből.</summary>
@@ -520,7 +537,7 @@ public record CoverEffect(int Amount) : Effect
 }
 ```
 
-`StatusEffect.cs`:
+[`StatusEffect.cs`](rest-in-peace/StatusEffect.cs):
 
 ```csharp
 /// <summary>Állapotot ad: a másiknak, vagy annak, aki csinálja.</summary>
@@ -536,7 +553,7 @@ public record StatusEffect(Status Status, int Amount) : Effect
 }
 ```
 
-`DrawEffect.cs`:
+[`DrawEffect.cs`](rest-in-peace/DrawEffect.cs):
 
 ```csharp
 /// <summary>Újabb lapokat húz.</summary>
@@ -552,7 +569,7 @@ public record DrawEffect(int Count) : Effect
 }
 ```
 
-`OilEffect.cs`:
+[`OilEffect.cs`](rest-in-peace/OilEffect.cs):
 
 ```csharp
 /// <summary>Olajat tölt a lámpába.</summary>
@@ -574,7 +591,7 @@ Egyelőre csak bemutatkozni tudnak. Hatni a következő szakaszban fognak, mert 
 
 ### A lap és a fajtája
 
-`Rarity.cs`:
+[`Rarity.cs`](rest-in-peace/Rarity.cs):
 
 ```csharp
 using System.Text.Json.Serialization;
@@ -593,7 +610,7 @@ public enum Rarity
 }
 ```
 
-`CardKind.cs`:
+[`CardKind.cs`](rest-in-peace/CardKind.cs):
 
 ```csharp
 using System.Linq;
@@ -623,31 +640,9 @@ public record CardKind(
 }
 ```
 
-A `JsonFile.cs` ugyanaz, mint a zokniknál és a nagymamáknál, változtatás nélkül:
+A [`JsonFile.cs`](rest-in-peace/JsonFile.cs) ugyanaz, mint a zokniknál és a nagymamáknál. Másold át, változtatás nélkül.
 
-```csharp
-using System.Text.Json;
-using System.Text.Json.Serialization;
-using Godot;
-
-/// <summary>A projekt adatfájljainak beolvasása. Elgépelt vagy ismétlődő névnél hibát dob.</summary>
-public static class JsonFile
-{
-    private static readonly JsonSerializerOptions StrictOptions = new(JsonSerializerOptions.Web)
-    {
-        UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
-        AllowDuplicateProperties = false
-    };
-
-    public static T Load<T>(string path)
-    {
-        string json = FileAccess.GetFileAsString(path);
-        return JsonSerializer.Deserialize<T>(json, StrictOptions);
-    }
-}
-```
-
-A `CardKind` azt mondja meg, milyen a *Csitt!* nevű kártya. A paklidban viszont öt darab *Csitt!* lesz, és ha az egyiket kijátszod, a másik négy a helyén marad. Ezért kell még egy osztály. `Card.cs`:
+A `CardKind` azt mondja meg, milyen a *Csitt!* nevű kártya. A paklidban viszont öt darab *Csitt!* lesz, és ha az egyiket kijátszod, a másik négy a helyén marad. Ezért kell még egy osztály. [`Card.cs`](rest-in-peace/Card.cs):
 
 ```csharp
 /// <summary>Egyetlen lap a pakliban. Két egyforma lap két külön objektum.</summary>
@@ -675,7 +670,7 @@ public class Card(CardKind kind)
 
 A három `TextureRect` és az `EffectLabel` **Mouse > Filter** értéke is **Ignore**. A kattintás a gyökéré.
 
-A scriptje (`CardView.cs`):
+A scriptje ([`CardView.cs`](rest-in-peace/CardView.cs)):
 
 ```csharp
 using System;
@@ -704,56 +699,20 @@ public partial class CardView : Control
         MouseEntered += () => Lift(true);
         MouseExited += () => Lift(false);
     }
+}
+```
 
-    public override void _GuiInput(InputEvent inputEvent)
-    {
-        if (inputEvent is InputEventMouseButton { ButtonIndex: MouseButton.Left } click)
-        {
-            if (!click.Pressed)
-            {
-                Released?.Invoke(this);
-            }
-        }
-    }
+- **A `Nobody`** egy senki, akin nincs állapot. A `GetValue` mindig két szereplőt kér, csatán kívül pedig ő mindkettő.
+- **Az `event Action<CardView>`** azért nem Godot-jelzés, mert mi iratkozunk fel rá, kódból, és így a paramétere bármi lehet.
 
-    public void Show(Card card)
-    {
-        Card = card;
-        CardKind kind = card.Kind;
+A kártya kiemelkedik, ha fölé viszed az egeret:
 
-        GetNode<TextureRect>("Front/Frame").Texture = GD.Load<Texture2D>($"res://cards/frame-{kind.Rarity}.svg".ToLowerInvariant());
-        GetNode<TextureRect>("Front/Picture").Texture = GD.Load<Texture2D>($"res://cards/{kind.Id}.svg");
-        GetNode<Label>("Front/NameLabel").Text = kind.Name;
-        GetNode<Label>("Front/NoteLabel").Text = kind.Note;
-        GetNode<Label>("Front/OilLabel").Text = $"{kind.Oil}";
-        GetNode<Control>("Front/OilDrop").Visible = kind.Oil is not null;
-        GetNode<RichTextLabel>("Front/EffectLabel").Text = GetEffectText(kind);
-        TooltipText = string.Join("\n", kind.Effects.OfType<StatusEffect>().Select(effect => effect.Status.GetHint()));
-    }
-
-    /// <summary>Kiemeli a többi közül, vagy visszaengedi. Csak a kép mozdul, az egeret figyelő terület marad.</summary>
-    private void Lift(bool isLifted)
-    {
-        ZIndex = isLifted ? 1 : 0;
-        CreateTween().TweenProperty(_front, "scale", Vector2.One * (isLifted ? LiftedScale : 1), LiftTime);
-    }
-
-    private string GetEffectText(CardKind kind)
-    {
-        List<string> lines = [];
-
-        foreach (Effect effect in kind.Effects)
-        {
-            lines.Add($"{effect.Name}: [b]{effect.GetValue(Nobody, Nobody)}[/b]");
-        }
-
-        if (kind.IsOnce)
-        {
-            lines.Add("[i]Egyszeri[/i]");
-        }
-
-        return string.Join("\n", lines);
-    }
+```csharp
+/// <summary>Kiemeli a többi közül, vagy visszaengedi. Csak a kép mozdul, az egeret figyelő terület marad.</summary>
+private void Lift(bool isLifted)
+{
+    ZIndex = isLifted ? 1 : 0;
+    CreateTween().TweenProperty(_front, "scale", Vector2.One * (isLifted ? LiftedScale : 1), LiftTime);
 }
 ```
 
@@ -761,12 +720,60 @@ Miért kell külön `Front`, ha úgyis az egész kártya nő meg?
 
 ![Csak a kép mozdul](img/front.svg)
 
-Ha maga a `CardView` nőne, az egeret figyelő terület is vele nőne. A szomszéd kártya szélén állva az egyik kinyúlna az egér alá, ettől a másik összemenne, amitől az első is összemegy, és így tovább, másodpercenként sokszor. A terület ezért marad, és csak a kép mozdul.
+Ha maga a `CardView` nőne, az egeret figyelő terület is vele nőne. A szomszéd kártya szélén állva az egyik kinyúlna az egér alá, ettől a másik összemenne, amitől az első is összemegy, és így tovább, másodpercenként sokszor. A terület ezért marad, és csak a kép mozdul. A **Z Index** a rajzolás sorrendjét változtatja meg: a kiemelt lap a szomszédai előtt van. Hogy az egér kit talál el, arra nincs hatással.
 
-- **A Z Index** a rajzolás sorrendjét változtatja meg: a kiemelt lap a szomszédai előtt van. Hogy az egér kit talál el, arra nincs hatással.
-- **A `Nobody`** egy senki, akin nincs állapot. A `GetValue` mindig két szereplőt kér, csatán kívül pedig ő mindkettő.
-- **Az `event Action<CardView>`** azért nem Godot-jelzés, mert mi iratkozunk fel rá, kódból, és így a paramétere bármi lehet.
-- **A `TooltipText`** a kártyán lévő állapotokat magyarázza el. A *Nagy ásítás* fölött megtudod, mit tesz az ásítás.
+Ami a kártyán áll, azt a `CardKind` adja:
+
+```csharp
+public void Show(Card card)
+{
+    Card = card;
+    CardKind kind = card.Kind;
+
+    GetNode<TextureRect>("Front/Frame").Texture = GD.Load<Texture2D>($"res://cards/frame-{kind.Rarity}.svg".ToLowerInvariant());
+    GetNode<TextureRect>("Front/Picture").Texture = GD.Load<Texture2D>($"res://cards/{kind.Id}.svg");
+    GetNode<Label>("Front/NameLabel").Text = kind.Name;
+    GetNode<Label>("Front/NoteLabel").Text = kind.Note;
+    GetNode<Label>("Front/OilLabel").Text = $"{kind.Oil}";
+    GetNode<Control>("Front/OilDrop").Visible = kind.Oil is not null;
+    GetNode<RichTextLabel>("Front/EffectLabel").Text = GetEffectText(kind);
+    TooltipText = string.Join("\n", kind.Effects.OfType<StatusEffect>().Select(effect => effect.Status.GetHint()));
+}
+
+private string GetEffectText(CardKind kind)
+{
+    List<string> lines = [];
+
+    foreach (Effect effect in kind.Effects)
+    {
+        lines.Add($"{effect.Name}: [b]{effect.GetValue(Nobody, Nobody)}[/b]");
+    }
+
+    if (kind.IsOnce)
+    {
+        lines.Add("[i]Egyszeri[/i]");
+    }
+
+    return string.Join("\n", lines);
+}
+```
+
+A `TooltipText` a kártyán lévő állapotokat magyarázza el. A *Nagy ásítás* fölött megtudod, mit tesz az ásítás.
+
+És ha elengeded rajta az egeret, szól:
+
+```csharp
+public override void _GuiInput(InputEvent inputEvent)
+{
+    if (inputEvent is InputEventMouseButton { ButtonIndex: MouseButton.Left } click)
+    {
+        if (!click.Pressed)
+        {
+            Released?.Invoke(this);
+        }
+    }
+}
+```
 
 ### Kiterítve
 
@@ -782,7 +789,7 @@ Ha maga a `CardView` nőne, az egeret figyelő terület is vele nőne. A szomsz�
 
 A `TitleLabel`, a `CardRow` és a `SkipButton` kapjon egyedi nevet. A `HFlowContainer` úgy tördeli a kártyákat, mint egy bekezdés a szavakat. A felső margó azért ilyen nagy, mert a megnőtt kártya felfelé nyúlik ki, és a `ScrollContainer` levágná a tetejét.
 
-A scriptje (`CardChoice.cs`):
+A scriptje ([`CardChoice.cs`](rest-in-peace/CardChoice.cs)):
 
 ```csharp
 using System.Collections.Generic;
@@ -806,46 +813,52 @@ public partial class CardChoice : Control
         _skipButton = GetNode<Button>("%SkipButton");
         _skipButton.Pressed += () => _choice.TrySetResult(null);
     }
+}
+```
 
-    /// <summary>A választott lap, vagy <c>null</c>, ha a gombra kattintottál.</summary>
-    public async Task<Card> Choose(string title, IEnumerable<Card> cards, string skipText)
+Az osztály lelke:
+
+```csharp
+/// <summary>A választott lap, vagy <c>null</c>, ha a gombra kattintottál.</summary>
+public async Task<Card> Choose(string title, IEnumerable<Card> cards, string skipText)
+{
+    _titleLabel.Text = title;
+    _skipButton.Text = skipText;
+    _choice = new TaskCompletionSource<Card>();
+
+    foreach (Card card in cards)
     {
-        _titleLabel.Text = title;
-        _skipButton.Text = skipText;
-        _choice = new TaskCompletionSource<Card>();
-
-        foreach (Card card in cards)
-        {
-            CardView view = _cardScene.Instantiate<CardView>();
-            view.Show(card);
-            view.Released += OnCardReleased;
-            _cardRow.AddChild(view);
-        }
-
-        Show();
-        Card chosenCard = await _choice.Task;
-        Hide();
-
-        foreach (Node view in _cardRow.GetChildren())
-        {
-            view.QueueFree();
-        }
-
-        return chosenCard;
+        CardView view = _cardScene.Instantiate<CardView>();
+        view.Show(card);
+        view.Released += OnCardReleased;
+        _cardRow.AddChild(view);
     }
 
-    /// <summary>Aki a kártya mellett engedi el az egeret, az meggondolta magát.</summary>
-    private void OnCardReleased(CardView view)
+    Show();
+    Card chosenCard = await _choice.Task;
+    Hide();
+
+    foreach (Node view in _cardRow.GetChildren())
     {
-        if (view.GetGlobalRect().HasPoint(view.GetGlobalMousePosition()))
-        {
-            _choice.TrySetResult(view.Card);
-        }
+        view.QueueFree();
     }
+
+    return chosenCard;
 }
 ```
 
 A `Choose` a 10. fejezet mozdulatválasztójának a rokona. Kiteríti a lapokat, aztán az `await _choice.Task` sornál megáll, akár egy órára is. Közben a játék megy tovább. Amikor a `TrySetResult` megkapja a választ, a metódus onnan folytatódik, összeszedi a lapokat, és visszaadja, amelyiket választottad.
+
+```csharp
+/// <summary>Aki a kártya mellett engedi el az egeret, az meggondolta magát.</summary>
+private void OnCardReleased(CardView view)
+{
+    if (view.GetGlobalRect().HasPoint(view.GetGlobalMousePosition()))
+    {
+        _choice.TrySetResult(view.Card);
+    }
+}
+```
 
 A kártya mindig szól, ha elengeded, akkor is, ha közben lehúztad róla az egeret. Itt a választás végleges, ezért az `OnCardReleased` megnézi, a kártya fölött jársz-e még.
 
@@ -886,7 +899,7 @@ Futtasd. A görgővel lejjebb is jutsz, a kattintott lap neve az **Output** pane
 
 ![Három kupac](img/piles.svg)
 
-`Deck.cs`:
+A [`Deck.cs`](rest-in-peace/Deck.cs) három listával kezdődik:
 
 ```csharp
 using System;
@@ -910,59 +923,73 @@ public class Deck
     public IReadOnlyList<Card> Hand => _hand;
     public int DrawCount => _drawPile.Count;
     public int DiscardCount => _discardPile.Count;
+}
+```
 
-    public void Draw(int count)
+Az elején minden lap a húzópakliban van. Onnan kerülnek a kézbe:
+
+```csharp
+public void Draw(int count)
+{
+    for (int i = 0; i < count; i++)
     {
-        for (int i = 0; i < count; i++)
+        if (_drawPile.Count == 0)
         {
-            if (_drawPile.Count == 0)
-            {
-                _drawPile.AddRange(_discardPile);
-                _discardPile.Clear();
-                Shuffle(_drawPile);
-            }
-
-            if (_drawPile.Count == 0)
-            {
-                return;
-            }
-
-            _hand.Add(_drawPile[^1]);
-            _drawPile.RemoveAt(_drawPile.Count - 1);
+            _drawPile.AddRange(_discardPile);
+            _discardPile.Clear();
+            Shuffle(_drawPile);
         }
-    }
 
-    /// <summary>Kivesz egy lapot a kézből. Az egyszeri lap a csata végéig nem jön vissza.</summary>
-    public void Discard(Card card)
-    {
-        _hand.Remove(card);
-
-        if (!card.Kind.IsOnce)
+        if (_drawPile.Count == 0)
         {
-            _discardPile.Add(card);
+            return;
         }
-    }
 
-    public void DiscardHand()
-    {
-        _discardPile.AddRange(_hand);
-        _hand.Clear();
-    }
-
-    private void Shuffle(List<Card> cards)
-    {
-        for (int i = cards.Count - 1; i > 0; i--)
-        {
-            int other = _random.Next(i + 1);
-            (cards[i], cards[other]) = (cards[other], cards[i]);
-        }
+        _hand.Add(_drawPile[^1]);
+        _drawPile.RemoveAt(_drawPile.Count - 1);
     }
 }
 ```
 
-- **Csata közben lap nem vész el.** Ami kijátszva vagy eldobva a dobott lapok közé került, az keverés után visszajön. Kivétel az egyszeri lap: azt a `Discard` sehová sem teszi.
-- **Mindig a végéről húzunk.** A `_drawPile[^1]` az utolsó elem. Ha a lista elejéről vennénk ki lapokat, az összes többinek eggyel előrébb kellene lépnie.
-- **A `Shuffle`** hátulról indulva minden helyre kisorsol egyet azok közül, amelyek még nem kaptak helyet. A `(a, b) = (b, a)` a csere, segédváltozó nélkül.
+Mindig a végéről húzunk. A `_drawPile[^1]` az utolsó elem. Ha a lista elejéről vennénk ki lapokat, az összes többinek eggyel előrébb kellene lépnie.
+
+A kézből kétféleképpen lehet elmenni, egyesével vagy egyszerre:
+
+```csharp
+/// <summary>Kivesz egy lapot a kézből. Az egyszeri lap a csata végéig nem jön vissza.</summary>
+public void Discard(Card card)
+{
+    _hand.Remove(card);
+
+    if (!card.Kind.IsOnce)
+    {
+        _discardPile.Add(card);
+    }
+}
+
+public void DiscardHand()
+{
+    _discardPile.AddRange(_hand);
+    _hand.Clear();
+}
+```
+
+Csata közben lap nem vész el. Ami kijátszva vagy eldobva a dobott lapok közé került, az keverés után visszajön. Kivétel az egyszeri lap: azt a `Discard` sehová sem teszi.
+
+Maga a keverés:
+
+```csharp
+private void Shuffle(List<Card> cards)
+{
+    for (int i = cards.Count - 1; i > 0; i--)
+    {
+        int other = _random.Next(i + 1);
+        (cards[i], cards[other]) = (cards[other], cards[i]);
+    }
+}
+```
+
+- **A ciklus** hátulról indulva minden helyre kisorsol egyet azok közül, amelyek még nem kaptak helyet. A `(a, b) = (b, a)` a csere, segédváltozó nélkül.
 - **Miért nem `Random.Shuffle`?** Lehetne az is, csak ahhoz tömb kell, nekünk pedig listánk van. Így legalább egyszer leírtuk.
 
 ### A hatások végre hatnak
@@ -1029,7 +1056,7 @@ Mindegyik ugyanazt a három dolgot kapja: a csatát, azt, aki csinálja, és azt
 
 ### Egy csata
 
-Az ellenfél most még csak áll. `Battle.cs`:
+Az ellenfél most még csak áll. A [`Battle.cs`](rest-in-peace/Battle.cs) mindent összefog, ami egy csatához kell:
 
 ```csharp
 using System;
@@ -1054,46 +1081,54 @@ public class Battle
     public int Oil { get; set; }
 
     public bool IsOver => Guard.IsOut || Enemy.IsOut;
+}
+```
 
-    public bool CanPlay(Card card)
-    {
-        return !IsOver && card.Kind.Oil <= Oil;
-    }
+Egy lap kijátszása:
 
-    public void Play(Card card)
-    {
-        Oil -= card.Kind.Oil ?? 0;
-        Deck.Discard(card);
-        Use(card.Kind.Effects, Guard, Enemy);
-    }
+```csharp
+public bool CanPlay(Card card)
+{
+    return !IsOver && card.Kind.Oil <= Oil;
+}
 
-    /// <summary>A te köröd: friss olaj és öt új lap.</summary>
-    public void StartTurn()
-    {
-        Guard.StartTurn();
-        Oil = OilPerTurn;
-        Deck.Draw(HandSize);
-    }
+public void Play(Card card)
+{
+    Oil -= card.Kind.Oil ?? 0;
+    Deck.Discard(card);
+    Use(card.Kind.Effects, Guard, Enemy);
+}
 
-    /// <summary>Vége a körödnek: eldobod, ami maradt, és hat az altatódal.</summary>
-    public void EndTurn()
+private void Use(Effect[] effects, Fighter user, Fighter target)
+{
+    foreach (Effect effect in effects)
     {
-        Deck.DiscardHand();
-        Guard.EndTurn();
-        Enemy.StartTurn();
-    }
-
-    private void Use(Effect[] effects, Fighter user, Fighter target)
-    {
-        foreach (Effect effect in effects)
-        {
-            effect.Apply(this, user, target);
-        }
+        effect.Apply(this, user, target);
     }
 }
 ```
 
 A `Play` három sora a kártyajáték lelke: kifizeted, elteszed, hat. Nincs benne egyetlen `if` sem arról, hogy melyik kártya volt az. A kártya tudja, miből áll, a hatás tudja, mit csinál.
+
+És a kör két vége:
+
+```csharp
+/// <summary>A te köröd: friss olaj és öt új lap.</summary>
+public void StartTurn()
+{
+    Guard.StartTurn();
+    Oil = OilPerTurn;
+    Deck.Draw(HandSize);
+}
+
+/// <summary>Vége a körödnek: eldobod, ami maradt, és hat az altatódal.</summary>
+public void EndTurn()
+{
+    Deck.DiscardHand();
+    Guard.EndTurn();
+    Enemy.StartTurn();
+}
+```
 
 ### Megfogni egy kártyát
 
@@ -1231,7 +1266,7 @@ Fordíts, és a `card_view.tscn` gyökerén állítsd be: **Changed Color** `8a2
 
 ![Öt lap a kézben](img/fan.svg)
 
-Új scene, a gyökere `Control`, a neve `HandView`, a **Size** `700` és `212`. Mentsd el: `hand_view.tscn`. A scriptje (`HandView.cs`):
+Új scene, a gyökere `Control`, a neve `HandView`, a **Size** `700` és `212`. Mentsd el: `hand_view.tscn`. A scriptje ([`HandView.cs`](rest-in-peace/HandView.cs)):
 
 ```csharp
 using System;
@@ -1256,73 +1291,86 @@ public partial class HandView : Control
     private Battle _battle;
 
     public event Action<Card> CardPlayed;
+}
+```
 
-    /// <summary>A képernyőt a szabályokhoz igazítja: ami nincs a kézben, elmegy, ami új, megjön, a többi odébb húzódik.</summary>
-    public void Show(Battle battle)
+A `Show` nem tudja, mi történt, és nem is kérdezi. Megnézi, mi van most a kézben, és hozzáigazítja a képernyőt. Lapot húztál, dobtál, kijátszottál, vége lett a körnek: ugyanaz az egy metódus kezeli mindet.
+
+```csharp
+/// <summary>A képernyőt a szabályokhoz igazítja: ami nincs a kézben, elmegy, ami új, megjön, a többi odébb húzódik.</summary>
+public void Show(Battle battle)
+{
+    _battle = battle;
+    IReadOnlyList<Card> hand = battle.Deck.Hand;
+
+    foreach (CardView view in _views.Where(view => !hand.Contains(view.Card)).ToArray())
     {
-        _battle = battle;
-        IReadOnlyList<Card> hand = battle.Deck.Hand;
-
-        foreach (CardView view in _views.Where(view => !hand.Contains(view.Card)).ToArray())
-        {
-            _views.Remove(view);
-            view.FlyAway(_discardPile.GlobalPosition - GlobalPosition);
-        }
-
-        foreach (Card card in hand.Except(_views.Select(view => view.Card)).ToArray())
-        {
-            AddView(card);
-        }
-
-        for (int i = 0; i < _views.Count; i++)
-        {
-            CardView view = _views[i];
-            view.Show(view.Card, battle.Guard, battle.Enemy);
-            view.Modulate = battle.CanPlay(view.Card) ? Colors.White : Colors.DarkGray;
-            MoveHome(view, i);
-        }
+        _views.Remove(view);
+        view.FlyAway(_discardPile.GlobalPosition - GlobalPosition);
     }
 
-    private void AddView(Card card)
+    foreach (Card card in hand.Except(_views.Select(view => view.Card)).ToArray())
     {
-        CardView view = _cardScene.Instantiate<CardView>();
-        view.Show(card);
-        view.CanDrag = true;
-        view.Released += OnCardReleased;
-        view.Position = _drawPile.GlobalPosition - GlobalPosition;
-        _views.Add(view);
-        AddChild(view);
+        AddView(card);
     }
 
-    /// <summary>A középsőtől kifelé egyre lejjebb és egyre ferdébben.</summary>
-    private void MoveHome(CardView view, int index)
+    for (int i = 0; i < _views.Count; i++)
     {
-        float spacing = Mathf.Min(MaxSpacing, MaxWidth / _views.Count);
-        float fromMiddle = index - (_views.Count - 1) / 2f;
-        Vector2 middle = new((Size.X - view.Size.X) / 2, 0);
-        Vector2 offset = new(fromMiddle * spacing, fromMiddle * fromMiddle * DropPerCard);
-        view.MoveTo(middle + offset, fromMiddle * DegreesPerCard);
-    }
-
-    private void OnCardReleased(CardView view)
-    {
-        if (view.Position.Y < -PlayHeight && _battle.CanPlay(view.Card))
-        {
-            CardPlayed?.Invoke(view.Card);
-        }
-        else
-        {
-            MoveHome(view, _views.IndexOf(view));
-        }
+        CardView view = _views[i];
+        view.Show(view.Card, battle.Guard, battle.Enemy);
+        view.Modulate = battle.CanPlay(view.Card) ? Colors.White : Colors.DarkGray;
+        MoveHome(view, i);
     }
 }
 ```
 
-- **A `Show` nem tudja, mi történt**, és nem is kérdezi. Megnézi, mi van most a kézben, és hozzáigazítja a képernyőt. Lapot húztál, dobtál, kijátszottál, vége lett a körnek: ugyanaz az egy metódus kezeli mindet.
 - **Az `Except`** az, ami az egyikben benne van, a másikban nincs. Itt fizet vissza, hogy a `Card` osztály, és nem rekord.
 - **A `ToArray`** azért kell a két ciklusban, mert közben módosítjuk a `_views` listát. Bejárás közben ezt a C# nem engedi.
-- **A `fromMiddle`** a középső laptól számított távolság: –2, –1, 0, 1, 2. Ebből jön, mennyivel van arrébb, lejjebb és mennyire ferde. A négyzete miatt a legszélsők jobban lelógnak, és ettől lesz íve.
-- **A `PlayHeight`**: ha ennél magasabbra húzod a lapot, kijátszottad. Ha nem, visszamegy a helyére. Célozni nem kell vele, hiszen egyetlen ellenfél van.
+
+Egy új lap a húzópakliról indul, és a helyére csúszik:
+
+```csharp
+private void AddView(Card card)
+{
+    CardView view = _cardScene.Instantiate<CardView>();
+    view.Show(card);
+    view.CanDrag = true;
+    view.Released += OnCardReleased;
+    view.Position = _drawPile.GlobalPosition - GlobalPosition;
+    _views.Add(view);
+    AddChild(view);
+}
+
+/// <summary>A középsőtől kifelé egyre lejjebb és egyre ferdébben.</summary>
+private void MoveHome(CardView view, int index)
+{
+    float spacing = Mathf.Min(MaxSpacing, MaxWidth / _views.Count);
+    float fromMiddle = index - (_views.Count - 1) / 2f;
+    Vector2 middle = new((Size.X - view.Size.X) / 2, 0);
+    Vector2 offset = new(fromMiddle * spacing, fromMiddle * fromMiddle * DropPerCard);
+    view.MoveTo(middle + offset, fromMiddle * DegreesPerCard);
+}
+```
+
+A `fromMiddle` a középső laptól számított távolság: –2, –1, 0, 1, 2. Ebből jön, mennyivel van arrébb, lejjebb és mennyire ferde. A négyzete miatt a legszélsők jobban lelógnak, és ettől lesz íve.
+
+Már csak az van hátra, amikor elengeded:
+
+```csharp
+private void OnCardReleased(CardView view)
+{
+    if (view.Position.Y < -PlayHeight && _battle.CanPlay(view.Card))
+    {
+        CardPlayed?.Invoke(view.Card);
+    }
+    else
+    {
+        MoveHome(view, _views.IndexOf(view));
+    }
+}
+```
+
+Ha a `PlayHeight` értékénél magasabbra húztad a lapot, kijátszottad. Ha nem, visszamegy a helyére. Célozni nem kell vele, hiszen egyetlen ellenfél van.
 
 Fordíts, és húzd a `card_view.tscn` fájlt a **Card Scene** mezőbe. A **Draw Pile** és a **Discard Pile** egyelőre üres marad.
 
@@ -1357,7 +1405,7 @@ public void Lunge(float distance)
 
 A `HandView` node-on most már van mit húzni a két üres mezőbe: a `DrawPile` és a `DiscardPile` node-ot. Innen érkeznek a lapok, és ide mennek.
 
-A scriptje (`BattleScreen.cs`):
+A scriptje ([`BattleScreen.cs`](rest-in-peace/BattleScreen.cs)) is a gyerekek összeszedésével indul:
 
 ```csharp
 using System.Threading.Tasks;
@@ -1396,74 +1444,86 @@ public partial class BattleScreen : Control
         _handView.CardPlayed += OnHandCardPlayed;
         _endTurnButton.Pressed += () => _turnEnd.TrySetResult();
     }
+}
+```
 
-    /// <summary>Végigjátszik egy csatát, és csak akkor tér vissza, amikor vége.</summary>
-    public async Task Play(Battle battle)
+Egy csata, az elejétől a végéig:
+
+```csharp
+/// <summary>Végigjátszik egy csatát, és csak akkor tér vissza, amikor vége.</summary>
+public async Task Play(Battle battle)
+{
+    _battle = battle;
+    _guardView.Introduce(battle.Guard, "guard");
+    _enemyView.Introduce(battle.Enemy, "skeleton");
+
+    while (!battle.IsOver)
     {
-        _battle = battle;
-        _guardView.Introduce(battle.Guard, "guard");
-        _enemyView.Introduce(battle.Enemy, "skeleton");
-
-        while (!battle.IsOver)
-        {
-            battle.StartTurn();
-            ShowBattle();
-            await WaitForPlayer();
-
-            battle.EndTurn();
-            ShowBattle();
-            await Wait(0.5);
-        }
-
-        await Wait(1.5);
-    }
-
-    /// <summary>A te köröd addig tart, amíg meg nem nyomod a gombot, vagy el nem dől a csata.</summary>
-    private async Task WaitForPlayer()
-    {
-        _turnEnd = new TaskCompletionSource();
-        _endTurnButton.Disabled = false;
-        await _turnEnd.Task;
-        _endTurnButton.Disabled = true;
-    }
-
-    private void OnHandCardPlayed(Card card)
-    {
-        _battle.Play(card);
-        _guardView.Lunge(LungeDistance);
+        battle.StartTurn();
         ShowBattle();
+        await WaitForPlayer();
 
-        if (_battle.IsOver)
-        {
-            _turnEnd.TrySetResult();
-        }
+        battle.EndTurn();
+        ShowBattle();
+        await Wait(0.5);
     }
 
-    private void ShowBattle()
-    {
-        _guardView.Show(_battle.Guard);
-        _enemyView.Show(_battle.Enemy);
-        _handView.Show(_battle);
-
-        _oilLabel.Text = $"{_battle.Oil} csepp";
-        _oilRow.Size = new Vector2(OilDropWidth * Mathf.Min(_battle.Oil, MostOilDrops), _oilRow.Size.Y);
-        _oilRow.Visible = _battle.Oil > 0;
-        _drawPile.Show("draw-pile", $"{_battle.Deck.DrawCount}", "Innen húzol. Ha elfogy, az eldobott lapokból lesz új.");
-        _discardPile.Show("discard-pile", $"{_battle.Deck.DiscardCount}", "Az eldobott lapok.");
-    }
-
-    private async Task Wait(double seconds)
-    {
-        await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
-    }
+    await Wait(1.5);
 }
 ```
 
 A `Play` metódust olvasd úgy, mint egy receptet. Amíg nincs vége: kezdődjön a kör, mutasd meg, várd meg a játékost, zárd le a kört, mutasd meg, várj fél másodpercet. A szabályokat mindig a `Battle` hívásai végzik, egy pillanat alatt. A várakozás csak a szemednek kell.
 
-**Az olaj** számmal is látszik. A *Második műszak* és a többi olajos lap után nyolc csepp is lehet, annyinak viszont a kártyák mellett már nincs helye: négynél több sosem látszik belőle.
+A te köröd:
 
-**A `_turnEnd.Task`** kétféleképpen fejeződhet be: megnyomod a gombot, vagy a kijátszott lap eldönti a csatát. A `TrySetResult` a második hívásnál nem csinál semmit, és nem is hibázik.
+```csharp
+/// <summary>A te köröd addig tart, amíg meg nem nyomod a gombot, vagy el nem dől a csata.</summary>
+private async Task WaitForPlayer()
+{
+    _turnEnd = new TaskCompletionSource();
+    _endTurnButton.Disabled = false;
+    await _turnEnd.Task;
+    _endTurnButton.Disabled = true;
+}
+
+private void OnHandCardPlayed(Card card)
+{
+    _battle.Play(card);
+    _guardView.Lunge(LungeDistance);
+    ShowBattle();
+
+    if (_battle.IsOver)
+    {
+        _turnEnd.TrySetResult();
+    }
+}
+```
+
+A `_turnEnd.Task` kétféleképpen fejeződhet be: megnyomod a gombot, vagy a kijátszott lap eldönti a csatát. A `TrySetResult` a második hívásnál nem csinál semmit, és nem is hibázik.
+
+És ami mindig látszik:
+
+```csharp
+private void ShowBattle()
+{
+    _guardView.Show(_battle.Guard);
+    _enemyView.Show(_battle.Enemy);
+    _handView.Show(_battle);
+
+    _oilLabel.Text = $"{_battle.Oil} csepp";
+    _oilRow.Size = new Vector2(OilDropWidth * Mathf.Min(_battle.Oil, MostOilDrops), _oilRow.Size.Y);
+    _oilRow.Visible = _battle.Oil > 0;
+    _drawPile.Show("draw-pile", $"{_battle.Deck.DrawCount}", "Innen húzol. Ha elfogy, az eldobott lapokból lesz új.");
+    _discardPile.Show("discard-pile", $"{_battle.Deck.DiscardCount}", "Az eldobott lapok.");
+}
+
+private async Task Wait(double seconds)
+{
+    await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
+}
+```
+
+Az olaj számmal is látszik. A *Második műszak* és a többi olajos lap után nyolc csepp is lehet, annyinak viszont a kártyák mellett már nincs helye: négynél több sosem látszik belőle.
 
 A `game.tscn` scene-ben illeszd be a `battle_screen.tscn` scene-t a `CardChoice` **elé**, és a `CardChoice` **Visible** mezőjét kapcsold ki. A `Game.cs`:
 
@@ -1507,7 +1567,7 @@ Mit csinál egy ellenfél? Ijeszt, takarózik, összezavar. Ezek ugyanazok a hat
 
 ![Ugyanazok az építőkockák](img/effects.svg)
 
-Egyetlen dolog van, amit csak ők tudnak: libabőrt tesznek a paklidba. Ehhez új hatás kell, `JunkEffect.cs`:
+Egyetlen dolog van, amit csak ők tudnak: libabőrt tesznek a paklidba. Ehhez új hatás kell, [`JunkEffect.cs`](rest-in-peace/JunkEffect.cs):
 
 ```csharp
 /// <summary>Használhatatlan lapot tesz a dobott lapok közé.</summary>
@@ -1550,7 +1610,7 @@ Ennyi egy új hatás. A képernyőhöz, a csatához és a többi öthöz nem kel
 
 ### Az ellenfelek
 
-Az `enemies.json` harmadik lakója:
+Az [`enemies.json`](rest-in-peace/enemies.json) harmadik lakója:
 
 ```json
 {
@@ -1573,7 +1633,7 @@ Az `enemies.json` harmadik lakója:
 }
 ```
 
-Hogy hol lehet vele találkozni, azt a `PlaceKind.cs` sorolja fel:
+Hogy hol lehet vele találkozni, azt a [`PlaceKind.cs`](rest-in-peace/PlaceKind.cs) sorolja fel:
 
 ```csharp
 using System.Text.Json.Serialization;
@@ -1596,14 +1656,14 @@ public enum PlaceKind
 }
 ```
 
-`EnemyMove.cs`:
+[`EnemyMove.cs`](rest-in-peace/EnemyMove.cs):
 
 ```csharp
 /// <summary>Amit egy halott csinálni tud.</summary>
 public record EnemyMove(string Name, Effect[] Effects);
 ```
 
-`EnemyKind.cs`:
+[`EnemyKind.cs`](rest-in-peace/EnemyKind.cs):
 
 ```csharp
 /// <summary>Egy nyughatatlan halott adatai.</summary>
@@ -1724,49 +1784,40 @@ foreach (Effect effect in _battle.NextMove.Effects)
 
 Az ikon mellé a `GetValue` írja a számot, felcserélt szereplőkkel: most az ellenfél csinálja, és te kapod. Ha zavarban van, a szám magától kisebb lesz. Az állapotok ikonja a buborékban a magyarázatot is megkapja, a kérdőjel tehát itt sem rejtély.
 
-És a recept új lépései. A `Play` teljes egészében:
+És a recept új lépései. A `Play` eleje már nem Csontos urat hívja, hanem azt, aki jön:
 
 ```csharp
-/// <summary>Végigjátszik egy csatát, és csak akkor tér vissza, amikor vége.</summary>
-public async Task Play(Battle battle)
+_battle = battle;
+EnemyKind enemyKind = battle.EnemyKind;
+_nameLabel.Text = enemyKind.Name;
+_complaintLabel.Text = enemyKind.Complaint;
+_guardView.Introduce(battle.Guard, "guard");
+_enemyView.Introduce(battle.Enemy, enemyKind.Id);
+```
+
+A cikluson belül, az `await Wait(0.5);` után ő következik:
+
+```csharp
+if (!battle.IsOver)
 {
-    _battle = battle;
-    EnemyKind enemyKind = battle.EnemyKind;
-    _nameLabel.Text = enemyKind.Name;
-    _complaintLabel.Text = enemyKind.Complaint;
-    _guardView.Introduce(battle.Guard, "guard");
-    _enemyView.Introduce(battle.Enemy, enemyKind.Id);
+    _enemyView.Lunge(-LungeDistance);
+    await Wait(0.12);
+    battle.PlayEnemyTurn();
+    ShowBattle();
+    await Wait(0.7);
+}
+```
 
-    while (!battle.IsOver)
-    {
-        battle.StartTurn();
-        ShowBattle();
-        await WaitForPlayer();
+A ciklus után pedig, az utolsó várakozás előtt, valaki elköszön:
 
-        battle.EndTurn();
-        ShowBattle();
-        await Wait(0.5);
-
-        if (!battle.IsOver)
-        {
-            _enemyView.Lunge(-LungeDistance);
-            await Wait(0.12);
-            battle.PlayEnemyTurn();
-            ShowBattle();
-            await Wait(0.7);
-        }
-    }
-
-    if (battle.Guard.IsOut)
-    {
-        _guardView.RunAway();
-    }
-    else
-    {
-        _enemyView.FallAsleep(enemyKind.Id);
-    }
-
-    await Wait(1.5);
+```csharp
+if (battle.Guard.IsOut)
+{
+    _guardView.RunAway();
+}
+else
+{
+    _enemyView.FallAsleep(enemyKind.Id);
 }
 ```
 
@@ -1806,7 +1857,7 @@ Futtasd. Heten vannak, és mindegyik máshogy kellemetlen. Ha a Gróffal kezdesz
 
 ### Pontok és utak
 
-A `night.json` első három pontja:
+A [`night.json`](rest-in-peace/night.json) első három pontja:
 
 ```json
   { "id": 0, "hour": 22, "kind": "Grave", "next": [2, 3] },
@@ -1814,7 +1865,7 @@ A `night.json` első három pontja:
   { "id": 2, "hour": 23, "kind": "Grave", "next": [5, 6] },
 ```
 
-A `next` azt sorolja fel, hová lehet innen továbbmenni. Ennyi kell egy térképhez: pontok, és hogy melyikből melyikbe vezet út. `Place.cs`:
+A `next` azt sorolja fel, hová lehet innen továbbmenni. Ennyi kell egy térképhez: pontok, és hogy melyikből melyikbe vezet út. [`Place.cs`](rest-in-peace/Place.cs):
 
 ```csharp
 /// <summary>Egy pont a temető térképén.</summary>
@@ -1827,7 +1878,7 @@ public record Place(int Id, int Hour, PlaceKind Kind, int[] Next);
 
 ### Az éjszaka
 
-Ami csatáról csatára megmarad, az az éjszakáé: a bátorságod, a paklid és a megtett út. `Night.cs`:
+Ami csatáról csatára megmarad, az az éjszakáé: a bátorságod, a paklid és a megtett út. A [`Night.cs`](rest-in-peace/Night.cs) eleje:
 
 ```csharp
 using System;
@@ -1857,45 +1908,58 @@ public class Night(Random random)
     public IEnumerable<Place> NextPlaces => Place is null
         ? _places.Where(place => place.Hour == _places[0].Hour)
         : _places.Where(place => Place.Next.Contains(place.Id));
-
-    public void GoTo(Place place)
-    {
-        Path.Add(place);
-    }
-
-    public void DrinkTea()
-    {
-        Courage = Math.Min(MaxCourage, Courage + TeaCourage);
-    }
-
-    /// <summary>Csata azzal, aki ezen a helyen lakik. Ha lehet, olyannal, akivel ma még nem találkoztál.</summary>
-    public Battle StartBattle()
-    {
-        EnemyKind[] enemies = [.. EnemyKind.All.Where(enemy => enemy.Place == Place.Kind)];
-        EnemyKind[] newEnemies = [.. enemies.Except(_metEnemies)];
-        EnemyKind[] choices = newEnemies.Length > 0 ? newEnemies : enemies;
-        EnemyKind enemy = choices[random.Next(choices.Length)];
-        _metEnemies.Add(enemy);
-        return new Battle(enemy, Courage, MaxCourage, Cards, random);
-    }
-
-    public void EndBattle(Battle battle)
-    {
-        Courage = battle.Guard.Stamina;
-    }
-
-    private static IEnumerable<Card> GetStartingCards()
-    {
-        string[] ids = ["hush", "hush", "hush", "hush", "hush", "blanket", "blanket", "blanket", "blanket", "big-yawn"];
-        return ids.Select(id => new Card(CardKind.Get(id)));
-    }
 }
 ```
 
 - **A `Path`** az eddigi út. Az utolsó eleme az a hely, ahol állsz. Az elején üres, ezért a `Place` ilyenkor `null`, és a `NextPlaces` az első óra pontjait adja.
+- **A `random` kívülről jön.** Ugyanabból a **magból** ugyanaz az éjszaka lesz. Hibakereséshez aranyat ér.
+
+Továbbmész, és ha pad vár, pihensz:
+
+```csharp
+public void GoTo(Place place)
+{
+    Path.Add(place);
+}
+
+public void DrinkTea()
+{
+    Courage = Math.Min(MaxCourage, Courage + TeaCourage);
+}
+```
+
+Ha sír, csatázol:
+
+```csharp
+/// <summary>Csata azzal, aki ezen a helyen lakik. Ha lehet, olyannal, akivel ma még nem találkoztál.</summary>
+public Battle StartBattle()
+{
+    EnemyKind[] enemies = [.. EnemyKind.All.Where(enemy => enemy.Place == Place.Kind)];
+    EnemyKind[] newEnemies = [.. enemies.Except(_metEnemies)];
+    EnemyKind[] choices = newEnemies.Length > 0 ? newEnemies : enemies;
+    EnemyKind enemy = choices[random.Next(choices.Length)];
+    _metEnemies.Add(enemy);
+    return new Battle(enemy, Courage, MaxCourage, Cards, random);
+}
+
+public void EndBattle(Battle battle)
+{
+    Courage = battle.Guard.Stamina;
+}
+```
+
 - **Minden csata új `Battle`**, új `Fighter`-rel és új `Deck`-kel. A libabőr, az altatódal és a kijátszott egyszeri lapok ezzel maguktól eltűnnek, senkinek sem kell takarítania. Csak a bátorságot kell visszaírni, ezt teszi az `EndBattle`.
 - **A `_metEnemies`** miatt nem futsz bele kétszer Csontos úrba, amíg van olyan, akit még nem ismersz.
-- **A `random` kívülről jön.** Ugyanabból a **magból** ugyanaz az éjszaka lesz. Hibakereséshez aranyat ér.
+
+A kezdőpakli a `Game` osztályból költözik ide:
+
+```csharp
+private static IEnumerable<Card> GetStartingCards()
+{
+    string[] ids = ["hush", "hush", "hush", "hush", "hush", "blanket", "blanket", "blanket", "blanket", "big-yawn"];
+    return ids.Select(id => new Card(CardKind.Get(id)));
+}
+```
 
 ### A térkép képernyője
 
@@ -1908,7 +1972,7 @@ public class Night(Random random)
 | `Courage` | `badge.tscn` | `28`, `24` | `130`, `36` | |
 | `DeckButton` | `Button` | `916`, `20` | `208`, `46` | **Text** `A paklid: 10 lap`, **Focus > Mode** **None** |
 
-A scriptje (`MapScreen.cs`):
+A scriptje ([`MapScreen.cs`](rest-in-peace/MapScreen.cs)):
 
 ```csharp
 using System;
@@ -1945,118 +2009,130 @@ public partial class MapScreen : Control
         _deckButton = GetNode<Button>("DeckButton");
         _deckButton.Pressed += () => DeckPressed?.Invoke();
     }
+}
+```
 
-    /// <summary>Az utak a pontok alá kerülnek, mert a szülő rajza mindig a gyerekei mögött van.</summary>
-    public override void _Draw()
+**Mi hol van?** A pontok helyét az adatból számoljuk ki: az óra adja az oszlopot, az azonos órájú pontok közötti sorszám a sort. A `night.json` fájlban ezért nincs egyetlen koordináta sem. Ha beszúrsz egy új pontot, a többi magától odébb húzódik.
+
+```csharp
+private Vector2 GetPoint(Place place)
+{
+    int[] hours = [.. _night.Places.Select(other => other.Hour).Distinct()];
+    Place[] sameHour = [.. _night.Places.Where(other => other.Hour == place.Hour)];
+    float column = Array.IndexOf(hours, place.Hour);
+    float row = Array.IndexOf(sameHour, place) - (sameHour.Length - 1) / 2f;
+    return new Vector2(FirstX + column * HourWidth, MiddleY + row * RowHeight);
+}
+
+private Vector2 GetGuardPosition(Place place)
+{
+    Vector2 point = place is null ? new Vector2(50, MiddleY) : GetPoint(place);
+    return point - new Vector2(_guard.Size.X / 2, _guard.Size.Y);
+}
+```
+
+**Az utak.** A `_Draw` szaggatott vonalat húz minden pontpár közé, amelyet út köt össze. Amerre jártál, az vastagabb és arany. A pontok `TextureButton` node-ok, és mivel a gyerekek a szülő rajza *fölé* kerülnek, a vonalak vége eltűnik alattuk.
+
+```csharp
+/// <summary>Az utak a pontok alá kerülnek, mert a szülő rajza mindig a gyerekei mögött van.</summary>
+public override void _Draw()
+{
+    if (_night is null)
     {
-        if (_night is null)
+        return;
+    }
+
+    foreach (Place place in _night.Places)
+    {
+        foreach (Place next in _night.Places.Where(next => place.Next.Contains(next.Id)))
         {
-            return;
+            bool isWalked = _night.Path.Contains(place) && _night.Path.Contains(next);
+            DrawDashedLine(GetPoint(place), GetPoint(next), isWalked ? _walkedColor : _pathColor, isWalked ? 6 : 3, 10);
         }
-
-        foreach (Place place in _night.Places)
-        {
-            foreach (Place next in _night.Places.Where(next => place.Next.Contains(next.Id)))
-            {
-                bool isWalked = _night.Path.Contains(place) && _night.Path.Contains(next);
-                DrawDashedLine(GetPoint(place), GetPoint(next), isWalked ? _walkedColor : _pathColor, isWalked ? 6 : 3, 10);
-            }
-        }
-
-        foreach (IGrouping<int, Place> hour in _night.Places.GroupBy(place => place.Hour))
-        {
-            Vector2 position = new(GetPoint(hour.First()).X - HourWidth / 2, HourLabelY);
-            DrawString(GetThemeDefaultFont(), position, $"{hour.Key}:00", HorizontalAlignment.Center, HourWidth, 22, _pathColor);
-        }
     }
 
-    /// <summary>Megvárja, amíg rákattintasz egy elérhető pontra, és odasétál az őrrel.</summary>
-    public async Task<Place> Choose(Night night)
+    foreach (IGrouping<int, Place> hour in _night.Places.GroupBy(place => place.Hour))
     {
-        _night = night;
-        QueueRedraw();
-        TaskCompletionSource<Place> choice = new();
-
-        foreach (Place place in night.Places)
-        {
-            AddButton(place).Pressed += () => choice.TrySetResult(place);
-        }
-
-        _guard.Position = GetGuardPosition(night.Place);
-        _deckButton.Disabled = false;
-        _courage.Show("courage", $"{night.Courage} / {Night.MaxCourage}", "A bátorságod. Csatáról csatára megmarad.");
-        _deckButton.Text = $"A paklid: {night.Cards.Count} lap";
-        Show();
-        Place chosenPlace = await choice.Task;
-        _deckButton.Disabled = true;
-
-        Tween tween = CreateTween().SetTrans(Tween.TransitionType.Quad);
-        tween.TweenProperty(_guard, "position", GetGuardPosition(chosenPlace), WalkTime);
-        await ToSignal(tween, Tween.SignalName.Finished);
-        Hide();
-
-        foreach (Node button in _places.GetChildren())
-        {
-            button.QueueFree();
-        }
-
-        return chosenPlace;
+        Vector2 position = new(GetPoint(hour.First()).X - HourWidth / 2, HourLabelY);
+        DrawString(GetThemeDefaultFont(), position, $"{hour.Key}:00", HorizontalAlignment.Center, HourWidth, 22, _pathColor);
     }
+}
+```
 
-    private TextureButton AddButton(Place place)
+**A pontok.** Minden helyhez egy gomb tartozik, de csak azt lehet megnyomni, ahová most eljutsz. A helye a kép méretéből jön, és nem a gomb `Size` értékéből, mert a gomb a fába kerülésig 0 × 0 képpontos.
+
+```csharp
+private TextureButton AddButton(Place place)
+{
+    bool isReachable = _night.NextPlaces.Contains(place);
+
+    Texture2D picture = GD.Load<Texture2D>($"res://images/place-{place.Kind}.svg".ToLowerInvariant());
+
+    TextureButton button = new()
     {
-        bool isReachable = _night.NextPlaces.Contains(place);
+        TextureNormal = picture,
+        Position = GetPoint(place) - picture.GetSize() / 2,
+        Disabled = !isReachable,
+        Modulate = isReachable ? Colors.White : Colors.DimGray,
+        TooltipText = GetHint(place.Kind)
+    };
 
-        Texture2D picture = GD.Load<Texture2D>($"res://images/place-{place.Kind}.svg".ToLowerInvariant());
+    _places.AddChild(button);
+    return button;
+}
 
-        TextureButton button = new()
-        {
-            TextureNormal = picture,
-            Position = GetPoint(place) - picture.GetSize() / 2,
-            Disabled = !isReachable,
-            Modulate = isReachable ? Colors.White : Colors.DimGray,
-            TooltipText = GetHint(place.Kind)
-        };
-
-        _places.AddChild(button);
-        return button;
-    }
-
-    private Vector2 GetPoint(Place place)
+private static string GetHint(PlaceKind kind)
+{
+    return kind switch
     {
-        int[] hours = [.. _night.Places.Select(other => other.Hour).Distinct()];
-        Place[] sameHour = [.. _night.Places.Where(other => other.Hour == place.Hour)];
-        float column = Array.IndexOf(hours, place.Hour);
-        float row = Array.IndexOf(sameHour, place) - (sameHour.Length - 1) / 2f;
-        return new Vector2(FirstX + column * HourWidth, MiddleY + row * RowHeight);
+        PlaceKind.Grave => "Sír. Valaki motoszkál.",
+        PlaceKind.Monument => "Díszes síremlék. Nehezebb ellenfél, ritkább lap.",
+        PlaceKind.Bench => "Pad. Tea, vagy eggyel kevesebb lap.",
+        _ => "A kripta."
+    };
+}
+```
+
+**A választás** megint ígéret: megvárja a kattintást, odasétál, eltünteti magát, és visszaadja a helyet.
+
+```csharp
+/// <summary>Megvárja, amíg rákattintasz egy elérhető pontra, és odasétál az őrrel.</summary>
+public async Task<Place> Choose(Night night)
+{
+    _night = night;
+    QueueRedraw();
+    TaskCompletionSource<Place> choice = new();
+
+    foreach (Place place in night.Places)
+    {
+        AddButton(place).Pressed += () => choice.TrySetResult(place);
     }
 
-    private Vector2 GetGuardPosition(Place place)
+    _guard.Position = GetGuardPosition(night.Place);
+    _deckButton.Disabled = false;
+    _courage.Show("courage", $"{night.Courage} / {Night.MaxCourage}", "A bátorságod. Csatáról csatára megmarad.");
+    _deckButton.Text = $"A paklid: {night.Cards.Count} lap";
+    Show();
+    Place chosenPlace = await choice.Task;
+    _deckButton.Disabled = true;
+
+    Tween tween = CreateTween().SetTrans(Tween.TransitionType.Quad);
+    tween.TweenProperty(_guard, "position", GetGuardPosition(chosenPlace), WalkTime);
+    await ToSignal(tween, Tween.SignalName.Finished);
+    Hide();
+
+    foreach (Node button in _places.GetChildren())
     {
-        Vector2 point = place is null ? new Vector2(50, MiddleY) : GetPoint(place);
-        return point - new Vector2(_guard.Size.X / 2, _guard.Size.Y);
+        button.QueueFree();
     }
 
-    private static string GetHint(PlaceKind kind)
-    {
-        return kind switch
-        {
-            PlaceKind.Grave => "Sír. Valaki motoszkál.",
-            PlaceKind.Monument => "Díszes síremlék. Nehezebb ellenfél, ritkább lap.",
-            PlaceKind.Bench => "Pad. Tea, vagy eggyel kevesebb lap.",
-            _ => "A kripta."
-        };
-    }
+    return chosenPlace;
 }
 ```
 
 Fordíts, és állítsd be a két színt: **Path Color** `b8c2eb`, **Walked Color** `f2c65a`.
 
-- **A `_Draw`** szaggatott vonalat húz minden pontpár közé, amelyet út köt össze. Amerre jártál, az vastagabb és arany. A pontok `TextureButton` node-ok, és mivel a gyerekek a szülő rajza *fölé* kerülnek, a vonalak vége eltűnik alattuk.
-- **A `GetPoint`** az adatból számolja ki a helyet: az óra adja az oszlopot, az azonos órájú pontok közötti sorszám a sort. A `night.json` fájlban ezért nincs egyetlen koordináta sem. Ha beszúrsz egy új pontot, a többi magától odébb húzódik.
-- **A pont helye a kép méretéből jön**, és nem a gomb `Size` értékéből. A gomb a fába kerülésig 0 × 0 képpontos.
-- **A `Choose`** megint ígéret: megvárja a kattintást, odasétál, eltünteti magát, és visszaadja a helyet.
-- **A `DeckButton` nem kér fókuszt.** Egy megnyomott gomb különben magánál tartja a billentyűzetet, és a szóköz újra megnyomná, miközben a paklidat nézed.
+A `DeckButton` nem kér fókuszt. Egy megnyomott gomb különben magánál tartja a billentyűzetet, és a szóköz újra megnyomná, miközben a paklidat nézed.
 
 ### Összekötés
 
@@ -2106,41 +2182,49 @@ public partial class Game : Control
             await PlayNight();
         }
     }
+}
+```
 
-    private async Task PlayNight()
+Egy éjszaka:
+
+```csharp
+private async Task PlayNight()
+{
+    int seed = _seed == 0 ? Random.Shared.Next() : _seed;
+    GD.Print($"Az éjszaka magja: {seed}");
+    _night = new Night(new Random(seed));
+
+    while (_night.NextPlaces.Any())
     {
-        int seed = _seed == 0 ? Random.Shared.Next() : _seed;
-        GD.Print($"Az éjszaka magja: {seed}");
-        _night = new Night(new Random(seed));
+        _night.GoTo(await _mapScreen.Choose(_night));
 
-        while (_night.NextPlaces.Any())
+        if (_night.Place.Kind == PlaceKind.Bench)
         {
-            _night.GoTo(await _mapScreen.Choose(_night));
-
-            if (_night.Place.Kind == PlaceKind.Bench)
-            {
-                _night.DrinkTea();
-            }
-            else if (!await Fight())
-            {
-                return;
-            }
+            _night.DrinkTea();
+        }
+        else if (!await Fight())
+        {
+            return;
         }
     }
+}
 
-    /// <summary>Igaz, ha az őr maradt talpon.</summary>
-    private async Task<bool> Fight()
-    {
-        Battle battle = _night.StartBattle();
-        await _battleScreen.Play(battle);
-        _night.EndBattle(battle);
-        return _night.Courage > 0;
-    }
+/// <summary>Igaz, ha az őr maradt talpon.</summary>
+private async Task<bool> Fight()
+{
+    Battle battle = _night.StartBattle();
+    await _battleScreen.Play(battle);
+    _night.EndBattle(battle);
+    return _night.Courage > 0;
+}
+```
 
-    private async void OnMapDeckPressed()
-    {
-        await _cardChoice.Choose("A paklid", _night.Cards, "Vissza");
-    }
+És a gomb, amelyik a paklidat mutatja:
+
+```csharp
+private async void OnMapDeckPressed()
+{
+    await _cardChoice.Choose("A paklid", _night.Cards, "Vissza");
 }
 ```
 
@@ -2165,7 +2249,7 @@ Hiányzik, amitől a pakliépítős pakliépítős: a jutalom. És persze a hird
 | `Letter/TextLabel` | `Label` | `55`, `104` | `510`, `220` | **Text** `Könnyű munka, csendes környezet.`, **Custom Minimum Size** `510` és `0`, **Autowrap Mode** **Word (Smart)**, **Font Size** `23`, **Font Color** `171a2e`, mindkét **Alignment** **Center** |
 | `Letter/AnswerRow` | `HBoxContainer` | `30`, `344` | `560`, `52` | **Separation** `20`, **Alignment** **Center** |
 
-A `Letter` három gyereke kapjon egyedi nevet. A scriptje (`MessagePanel.cs`):
+A `Letter` három gyereke kapjon egyedi nevet. A scriptje ([`MessagePanel.cs`](rest-in-peace/MessagePanel.cs)):
 
 ```csharp
 using System.Threading.Tasks;
@@ -2184,33 +2268,35 @@ public partial class MessagePanel : Control
         _textLabel = GetNode<Label>("%TextLabel");
         _answerRow = GetNode<HBoxContainer>("%AnswerRow");
     }
+}
+```
 
-    /// <summary>Megvárja a választ, és visszaadja a sorszámát.</summary>
-    public async Task<int> Ask(string title, string text, params string[] answers)
+```csharp
+/// <summary>Megvárja a választ, és visszaadja a sorszámát.</summary>
+public async Task<int> Ask(string title, string text, params string[] answers)
+{
+    _titleLabel.Text = title;
+    _textLabel.Text = text;
+    TaskCompletionSource<int> choice = new();
+
+    for (int i = 0; i < answers.Length; i++)
     {
-        _titleLabel.Text = title;
-        _textLabel.Text = text;
-        TaskCompletionSource<int> choice = new();
-
-        for (int i = 0; i < answers.Length; i++)
-        {
-            int index = i;
-            Button button = new() { Text = answers[i] };
-            button.Pressed += () => choice.TrySetResult(index);
-            _answerRow.AddChild(button);
-        }
-
-        Show();
-        int answer = await choice.Task;
-        Hide();
-
-        foreach (Node button in _answerRow.GetChildren())
-        {
-            button.QueueFree();
-        }
-
-        return answer;
+        int index = i;
+        Button button = new() { Text = answers[i] };
+        button.Pressed += () => choice.TrySetResult(index);
+        _answerRow.AddChild(button);
     }
+
+    Show();
+    int answer = await choice.Task;
+    Hide();
+
+    foreach (Node button in _answerRow.GetChildren())
+    {
+        button.QueueFree();
+    }
+
+    return answer;
 }
 ```
 
@@ -2278,63 +2364,58 @@ await _messagePanel.Ask("Éjszakai temetőőrt keresünk", AdText, "Jelentkezem"
 await _messagePanel.Ask("A műszak rendje", RulesText, "Értem");
 ```
 
-És a metódusok:
+Az éjszakának mostantól vége is van, nemcsak eleje. A `PlayNight` a mag kiírása után:
 
 ```csharp
-private async Task PlayNight()
+_dawn.Hide();
+
+while (_night.NextPlaces.Any())
 {
-    int seed = _seed == 0 ? Random.Shared.Next() : _seed;
-    GD.Print($"Az éjszaka magja: {seed}");
-    _night = new Night(new Random(seed));
-    _dawn.Hide();
+    _night.GoTo(await _mapScreen.Choose(_night));
 
-    while (_night.NextPlaces.Any())
+    if (_night.Place.Kind == PlaceKind.Bench)
     {
-        _night.GoTo(await _mapScreen.Choose(_night));
-
-        if (_night.Place.Kind == PlaceKind.Bench)
-        {
-            await Rest();
-        }
-        else if (!await Fight())
-        {
-            return;
-        }
+        await Rest();
     }
-
-    _dawn.Show();
-    await _messagePanel.Ask("Hajnalodik", "Csend van. Reggel megkérdezik, történt-e valami. „Semmi különös”, mondod.", "Holnap is jövök");
+    else if (!await Fight())
+    {
+        return;
+    }
 }
 
-/// <summary>Igaz, ha az őr maradt talpon.</summary>
-private async Task<bool> Fight()
+_dawn.Show();
+await _messagePanel.Ask("Hajnalodik", "Csend van. Reggel megkérdezik, történt-e valami. „Semmi különös”, mondod.", "Holnap is jövök");
+```
+
+A `Fight` utolsó sora, a `return`, helyett pedig jöhet a jutalom, vagy a szégyen:
+
+```csharp
+string enemyName = battle.EnemyKind.Name;
+
+if (_night.Courage == 0)
 {
-    Battle battle = _night.StartBattle();
-    await _battleScreen.Play(battle);
-    _night.EndBattle(battle);
-    string enemyName = battle.EnemyKind.Name;
-
-    if (_night.Courage == 0)
-    {
-        string text = $"{enemyName} volt az utolsó csepp, {_night.Place.Hour} órakor. A hirdetés holnap megint megjelenik.";
-        await _messagePanel.Ask("Hazaszaladtál", text, "Jelentkezem");
-        return false;
-    }
-
-    if (_night.Place.Kind != PlaceKind.Crypt)
-    {
-        Card[] reward = [.. _night.GetReward().Select(kind => new Card(kind))];
-        Card card = await _cardChoice.Choose($"{enemyName} elaludt. Mit tanultál tőle?", reward, "Semmit");
-
-        if (card is not null)
-        {
-            _night.Cards.Add(card);
-        }
-    }
-
-    return true;
+    string text = $"{enemyName} volt az utolsó csepp, {_night.Place.Hour} órakor. A hirdetés holnap megint megjelenik.";
+    await _messagePanel.Ask("Hazaszaladtál", text, "Jelentkezem");
+    return false;
 }
 
+if (_night.Place.Kind != PlaceKind.Crypt)
+{
+    Card[] reward = [.. _night.GetReward().Select(kind => new Card(kind))];
+    Card card = await _cardChoice.Choose($"{enemyName} elaludt. Mit tanultál tőle?", reward, "Semmit");
+
+    if (card is not null)
+    {
+        _night.Cards.Add(card);
+    }
+}
+
+return true;
+```
+
+A padnál választani kell:
+
+```csharp
 private async Task Rest()
 {
     string text = "Valaki itt felejtett egy termosz teát. Még meleg.\nVagy rendet tehetsz a lapjaid között, és eggyel kevesebbet cipelsz tovább.";
@@ -2458,131 +2539,40 @@ Aki elalszik, az Johannes Brahms bölcsődalának elejére alszik el. A toronyó
 
 Húsz lap, hét ellenfél, nyolc óra. Honnan tudod, hogy a *Biztatás* megéri-e? És egyáltalán meg lehet-e nyerni?
 
-A 12. fejezetben ehhez végig kellett játszani a robottal az egész falut. Itt a szabályoknak nem kell képernyő, tehát várni sem kell. Új scene, a gyökere egy sima `Node`, a neve `Balance`. Mentsd el: `balance.tscn`. A scriptje (`Balance.cs`):
+A 12. fejezetben ehhez végig kellett játszani a robottal az egész falut. Itt a szabályoknak nem kell képernyő, tehát várni sem kell. Új scene, a gyökere egy sima `Node`, a neve `Balance`. Mentsd el: `balance.tscn`. A scriptje megint csak mér, nem a játék része: másold át a mintaprojektből a [`Balance.cs`](rest-in-peace/Balance.cs) fájlt, és tedd a node-ra. A lelke egy csata:
 
 ```csharp
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Godot;
-
-/// <summary>Robotok éjszakáznak a temetőben, hogy kiderüljön, melyik lap mennyit ér.</summary>
-public partial class Balance : Node
+/// <summary>Ugyanaz a ciklus, mint a képernyőn, csak nem vár senkire.</summary>
+private static void PlayBattle(Battle battle, Random random, Func<Battle, Random, Card> pickCard)
 {
-    private const int NightCount = 2000;
-
-    public override void _Ready()
+    while (!battle.IsOver)
     {
-        CardKind.Load();
-        EnemyKind.Load();
-        PlayNights("Kapkodó", PickAnyCard);
-        PlayNights("Figyelmes", PickBestCard);
-        GetTree().Quit();
-    }
+        battle.StartTurn();
 
-    private static void PlayNights(string robotName, Func<Battle, Random, Card> pickCard)
-    {
-        int survivedCount = 0;
-        List<(string CardName, bool IsSurvived)> results = [];
-
-        for (int seed = 1; seed <= NightCount; seed++)
+        while (pickCard(battle, random) is { } card)
         {
-            Night night = new(new Random(seed));
-            PlayNight(night, pickCard);
-            bool isSurvived = night.Courage > 0;
-            survivedCount += isSurvived ? 1 : 0;
-            results.AddRange(night.Cards.Select(card => (card.Kind.Name, isSurvived)).Distinct());
+            battle.Play(card);
         }
 
-        GD.Print($"{robotName}: {100.0 * survivedCount / NightCount:F0}%");
-
-        var cards = results
-            .GroupBy(result => result.CardName)
-            .Select(group => (Name: group.Key, Percent: group.Average(result => result.IsSurvived ? 100 : 0)))
-            .OrderByDescending(card => card.Percent);
-
-        GD.Print(string.Join("\n", cards.Select(card => $"  {card.Percent:F0}% {card.Name}")));
-    }
-
-    private static void PlayNight(Night night, Func<Battle, Random, Card> pickCard)
-    {
-        while (night.Courage > 0 && night.NextPlaces.Any())
-        {
-            Place[] places = [.. night.NextPlaces];
-            night.GoTo(places[night.Random.Next(places.Length)]);
-
-            if (night.Place.Kind == PlaceKind.Bench)
-            {
-                night.DrinkTea();
-                continue;
-            }
-
-            Battle battle = night.StartBattle();
-            PlayBattle(battle, night.Random, pickCard);
-            night.EndBattle(battle);
-
-            if (night.Courage > 0 && night.Place.Kind != PlaceKind.Crypt)
-            {
-                CardKind[] reward = night.GetReward();
-                night.Cards.Add(new Card(reward[night.Random.Next(reward.Length)]));
-            }
-        }
-    }
-
-    /// <summary>Ugyanaz a ciklus, mint a képernyőn, csak nem vár senkire.</summary>
-    private static void PlayBattle(Battle battle, Random random, Func<Battle, Random, Card> pickCard)
-    {
-        while (!battle.IsOver)
-        {
-            battle.StartTurn();
-
-            while (pickCard(battle, random) is { } card)
-            {
-                battle.Play(card);
-            }
-
-            battle.EndTurn();
-            battle.PlayEnemyTurn();
-        }
-    }
-
-    private static Card PickAnyCard(Battle battle, Random random)
-    {
-        Card[] cards = [.. battle.Deck.Hand.Where(battle.CanPlay)];
-        return cards.Length == 0 ? null : cards[random.Next(cards.Length)];
-    }
-
-    /// <summary>Az a lap, amelyik a legtöbbet éri egy csepp olajért.</summary>
-    private static Card PickBestCard(Battle battle, Random random)
-    {
-        return battle.Deck.Hand
-            .Where(battle.CanPlay)
-            .MaxBy(card => card.Kind.Effects.Sum(effect => Rate(effect, battle)) / (card.Kind.Oil + 0.3));
-    }
-
-    /// <summary>Durva becslés: nagyjából ennyi álmosítást ér a hatás.</summary>
-    private static double Rate(Effect effect, Battle battle)
-    {
-        int scare = battle.NextMove.Effects
-            .OfType<DrainEffect>()
-            .Sum(drain => drain.Times * battle.Enemy.GetDrain(drain.Amount, battle.Guard));
-
-        return effect switch
-        {
-            DrainEffect drain => drain.Times * battle.Guard.GetDrain(drain.Amount, battle.Enemy),
-            CoverEffect cover => 1.3 * Math.Clamp(scare - battle.Guard.Cover, 0, cover.Amount),
-            StatusEffect { Status: Status.Lullaby } lullaby => 2.5 * lullaby.Amount,
-            StatusEffect { Status: Status.Confused } => 0.4 * scare,
-            StatusEffect => 6,
-            DrawEffect draw => 4 * draw.Count,
-            OilEffect oil => 5 * oil.Amount,
-            _ => 0
-        };
+        battle.EndTurn();
+        battle.PlayEnemyTurn();
     }
 }
 ```
 
-A `PlayBattle` ugyanaz a recept, mint a `BattleScreen` osztály `Play` metódusa, csak a `Wait` sorok hiányoznak belőle. A két robot egyetlen metódusban különbözik: melyik lapot játsszák ki. A **Kapkodó** bármit, amire telik. A **Figyelmes** megnézi, mire készül a másik, és azt a lapot választja, amelyik egy csepp olajért a legtöbbet éri.
+Ugyanaz a recept, mint a `BattleScreen` osztály `Play` metódusa, csak a `Wait` sorok hiányoznak belőle. A két robot egyetlen metódusban különbözik: melyik lapot játsszák ki. A **Kapkodó** bármit, amire telik. A **Figyelmes** megnézi, mire készül a másik, és azt a lapot választja, amelyik egy csepp olajért a legtöbbet éri:
+
+```csharp
+/// <summary>Az a lap, amelyik a legtöbbet éri egy csepp olajért.</summary>
+private static Card PickBestCard(Battle battle, Random random)
+{
+    return battle.Deck.Hand
+        .Where(battle.CanPlay)
+        .MaxBy(card => card.Kind.Effects.Sum(effect => Rate(effect, battle)) / (card.Kind.Oil + 0.3));
+}
+```
+
+Hogy egy hatás mennyit ér, azt a `Rate` metódus becsüli meg, álmosításban számolva.
 
 Futtasd **F6**-tal. Kétszer kétezer éjszaka pár másodperc:
 

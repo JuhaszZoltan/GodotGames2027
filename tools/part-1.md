@@ -39,6 +39,8 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 
 **A kész projektek.** Minden játék kész Godot-projektje letölthető, a képekkel, a betűtípusokkal és a hangokkal együtt: **GodotGamesFiles2027** néven, a [legfrissebb kiadás](https://github.com/JuhaszZoltan/GodotGames2027/releases/latest) oldaláról. A fejezetekben ezt hívjuk mintaprojektnek. Csomagold ki, és a Godot Project Managerében az **Import** gombbal nyisd meg a játék mappájában lévő `project.godot` fájlt.
 
+**Hogyan olvasd a kódot?** A hosszabb scriptek darabokban jönnek: előbb az osztály a mezőivel, aztán a metódusok, mindegyik a saját magyarázata mellett. Az új darab az osztály záró kapcsos zárójele elé kerül, a már meglévő metódus új változata pedig a régi helyére. A fájlnevek linkek: a kész játék fájlja nyílik meg belőlük, amelyben menet közben több van, mint nálad.
+
 **A szerkesztő nyelve.** A jegyzet az angol felületet mutatja, mert a dokumentáció és a legtöbb videó is azt használja. Az átállítás az első fejezetben van.
 
 **Mi mit jelent?**

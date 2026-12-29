@@ -44,7 +44,7 @@ Két script osztozik a munkán. A `Board` a tábla: tudja, hol a kígyó, hol az
 ## 4.2. Új projekt és beállítások
 
 1. **Project Name:** `Snake`, **Renderer:** **Compatibility**.
-2. A mintaprojektből másold át az `images`, a `fonts` és a `sounds` mappát.
+2. A [mintaprojektből](snake) másold át az `images`, a `fonts` és a `sounds` mappát.
 3. **Project Settings > Display > Window**: az **Aspect** legyen **keep**.
 4. Az **Input Map** fülön vegyél fel öt műveletet: `action` (**Szóköz**), `turn_left`, `turn_right`, `turn_up`, `turn_down`. A négy fordulás kapja meg a nyilat és a **WASD** megfelelő betűjét is.
 
@@ -58,7 +58,7 @@ Két script osztozik a munkán. A `Board` a tábla: tudja, hol a kígyó, hol az
 
 A tábla 30 oszlop és 15 sor, egy mező 36 képpont széles. Ez összesen 1080 × 540 képpont, és fölötte marad hely a pontszámnak.
 
-Csatolj scriptet a `Board` node-hoz (`Board.cs`):
+Csatolj scriptet a `Board` node-hoz ([`Board.cs`](snake/Board.cs)):
 
 ```csharp
 using System.Collections.Generic;
@@ -158,7 +158,7 @@ A `QueueRedraw` jelzi a Godotnak, hogy a rajz elavult, ezért az a képkocka vé
 Most jöhet az óra:
 
 1. A `Game` alá tegyél egy `Timer` node-ot, a neve `StepTimer`, a **Wait Time** `0.16`.
-2. Csatolj scriptet a `Game` node-hoz (`Game.cs`):
+2. Csatolj scriptet a `Game` node-hoz ([`Game.cs`](snake/Game.cs)):
 
 ```csharp
 using Godot;
@@ -329,7 +329,7 @@ A `_Draw` metódusban a kígyó elé, tehát a `foreach` fölé:
 DrawTextureRect(_foodTexture, GetCellRect(_food), false, InkColor);
 ```
 
-A `Step` bővül, a `PlaceFood` új:
+A növekedéshez semmit sem kell hozzátenni. Elég, ha evéskor **nem** vesszük el a farok végét. A `Step` ezért megnézi, az almára lép-e a fej:
 
 ```csharp
 /// <summary>Egy lépés: elöl új fej, hátul eggyel rövidebb, kivéve ha evett.</summary>
@@ -357,7 +357,11 @@ public void Step()
 
     QueueRedraw();
 }
+```
 
+A következő alma helyét egy új metódus sorsolja ki:
+
+```csharp
 private void PlaceFood()
 {
     List<Vector2I> freeCells = [];
@@ -379,11 +383,9 @@ private void PlaceFood()
 }
 ```
 
+Összegyűjti a szabad mezőket, és közülük sorsol egyet. Egyszerűbbnek tűnik addig dobálni véletlen mezőket, amíg egy szabadot nem találunk, csakhogy egy hosszú kígyónál az már sokáig tarthat.
+
 Fordíts egyet, jelöld ki a `Board` node-ot, és húzd az `apple.svg` képet a **Food Texture** mezőre.
-
-A növekedéshez semmit sem kell hozzátenni. Elég, ha evéskor **nem** vesszük el a farok végét.
-
-A `PlaceFood` összegyűjti a szabad mezőket, és közülük sorsol egyet. Egyszerűbbnek tűnik addig dobálni véletlen mezőket, amíg egy szabadot nem találunk, csakhogy egy hosszú kígyónál az már sokáig tarthat.
 
 > **Miért fehér az alma képe?** A `DrawTextureRect` utolsó értéke egy szín, amellyel a kép minden képpontját megszorozza. A fehér bármilyen színt felvesz, ezért ugyanabból a képből sötét alma és halvány árnyék is lehet. Ez utóbbira a 4.10. pontban lesz szükség.
 
@@ -404,7 +406,7 @@ private static bool IsInside(Vector2I cell)
 }
 ```
 
-A `Step` és a `PlaceFood` bővül:
+A `Step` ezzel dönti el, vége van-e a játéknak:
 
 ```csharp
 /// <summary>Egy lépés: elöl új fej, hátul eggyel rövidebb, kivéve ha evett.</summary>
@@ -438,7 +440,15 @@ public void Step()
 
     QueueRedraw();
 }
+```
 
+A falnak ütközés négy összehasonlítás, az önmagába harapás egyetlen kérdés: benne van-e az új fej a listában? A rácson ennyi az egész.
+
+**A sorrend számít.** Először eltűnik a farok vége, és csak utána nézzük meg, szabad-e az új mező. Így a fej odaléphet, ahonnan a farok épp ellép. Ha fordítva csinálnánk, a szorosan körbe tekeredő kígyó egy üres mezőn halna meg.
+
+A `PlaceFood` végén is van egy új feltétel, a sorsolás előtt:
+
+```csharp
 private void PlaceFood()
 {
     List<Vector2I> freeCells = [];
@@ -467,11 +477,7 @@ private void PlaceFood()
 }
 ```
 
-A falnak ütközés négy összehasonlítás, az önmagába harapás egyetlen kérdés: benne van-e az új fej a listában? A rácson ennyi az egész.
-
-**A sorrend számít.** Először eltűnik a farok vége, és csak utána nézzük meg, szabad-e az új mező. Így a fej odaléphet, ahonnan a farok épp ellép. Ha fordítva csinálnánk, a szorosan körbe tekeredő kígyó egy üres mezőn halna meg.
-
-A `PlaceFood` elejére azért került feltétel, mert egyszer elfogyhatnak a szabad mezők. A 446. alma után a kígyó betölti a táblát, és nincs hová tenni a következőt. Valószínűtlen? Igen, de a feltétel nélkül épp a tökéletes játék végén állna meg hibaüzenettel a program.
+Erre azért van szükség, mert egyszer elfogyhatnak a szabad mezők. A 446. alma után a kígyó betölti a táblát, és nincs hová tenni a következőt. Valószínűtlen? Igen, de a feltétel nélkül épp a tökéletes játék végén állna meg hibaüzenettel a program.
 
 ![Egyetlen ütem](img/step-flow.svg)
 
@@ -526,7 +532,7 @@ A `_direction` mező elveszíti a kezdőértékét, mert mostantól a `Reset` á
 private Vector2I _direction;
 ```
 
-A `_Ready` tartalma átkerül a `Reset` metódusba, a `Step` pedig jelez az evésről:
+A `_Ready` tartalma átkerül a `Reset` metódusba:
 
 ```csharp
 public override void _Ready()
@@ -549,38 +555,15 @@ public void Reset()
     PlaceFood();
     QueueRedraw();
 }
+```
 
-/// <summary>Egy lépés: elöl új fej, hátul eggyel rövidebb, kivéve ha evett.</summary>
-public void Step()
+A `Step` pedig jelez az evésről. Csak a végén lévő feltétel bővül egy sorral:
+
+```csharp
+if (hasEaten)
 {
-    if (_turns.Count > 0)
-    {
-        _direction = _turns.Dequeue();
-    }
-
-    Vector2I head = _body[0] + _direction;
-    bool hasEaten = head == _food;
-
-    if (!hasEaten)
-    {
-        _body.RemoveAt(_body.Count - 1);
-    }
-
-    if (!IsInside(head) || _body.Contains(head))
-    {
-        EmitSignal(SignalName.Ended);
-        return;
-    }
-
-    _body.Insert(0, head);
-
-    if (hasEaten)
-    {
-        EmitSignal(SignalName.Ate);
-        PlaceFood();
-    }
-
-    QueueRedraw();
+    EmitSignal(SignalName.Ate);
+    PlaceFood();
 }
 ```
 
@@ -601,7 +584,7 @@ private GameState _state = GameState.Waiting;
 private int _score;
 ```
 
-A metódusok:
+A `_Ready` megkeresi a feliratokat, és mindkét jelzésre feliratkozik. Az időzítőt viszont már nem ő indítja el:
 
 ```csharp
 public override void _Ready()
@@ -616,7 +599,11 @@ public override void _Ready()
     _board.Ended += OnBoardEnded;
     _stepTimer.Timeout += _board.Step;
 }
+```
 
+A Szóköz az állapottól függően mást csinál. A fordulások csak játék közben számítanak, máskor a `TurnSnake` meg sem hívódik:
+
+```csharp
 public override void _UnhandledInput(InputEvent @event)
 {
     if (@event.IsActionPressed("action"))
@@ -642,7 +629,11 @@ private void OnActionPressed()
             break;
     }
 }
+```
 
+Három dolog történhet: elindul a játék, elfogy egy alma, vagy vége van. Mindegyiknek jut egy metódus:
+
+```csharp
 private void StartGame()
 {
     _score = 0;
@@ -664,7 +655,11 @@ private void OnBoardEnded()
     _stepTimer.Stop();
     ShowMessage($"Vége: {_score} pont\nSzóköz: új játék");
 }
+```
 
+És a kettő, amelyik a képernyőre ír:
+
+```csharp
 private void ShowScore()
 {
     _scoreLabel.Text = $"PONT {_score:000}";
@@ -676,8 +671,6 @@ private void ShowMessage(string text)
     _messagePanel.Show();
 }
 ```
-
-A `_stepTimer.Start();` a `_Ready` végéről a `StartGame` metódusba került. A fordulások csak játék közben számítanak, máskor a `TurnSnake` meg sem hívódik.
 
 A `{_score:000}` három számjegyre egészíti ki a számot: `7` helyett `007` jelenik meg, ahogy a régi kijelzőkön.
 
@@ -706,7 +699,7 @@ A `_Ready` végére:
 _firstStepTime = _stepTimer.WaitTime;
 ```
 
-És a metódusok:
+A Szóköznek két új esete van, a szünet és a folytatás:
 
 ```csharp
 private void OnActionPressed()
@@ -728,7 +721,11 @@ private void OnActionPressed()
             break;
     }
 }
+```
 
+A szünet annyi, hogy megáll az óra. A kígyó magától nem mozog, ezért mást nem kell leállítani. Az indulás és a folytatás is közös, a `StartGame` csak előkészít, és átadja a stafétát a `Continue` metódusnak:
+
+```csharp
 private void StartGame()
 {
     _score = 0;
@@ -750,7 +747,11 @@ private void Pause()
     _stepTimer.Stop();
     ShowMessage("Szünet\nSzóköz: folytatás");
 }
+```
 
+Végül a gyorsulás:
+
+```csharp
 private void OnBoardAte()
 {
     _score++;
@@ -758,8 +759,6 @@ private void OnBoardAte()
     _stepTimer.WaitTime = Mathf.Max(_stepTimer.WaitTime - _speedUp, _shortestStepTime);
 }
 ```
-
-A szünet itt ennyi: megáll az óra. A kígyó magától nem mozog, ezért mást nem kell leállítani. Az indulás és a folytatás is közös, a `StartGame` csak előkészít, és átadja a stafétát a `Continue` metódusnak.
 
 Minden alma 0,002 másodperccel rövidíti az ütemet, 0,16-ról indulva. A 45. alma után elérjük a 0,07-et, annál gyorsabb már nem lesz. A `Mathf.Max` a két érték közül a nagyobbat adja, ezért nem csökkenhet tovább.
 
@@ -771,7 +770,7 @@ A Flappyban a rekord a kilépésig élt. Ami tovább kell, azt a lemezre kell í
 
 Nem mindegy, hová. A `res://` a projekt mappája, de a kész, exportált játékban ez már csak olvasható. A `user://` ezzel szemben minden játéknak saját, írható mappa a játékos gépén. Windowson a `Snake` projekté itt van: `%APPDATA%\Godot\app_userdata\Snake`. Nem kell megjegyezned, a **Project > Open User Data Folder** megnyitja.
 
-A mentés JSON lesz, mint A Ködhágó története, csak most írjuk is, nem csak olvassuk. Hozz létre egy új osztályt `SaveData.cs` néven, ugyanúgy, ahogy ott a `Story.cs` készült:
+A mentés JSON lesz, mint A Ködhágó története, csak most írjuk is, nem csak olvassuk. Hozz létre egy új osztályt [`SaveData.cs`](snake/SaveData.cs) néven, ugyanúgy, ahogy ott a `Story.cs` készült. Az első fele a beolvasás:
 
 ```csharp
 using System.Text.Json;
@@ -803,28 +802,33 @@ public class SaveData
             return new SaveData();
         }
     }
-
-    public void Save()
-    {
-        using FileAccess file = FileAccess.Open(FilePath, FileAccess.ModeFlags.Write);
-
-        if (file is null)
-        {
-            GD.PushWarning($"Nem sikerült menteni: {FileAccess.GetOpenError()}");
-            return;
-        }
-
-        file.StoreString(JsonSerializer.Serialize(this));
-    }
 }
 ```
 
-Ez nem node, csak egy hétköznapi C#-osztály. Négy dologra figyelj benne:
+Ez nem node, csak egy hétköznapi C#-osztály. Három dologra figyelj benne:
 
 - **A fájl hiányozhat.** Az első indításkor még nincs mentés, ez nem hiba. Olyankor üres `SaveData` jön létre, nulla rekorddal.
 - **A fájl sérült is lehet.** Kikapcsolták a gépet írás közben, vagy valaki belenyúlt. A `JsonSerializer` ilyenkor kivételt dob, mi pedig figyelmeztetünk, és tiszta lappal indulunk. A játékos inkább elveszít egy rekordot, mint hogy el se induljon a játék.
 - **A beolvasás most nem szigorú.** A történetnél minden ismeretlen vagy hiányzó név hiba volt, mert azt mi írtuk. A mentést viszont a játék egy régebbi változata is írhatta. Amit nem ismer, azt átugorja, ami hiányzik, az az alapértékén marad.
-- **A `using` lezárja a fájlt.** Amíg nyitva van, a tartalma nem biztos, hogy a lemezen van. A `using` a metódus végén mindenképp bezárja.
+
+A másik fele a mentés:
+
+```csharp
+public void Save()
+{
+    using FileAccess file = FileAccess.Open(FilePath, FileAccess.ModeFlags.Write);
+
+    if (file is null)
+    {
+        GD.PushWarning($"Nem sikerült menteni: {FileAccess.GetOpenError()}");
+        return;
+    }
+
+    file.StoreString(JsonSerializer.Serialize(this));
+}
+```
+
+**A `using` lezárja a fájlt.** Amíg nyitva van, a tartalma nem biztos, hogy a lemezen van. A `using` a metódus végén mindenképp bezárja.
 
 A `Game.cs` új mezői:
 
@@ -896,29 +900,22 @@ private static readonly Color ShadowColor = new("9fae76");
 private static readonly Color EyeColor = new("bccb8d");
 ```
 
-A `_Draw` vége és két új metódus:
+A `_Draw` végéről kikerül az alma és a `foreach`, helyettük két új metódust hívunk:
 
 ```csharp
-public override void _Draw()
-{
-    for (int x = 0; x < Columns; x++)
-    {
-        for (int y = 0; y < Rows; y++)
-        {
-            DrawRect(GetCellRect(new Vector2I(x, y)).Grow(-1), GridColor);
-        }
-    }
+Rect2 frame = new(0, 0, Columns * CellSize, Rows * CellSize);
+DrawRect(frame.Grow(4), InkColor, false, 4);
 
-    Rect2 frame = new(0, 0, Columns * CellSize, Rows * CellSize);
-    DrawRect(frame.Grow(4), InkColor, false, 4);
+DrawSetTransform(new Vector2(4, 4));
+DrawPieces(ShadowColor);
+DrawSetTransform(Vector2.Zero);
+DrawPieces(InkColor);
+DrawEyes();
+```
 
-    DrawSetTransform(new Vector2(4, 4));
-    DrawPieces(ShadowColor);
-    DrawSetTransform(Vector2.Zero);
-    DrawPieces(InkColor);
-    DrawEyes();
-}
+**Az árnyék.** A `DrawSetTransform` eltolja mindazt, amit utána rajzolunk. Előbb négy képponttal arrébb, halványan, aztán a helyén, sötéten. Ugyanaz a metódus kétszer, más színnel:
 
+```csharp
 private void DrawPieces(Color color)
 {
     DrawTextureRect(_foodTexture, GetCellRect(_food), false, color);
@@ -929,7 +926,13 @@ private void DrawPieces(Color color)
         DrawRect(link.Grow(-4), color);
     }
 }
+```
 
+**Az összefüggő test.** Két szomszédos kockát egyetlen téglalappal rajzolunk ki. A `Merge` azt a legkisebb téglalapot adja, amelyben mindkettő benne van. Az első és a második, a második és a harmadik, és így tovább: a téglalapok átfedik egymást, ezért a kanyarokban sem marad hézag.
+
+**A szem.** A `forward.Orthogonal()` a haladási irányra merőleges irány. A két szem ennek mentén kerül jobbra és balra, így magától fordul a fejjel:
+
+```csharp
 private void DrawEyes()
 {
     Vector2 forward = _direction;
@@ -941,12 +944,6 @@ private void DrawEyes()
     DrawRect(new Rect2(center - side - eyeSize / 2, eyeSize), EyeColor);
 }
 ```
-
-**Az összefüggő test.** Két szomszédos kockát egyetlen téglalappal rajzolunk ki. A `Merge` azt a legkisebb téglalapot adja, amelyben mindkettő benne van. Az első és a második, a második és a harmadik, és így tovább: a téglalapok átfedik egymást, ezért a kanyarokban sem marad hézag.
-
-**Az árnyék.** A `DrawSetTransform` eltolja mindazt, amit utána rajzolunk. Előbb négy képponttal arrébb, halványan, aztán a helyén, sötéten. Ugyanaz a metódus kétszer, más színnel.
-
-**A szem.** A `forward.Orthogonal()` a haladási irányra merőleges irány. A két szem ennek mentén kerül jobbra és balra, így magától fordul a fejjel.
 
 ## 4.11. Hang
 
@@ -972,7 +969,7 @@ Az ilyen cserélhető kinézet neve **skin**. A játékos az elején választ k�
 
 ### Saját erőforrás
 
-Mi változik a két kinézet között? A neve, négy szín, három kép és egy hang. Ezt a kilenc adatot fogjuk össze egy új osztályba, a `BoardSkin.cs` fájlban:
+Mi változik a két kinézet között? A neve, négy szín, három kép és egy hang. Ezt a kilenc adatot fogjuk össze egy új osztályba, a [`BoardSkin.cs`](snake/BoardSkin.cs) fájlban:
 
 ```csharp
 using Godot;
@@ -1006,7 +1003,7 @@ Fordíts (kalapács), aztán készítsd el a két skint:
 
 1. Nézd meg, hogy az `images` mappában ott van-e a `duckling.svg` és a `mother-duck.svg`, a `sounds` mappában pedig a `peep.wav`. Ha az elején nem az egész mappákat másoltad át, most hozd át őket a mintaprojektből.
 2. A **FileSystem** ablakban hozz létre egy `skins` mappát.
-3. Jobb gomb a mappán, **Create New > Resource…**. Keresd meg a `BoardSkin` sort, **Create**, a neve pedig `display.tres`. Ugyanígy a másik: `ducks.tres`.
+3. Jobb gomb a mappán, **Create New > Resource…**. Keresd meg a `BoardSkin` sort, **Create**, a neve pedig [`display.tres`](snake/skins/display.tres). Ugyanígy a másik: [`ducks.tres`](snake/skins/ducks.tres).
 4. Kattints duplán az egyikre. Az Inspectorban most nem egy node, hanem a skin adatai látszanak. Töltsd ki, és mentsd el fent a lemez ikonnal (**Save**). Aztán jöhet a másik.
 
 | Tulajdonság | `display.tres` | `ducks.tres` |
@@ -1046,7 +1043,7 @@ public void SetSkin(BoardSkin skin)
 }
 ```
 
-A rajzolás kettéválik:
+A rajzolás kettéválik. Ha a skinnek nincs képe a testhez, a `DrawSnake` fut le, különben a `DrawDucks`:
 
 ```csharp
 public override void _Draw()
@@ -1071,7 +1068,11 @@ public override void _Draw()
         DrawDucks();
     }
 }
+```
 
+A `DrawSnake` a régi `_Draw` vége:
+
+```csharp
 private void DrawSnake()
 {
     DrawSetTransform(new Vector2(4, 4));
@@ -1080,29 +1081,22 @@ private void DrawSnake()
     DrawPieces(_skin.InkColor);
     DrawEyes();
 }
+```
 
-private void DrawPieces(Color color)
-{
-    DrawTextureRect(_skin.FoodTexture, GetCellRect(_food), false, color);
+A `DrawPieces` és a `DrawEyes` marad a régi, csak a képet és a szem színét is a skintől kérik. Három sor változik bennük:
 
-    for (int i = 1; i < _body.Count; i++)
-    {
-        Rect2 link = GetCellRect(_body[i - 1]).Merge(GetCellRect(_body[i]));
-        DrawRect(link.Grow(-4), color);
-    }
-}
+```csharp
+DrawTextureRect(_skin.FoodTexture, GetCellRect(_food), false, color);
+```
 
-private void DrawEyes()
-{
-    Vector2 forward = _direction;
-    Vector2 center = GetCellRect(_body[0]).GetCenter() + forward * 5;
-    Vector2 side = forward.Orthogonal() * 6;
-    Vector2 eyeSize = new(6, 6);
+```csharp
+DrawRect(new Rect2(center + side - eyeSize / 2, eyeSize), _skin.BackgroundColor);
+DrawRect(new Rect2(center - side - eyeSize / 2, eyeSize), _skin.BackgroundColor);
+```
 
-    DrawRect(new Rect2(center + side - eyeSize / 2, eyeSize), _skin.BackgroundColor);
-    DrawRect(new Rect2(center - side - eyeSize / 2, eyeSize), _skin.BackgroundColor);
-}
+A kacsák rajzolása egészen új:
 
+```csharp
 private void DrawDucks()
 {
     DrawTextureRect(_skin.FoodTexture, GetCellRect(_food), false);
@@ -1122,8 +1116,6 @@ private void DrawDuck(Texture2D texture, Vector2I cell, Vector2 direction)
     DrawTexture(texture, -texture.GetSize() / 2);
 }
 ```
-
-A `DrawSnake` a régi `_Draw` vége. Ha a skinnek nincs képe a testhez, ez fut le, különben a `DrawDucks`.
 
 **Merre nézzen a kacsa?** Mindegyik arra, amerre az előtte úszó van: `_body[i - 1] - _body[i]`. A képeken jobbra néznek, ez a nulla fok, a többit az `Angle` adja meg. A `DrawSetTransform` most nemcsak eltolja a rajzot, hanem el is forgatja. A nullpont a mező közepére kerül, ezért kell a képet a saját mérete felével visszahúzni.
 
@@ -1191,7 +1183,11 @@ private void ChooseSkin(InputEvent @event)
         _saveData.Save();
     }
 }
+```
 
+Az öltözés sorra veszi mindazt, ami a skintől függ: a táblát, a hátteret, a hangot, a feliratokat és a panelt:
+
+```csharp
 private void WearSkin(int index)
 {
     // Az utolsó után az első jön, az első előtt az utolsó.
@@ -1213,7 +1209,15 @@ private void WearSkin(int index)
 
     ShowMenu();
 }
+```
 
+- A **`Mathf.PosMod`** osztási maradék, de sosem negatív. Két skinnél a 2-ből 0 lesz, a -1-ből 1. Így a lista körbeér, és az sem baj, ha valaki 99-et ír a mentésbe.
+- Az **`AddThemeColorOverride`** ugyanaz, mint az Inspectorban a **Theme Overrides > Colors > Font Color**, csak kódból.
+- A panel kerete és háttere a `StyleBoxFlat` két tulajdonsága. A `GetThemeStylebox` azt adja vissza, amelyet a felirat elkészítésekor beállítottál.
+
+A panel szövege a választott skin nevét is kiírja, szünetben is:
+
+```csharp
 private void ShowMenu()
 {
     string title = _skins[_saveData.SkinIndex].Title;
@@ -1230,10 +1234,6 @@ private void Pause()
     ShowMenu();
 }
 ```
-
-- A **`Mathf.PosMod`** osztási maradék, de sosem negatív. Két skinnél a 2-ből 0 lesz, a -1-ből 1. Így a lista körbeér, és az sem baj, ha valaki 99-et ír a mentésbe.
-- Az **`AddThemeColorOverride`** ugyanaz, mint az Inspectorban a **Theme Overrides > Colors > Font Color**, csak kódból.
-- A panel kerete és háttere a `StyleBoxFlat` két tulajdonsága. A `GetThemeStylebox` azt adja vissza, amelyet a felirat elkészítésekor beállítottál.
 
 Fordíts, jelöld ki a `Game` node-ot, és nyisd le a **Skins** listát. Kétszer **Add Element**, aztán húzd bele a `display.tres` és a `ducks.tres` fájlt.
 

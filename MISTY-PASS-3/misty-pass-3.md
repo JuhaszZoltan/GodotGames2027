@@ -33,7 +33,7 @@ A programozónak is jut új feladat. Honnan tudod, hogy a főnök nem túl erős
 
 ## 10.1. A terv
 
-> **Vigyázat:** a rajz most a történet végét is elárulja. Ha előbb játszanál, futtasd a mintaprojektet.
+> **Vigyázat:** a rajz most a történet végét is elárulja. Ha előbb játszanál, futtasd a [mintaprojektet](misty-pass-3).
 
 ![A harmadik rész folyamatábrája](img/story-chart-3.svg)
 
@@ -84,7 +84,7 @@ Az asztali szerepjátékosok előtt fekszik egy lap, amelyen rajta van minden sz
 
 ![A harcos lapja az első szinten](img/sheet.svg)
 
-A lap közepén a mozdulatok vannak, kezdjük velük. `Move.cs`:
+A lap közepén a mozdulatok vannak, kezdjük velük. [`Move.cs`](misty-pass-3/Move.cs):
 
 ```csharp
 /// <summary>Egy mozdulat a harcban: támadás, gyógyítás vagy csel.</summary>
@@ -107,7 +107,7 @@ Egyetlen `record` ír le mindent, a kardvágástól az imáig. Ami egy mozdulatr
 - **Az `int?`** olyan szám, amely hiányozhat. A sima `int` hiányzó adatnál nulla lenne, csakhogy a nulla mást jelent: a nulla bónusszal még dobni kell, a hiányzóval nem.
 - **Az `Attacks = 1`** azt mondja meg, mennyi legyen, ha nincs a fájlban. Egy támadás a szokásos, ezt nem kell minden mozdulathoz odaírni.
 
-`Sheet.cs`:
+[`Sheet.cs`](misty-pass-3/Sheet.cs):
 
 ```csharp
 /// <summary>Karakterlap: minden szám, amely a harchoz kell. Hősnek és ellenfélnek egyforma.</summary>
@@ -122,7 +122,7 @@ A `WeaponBonus` a 10.9. pontig nulla marad.
 
 ### Az ellenfelek
 
-A lap jó hír: hősnek és goblinnak ugyanolyan van. Az `enemies.json` a projekt gyökerébe kerül:
+A lap jó hír: hősnek és goblinnak ugyanolyan van. Az [`enemies.json`](misty-pass-3/enemies.json) a projekt gyökerébe kerül:
 
 ```json
 {
@@ -146,7 +146,7 @@ A lap jó hír: hősnek és goblinnak ugyanolyan van. Az `enemies.json` a projek
 }
 ```
 
-Mind a háromnak egyetlen mozdulata van, de semmi sem tiltja, hogy több legyen. Az `Enemy.cs` pedig a `HeroClass` testvére:
+Mind a háromnak egyetlen mozdulata van, de semmi sem tiltja, hogy több legyen. Az [`Enemy.cs`](misty-pass-3/Enemy.cs) pedig a `HeroClass` testvére:
 
 ```csharp
 using System.Collections.Generic;
@@ -166,7 +166,7 @@ public record Enemy(string Name, string Image, Sheet Sheet)
 
 ### A hősök
 
-Szintlépéskor több az életerő, és új mozdulatok jönnek. Ezt a legegyszerűbb úgy leírni, hogy minden szintnek *teljes* lapja van. A harcos a `classes.json` új változatában:
+Szintlépéskor több az életerő, és új mozdulatok jönnek. Ezt a legegyszerűbb úgy leírni, hogy minden szintnek *teljes* lapja van. A harcos a [`classes.json`](misty-pass-3/classes.json) új változatában:
 
 ```json
   "fighter": {
@@ -251,7 +251,7 @@ Két metódusnak lehet ugyanaz a neve, ha más paramétert várnak. A `Dice.Roll
 
 ![Egy támadás menete](img/attack-flow.svg)
 
-Aki harcol, annak a lapja nem változik. Ami változik, azt a `Combatant` tartja számon: a sebeit, és hogy miből mennyit használt el. `Combatant.cs`:
+Aki harcol, annak a lapja nem változik. Ami változik, azt a `Combatant` tartja számon: a sebeit, és hogy miből mennyit használt el. A [`Combatant.cs`](misty-pass-3/Combatant.cs) eleje:
 
 ```csharp
 using System;
@@ -276,80 +276,91 @@ public class Combatant(string name, Sheet sheet)
     public bool HasAdvantage { get; private set; }
 
     public bool IsDown => HitPoints == 0;
-
-    public int? GetUsesLeft(Move move)
-    {
-        return move.Uses - _used.GetValueOrDefault(move);
-    }
-
-    /// <summary>Van-e értelme most ennek a mozdulatnak?</summary>
-    public bool CanUse(Move move)
-    {
-        bool isWasted = move.Damage is null
-            && (move.Healing is not null ? HitPoints == Sheet.HitPoints : HasAdvantage);
-
-        return !isWasted && (GetUsesLeft(move) is null or > 0);
-    }
-
-    /// <summary>Levonja a mozdulatot a készletből, és megadja, amit nem a támadás ad.</summary>
-    public int Use(Move move)
-    {
-        _used[move] = _used.GetValueOrDefault(move) + 1;
-
-        if (move.Damage is null)
-        {
-            HasAdvantage = HasAdvantage || move.GivesAdvantage;
-        }
-
-        if (move.Healing is null)
-        {
-            return 0;
-        }
-
-        int healing = Math.Min(Dice.Roll(move.Healing), Sheet.HitPoints - HitPoints);
-        HitPoints += healing;
-        return healing;
-    }
-
-    /// <summary>Egyetlen támadás: dobás, találat, sebzés.</summary>
-    public Attack Attack(Combatant target, Move move)
-    {
-        bool hasAdvantage = HasAdvantage && move.Bonus is not null;
-        int roll = 0;
-
-        if (move.Bonus is not null)
-        {
-            roll = hasAdvantage ? Math.Max(Dice.Roll(20), Dice.Roll(20)) : Dice.Roll(20);
-            HasAdvantage = false;
-        }
-
-        int total = roll + (move.Bonus ?? 0) + Sheet.WeaponBonus;
-        bool isCritical = roll == 20;
-        bool isHit = move.Bonus is null || isCritical || (roll > 1 && total >= target.Sheet.Armor);
-
-        if (!isHit)
-        {
-            return new Attack(roll, total, false, false, 0);
-        }
-
-        int times = isCritical ? 2 : 1;
-        int damage = Dice.Roll(move.Damage, times) + Sheet.WeaponBonus;
-
-        if (hasAdvantage && move.SneakDamage is not null)
-        {
-            damage += Dice.Roll(move.SneakDamage, times);
-        }
-
-        target.HitPoints = Math.Max(0, target.HitPoints - damage);
-        HasAdvantage = HasAdvantage || move.GivesAdvantage;
-        return new Attack(roll, total, true, isCritical, damage);
-    }
 }
 ```
 
-- **Az `Attack` metódus egy `Attack` rekordot ad vissza.** Az egyik ige, a másik főnév. A rekordban minden benne van, amit a képernyőnek majd meg kell mutatnia, pedig ez az osztály nem is tudja, hogy lesz képernyő.
+Az `Attack` egy rekord: egy támadás eredménye. Minden benne van, amit a képernyőnek majd meg kell mutatnia, pedig ez az osztály nem is tudja, hogy lesz képernyő.
+
+**Miből mennyi maradt?** Három metódus foglalkozik a készlettel:
+
+```csharp
+public int? GetUsesLeft(Move move)
+{
+    return move.Uses - _used.GetValueOrDefault(move);
+}
+
+/// <summary>Van-e értelme most ennek a mozdulatnak?</summary>
+public bool CanUse(Move move)
+{
+    bool isWasted = move.Damage is null
+        && (move.Healing is not null ? HitPoints == Sheet.HitPoints : HasAdvantage);
+
+    return !isWasted && (GetUsesLeft(move) is null or > 0);
+}
+
+/// <summary>Levonja a mozdulatot a készletből, és megadja, amit nem a támadás ad.</summary>
+public int Use(Move move)
+{
+    _used[move] = _used.GetValueOrDefault(move) + 1;
+
+    if (move.Damage is null)
+    {
+        HasAdvantage = HasAdvantage || move.GivesAdvantage;
+    }
+
+    if (move.Healing is null)
+    {
+        return 0;
+    }
+
+    int healing = Math.Min(Dice.Roll(move.Healing), Sheet.HitPoints - HitPoints);
+    HitPoints += healing;
+    return healing;
+}
+```
+
 - **A `_used` szótár kulcsa maga a mozdulat.** Mivel a `Combatant` minden harchoz újonnan készül, a készletek maguktól megtelnek, és a sebek is begyógyulnak.
 - **A `GetUsesLeft`** `null`-t ad, ha a mozdulat korlátlan. Egy hiányzó számból bármit kivonva a végeredmény is hiányzik, ehhez nem kellett `if`.
+
+**A támadás.** Ugyanaz, mint az ábrán, fentről lefelé: dobás, találat, sebzés.
+
+```csharp
+/// <summary>Egyetlen támadás: dobás, találat, sebzés.</summary>
+public Attack Attack(Combatant target, Move move)
+{
+    bool hasAdvantage = HasAdvantage && move.Bonus is not null;
+    int roll = 0;
+
+    if (move.Bonus is not null)
+    {
+        roll = hasAdvantage ? Math.Max(Dice.Roll(20), Dice.Roll(20)) : Dice.Roll(20);
+        HasAdvantage = false;
+    }
+
+    int total = roll + (move.Bonus ?? 0) + Sheet.WeaponBonus;
+    bool isCritical = roll == 20;
+    bool isHit = move.Bonus is null || isCritical || (roll > 1 && total >= target.Sheet.Armor);
+
+    if (!isHit)
+    {
+        return new Attack(roll, total, false, false, 0);
+    }
+
+    int times = isCritical ? 2 : 1;
+    int damage = Dice.Roll(move.Damage, times) + Sheet.WeaponBonus;
+
+    if (hasAdvantage && move.SneakDamage is not null)
+    {
+        damage += Dice.Roll(move.SneakDamage, times);
+    }
+
+    target.HitPoints = Math.Max(0, target.HitPoints - damage);
+    HasAdvantage = HasAdvantage || move.GivesAdvantage;
+    return new Attack(roll, total, true, isCritical, damage);
+}
+```
+
+Az `Attack` metódus egy `Attack` rekordot ad vissza. Az egyik ige, a másik főnév.
 
 ### Mennyit ér az előny?
 
@@ -396,7 +407,7 @@ public Move PickMove()
 A `Last` hátulról keres, ezért tettük a legerősebb mozdulatot a lista végére. Az ellenfél később is ezt hívja majd, most viszont a hőseink is.
 
 1. Új scene, a gyökere egy sima `Node`, a neve `Balance`. Mentsd el: `balance.tscn`.
-2. A scriptje (`Balance.cs`):
+2. A scriptje ([`Balance.cs`](misty-pass-3/Balance.cs)) végigmegy az ellenfeleken és a kasztokon, és minden párost sokszor harcoltat meg:
 
 ```csharp
 using System.Collections.Generic;
@@ -443,44 +454,48 @@ public partial class Balance : Node
 
         GetTree().Quit();
     }
+}
+```
 
-    private bool HasWon(Combatant hero, Combatant enemy)
+Egyetlen harc addig tart, amíg valaki el nem fogy:
+
+```csharp
+private bool HasWon(Combatant hero, Combatant enemy)
+{
+    while (true)
     {
-        while (true)
+        _rounds++;
+        TakeTurn(hero, enemy);
+
+        if (enemy.IsDown)
         {
-            _rounds++;
-            TakeTurn(hero, enemy);
+            return true;
+        }
 
-            if (enemy.IsDown)
-            {
-                return true;
-            }
+        TakeTurn(enemy, hero);
 
-            TakeTurn(enemy, hero);
-
-            if (hero.IsDown)
-            {
-                return false;
-            }
+        if (hero.IsDown)
+        {
+            return false;
         }
     }
+}
 
-    private static void TakeTurn(Combatant attacker, Combatant target)
+private static void TakeTurn(Combatant attacker, Combatant target)
+{
+    Move move;
+
+    do
     {
-        Move move;
+        move = attacker.PickMove();
+        attacker.Use(move);
 
-        do
+        for (int i = 0; i < move.Attacks && move.Damage is not null; i++)
         {
-            move = attacker.PickMove();
-            attacker.Use(move);
-
-            for (int i = 0; i < move.Attacks && move.Damage is not null; i++)
-            {
-                attacker.Attack(target, move);
-            }
+            attacker.Attack(target, move);
         }
-        while (move.IsQuick && !target.IsDown);
     }
+    while (move.IsQuick && !target.IsDown);
 }
 ```
 
@@ -519,7 +534,7 @@ Próbáld ki te is. A főnök bárdja `1d4+2`-t sebez. Írd át `1d6+2`-re, és 
 2. A **Show Percentage** ki, a **Value** `70`, a **Layout > Custom Minimum Size** `y` értéke `38`.
 3. **Theme Overrides > Styles**: a **Background** új **StyleBoxFlat**, a **BG Color** `0b0e16d9`, a **Corner Radius** mind a négy sarkon `6`. A **Fill** szintén új **StyleBoxFlat**, `9c3a33`, `6`.
 4. Alá egy `Label`: **Anchor preset** **Full Rect**, a **Text** `Név: 7 / 10`, mindkét **Alignment** **Center**, a **Font Size** `22`.
-5. A gyökér scriptje (`HealthBar.cs`):
+5. A gyökér scriptje ([`HealthBar.cs`](misty-pass-3/HealthBar.cs)):
 
 ```csharp
 using Godot;
@@ -559,7 +574,7 @@ A szám azonnal vált, a csík lassan csúszik utána. Így egyszerre látod, me
 
 ### Gombok, másodszor
 
-A csatában is gombok lesznek egymás alatt, pont olyanok, mint a könyvben. Az `AddButton` és a `ClearButtons` viszont a `Game` belsejében van. Költöztessük át oda, ahová való: a gombok listájához. A `game.tscn` scene-ben csatolj scriptet a `ChoiceList` node-hoz (`ChoiceList.cs`):
+A csatában is gombok lesznek egymás alatt, pont olyanok, mint a könyvben. Az `AddButton` és a `ClearButtons` viszont a `Game` belsejében van. Költöztessük át oda, ahová való: a gombok listájához. A `game.tscn` scene-ben csatolj scriptet a `ChoiceList` node-hoz ([`ChoiceList.cs`](misty-pass-3/ChoiceList.cs)):
 
 ```csharp
 using System;
@@ -591,7 +606,7 @@ public partial class ChoiceList : VBoxContainer
 }
 ```
 
-A `Game.cs` fájlban:
+A [`Game.cs`](misty-pass-3/Game.cs) fájlban:
 
 1. Töröld a `ClearButtons` és az `AddButton` metódust, és a `using System;` sort.
 2. A mező és a `GetNode` típusa `VBoxContainer` helyett `ChoiceList`:
@@ -637,7 +652,7 @@ _moveList.Add("Kardvágás", () => choice.SetResult(swordStroke));    // a gomb 
 Move move = await choice.Task;                                      // addig itt várunk
 ```
 
-Az `async` metódus típusa azt mondja meg, mit kapsz, ha megvártad. A `Task<bool>` egy majdani igen vagy nem, a sima `Task` csak annyi, hogy kész. A három sor a helyén, a `Battle.cs` fájlban:
+Az `async` metódus típusa azt mondja meg, mit kapsz, ha megvártad. A `Task<bool>` egy majdani igen vagy nem, a sima `Task` csak annyi, hogy kész. A [`Battle.cs`](misty-pass-3/Battle.cs) a scene elemeivel kezdődik:
 
 ```csharp
 using System.Collections.Generic;
@@ -674,199 +689,224 @@ public partial class Battle : Control
         _die = GetNode<Die>("%Die");
         Hide();
     }
+}
+```
 
-    /// <summary>Lejátszik egy teljes harcot. Igazat ad, ha a hős győzött.</summary>
-    public async Task<bool> Fight(Combatant hero, Combatant enemy, Texture2D picture)
+**A harc kívülről.** Ezt az egy metódust hívja majd a történet. Beállítja a képernyőt, lejátssza a köröket, és megmondja, ki győzött:
+
+```csharp
+/// <summary>Lejátszik egy teljes harcot. Igazat ad, ha a hős győzött.</summary>
+public async Task<bool> Fight(Combatant hero, Combatant enemy, Texture2D picture)
+{
+    _hero = hero;
+    _enemy = enemy;
+    _picture.Texture = picture;
+    _titleLabel.Text = enemy.Name;
+    _logLabel.Text = "Te kezdesz.";
+    _enemyBar.SetUp(enemy);
+    _heroBar.SetUp(hero);
+    _die.Hide();
+    Show();
+
+    bool hasWon = await PlayRounds();
+
+    _die.Hide();
+    _logLabel.Text += hasWon ? "\n\nGyőztél!" : "\n\nElfogyott az életerőd.";
+    await WaitForContinue();
+
+    Hide();
+    return hasWon;
+}
+```
+
+**A körök.** A `PlayRounds` pontosan úgy néz ki, mint az ábra. Aki olvassa, annak nem kell tudnia, hogy a `ChooseMove` fél perce áll. A `PlayEnemyTurn` ciklusa most még fölösleges, mert egyik goblinnak sincs gyors mozdulata. Neked viszont lehet, hogy lesz.
+
+```csharp
+private async Task<bool> PlayRounds()
+{
+    while (true)
     {
-        _hero = hero;
-        _enemy = enemy;
-        _picture.Texture = picture;
-        _titleLabel.Text = enemy.Name;
-        _logLabel.Text = "Te kezdesz.";
-        _enemyBar.SetUp(enemy);
-        _heroBar.SetUp(hero);
-        _die.Hide();
-        Show();
+        Move move = await ChooseMove();
+        _logLabel.Text = "";
+        await PlayMove(_hero, _enemy, move);
 
-        bool hasWon = await PlayRounds();
-
-        _die.Hide();
-        _logLabel.Text += hasWon ? "\n\nGyőztél!" : "\n\nElfogyott az életerőd.";
-        await WaitForContinue();
-
-        Hide();
-        return hasWon;
-    }
-
-    private async Task<bool> PlayRounds()
-    {
-        while (true)
+        if (_enemy.IsDown)
         {
-            Move move = await ChooseMove();
-            _logLabel.Text = "";
-            await PlayMove(_hero, _enemy, move);
-
-            if (_enemy.IsDown)
-            {
-                return true;
-            }
-
-            if (move.IsQuick)
-            {
-                continue;
-            }
-
-            await PlayEnemyTurn();
-
-            if (_hero.IsDown)
-            {
-                return false;
-            }
-        }
-    }
-
-    /// <summary>Az ellenfél köre. A gyors mozdulata után ő is folytathatja.</summary>
-    private async Task PlayEnemyTurn()
-    {
-        Move move;
-
-        do
-        {
-            move = _enemy.PickMove();
-            await PlayMove(_enemy, _hero, move);
-        }
-        while (move.IsQuick && !_hero.IsDown);
-    }
-
-    /// <summary>Kirakja a gombokat, és megvárja, amíg a játékos rákattint az egyikre.</summary>
-    private async Task<Move> ChooseMove()
-    {
-        TaskCompletionSource<Move> choice = new();
-
-        foreach (Move move in _hero.Sheet.Moves)
-        {
-            Button button = _moveList.Add(GetMoveText(move), () => choice.SetResult(move));
-            button.Disabled = !_hero.CanUse(move);
-        }
-
-        Move chosenMove = await choice.Task;
-        _moveList.Clear();
-        return chosenMove;
-    }
-
-    private async Task WaitForContinue()
-    {
-        TaskCompletionSource click = new();
-        _moveList.Add("Tovább.", click.SetResult);
-        await click.Task;
-        _moveList.Clear();
-    }
-
-    private string GetMoveText(Move move)
-    {
-        List<string> details = [];
-
-        if (move.Damage is not null)
-        {
-            string count = move.Attacks > 1 ? $"{move.Attacks} × " : "";
-            details.Add($"{_hero.GetHitChance(_enemy, move)}%");
-            details.Add($"sebzés: {count}{move.Damage}");
-        }
-
-        if (move.Healing is not null)
-        {
-            details.Add($"életerő: {move.Healing}");
+            return true;
         }
 
         if (move.IsQuick)
         {
-            details.Add("gyors");
+            continue;
         }
 
-        if (move.Uses is not null)
+        await PlayEnemyTurn();
+
+        if (_hero.IsDown)
         {
-            details.Add($"még {_hero.GetUsesLeft(move)}");
-        }
-
-        return $"{move.Name} ({string.Join(", ", details)})";
-    }
-
-    private async Task PlayMove(Combatant attacker, Combatant target, Move move)
-    {
-        int healing = attacker.Use(move);
-        WriteLine($"{attacker.Name}: {move.Name}");
-
-        if (move.Damage is null)
-        {
-            WriteLine(healing > 0 ? $"+{healing} életerő." : "A következő támadás előnyben lesz.");
-            ShowBars();
-            await Wait();
-            return;
-        }
-
-        for (int i = 0; i < move.Attacks && !target.IsDown; i++)
-        {
-            await PlayAttack(attacker, target, move);
+            return false;
         }
     }
+}
 
-    private async Task PlayAttack(Combatant attacker, Combatant target, Move move)
+/// <summary>Az ellenfél köre. A gyors mozdulata után ő is folytathatja.</summary>
+private async Task PlayEnemyTurn()
+{
+    Move move;
+
+    do
     {
-        Attack attack = attacker.Attack(target, move);
-        string text = "";
+        move = _enemy.PickMove();
+        await PlayMove(_enemy, _hero, move);
+    }
+    while (move.IsQuick && !_hero.IsDown);
+}
+```
 
-        if (attack.Roll > 0)
-        {
-            _die.SelfModulate = attacker == _enemy ? EnemyDieColor : Colors.White;
-            await _die.ShowRoll(attack.Roll);
-            int bonus = attack.Total - attack.Roll;
-            text = $"{attack.Roll} + {bonus} = {attack.Total}, és {target.Sheet.Armor} kellett. ";
-        }
+**A várakozás.** Itt van a helyén az előbbi három sor:
 
-        if (attack.IsHit)
-        {
-            text += $"{(attack.IsCritical ? "Telitalálat" : "Talált")}, {attack.Damage} sebzés.";
-            Flash(target == _enemy ? _picture : _heroBar);
-        }
-        else
-        {
-            text += "Mellé.";
-        }
+```csharp
+/// <summary>Kirakja a gombokat, és megvárja, amíg a játékos rákattint az egyikre.</summary>
+private async Task<Move> ChooseMove()
+{
+    TaskCompletionSource<Move> choice = new();
 
-        WriteLine(text);
+    foreach (Move move in _hero.Sheet.Moves)
+    {
+        Button button = _moveList.Add(GetMoveText(move), () => choice.SetResult(move));
+        button.Disabled = !_hero.CanUse(move);
+    }
+
+    Move chosenMove = await choice.Task;
+    _moveList.Clear();
+    return chosenMove;
+}
+
+private async Task WaitForContinue()
+{
+    TaskCompletionSource click = new();
+    _moveList.Add("Tovább.", click.SetResult);
+    await click.Task;
+    _moveList.Clear();
+}
+```
+
+A `ChooseMove` elkészíti az ígéretet, kirakja a gombokat, és az `await choice.Task` sornál megáll. A játék közben fut tovább. Amikor a játékos kattint, a gomb `SetResult(move)` hívása váltja be az ígéretet, és a metódus onnan folytatja, a kiválasztott mozdulattal a kezében.
+
+**A gomb felirata** csak azt írja ki, ami az adott mozdulatra igaz. A százalék az ellenfél páncéljától és az előnyödtől is függ, ezért minden körben újraszámoljuk.
+
+```csharp
+private string GetMoveText(Move move)
+{
+    List<string> details = [];
+
+    if (move.Damage is not null)
+    {
+        string count = move.Attacks > 1 ? $"{move.Attacks} × " : "";
+        details.Add($"{_hero.GetHitChance(_enemy, move)}%");
+        details.Add($"sebzés: {count}{move.Damage}");
+    }
+
+    if (move.Healing is not null)
+    {
+        details.Add($"életerő: {move.Healing}");
+    }
+
+    if (move.IsQuick)
+    {
+        details.Add("gyors");
+    }
+
+    if (move.Uses is not null)
+    {
+        details.Add($"még {_hero.GetUsesLeft(move)}");
+    }
+
+    return $"{move.Name} ({string.Join(", ", details)})";
+}
+```
+
+**Egy mozdulat.** Ugyanaz a hősnek és az ellenfélnek. Ezért volt jó, hogy a lapjuk is egyforma.
+
+```csharp
+private async Task PlayMove(Combatant attacker, Combatant target, Move move)
+{
+    int healing = attacker.Use(move);
+    WriteLine($"{attacker.Name}: {move.Name}");
+
+    if (move.Damage is null)
+    {
+        WriteLine(healing > 0 ? $"+{healing} életerő." : "A következő támadás előnyben lesz.");
         ShowBars();
         await Wait();
+        return;
     }
 
-    private void WriteLine(string text)
+    for (int i = 0; i < move.Attacks && !target.IsDown; i++)
     {
-        _logLabel.Text += _logLabel.Text == "" ? text : $"\n{text}";
-    }
-
-    private void ShowBars()
-    {
-        _enemyBar.ShowHitPoints(_enemy);
-        _heroBar.ShowHitPoints(_hero);
-    }
-
-    private void Flash(Control control)
-    {
-        Tween tween = control.CreateTween();
-        tween.TweenProperty(control, "modulate", HitColor, 0.08);
-        tween.TweenProperty(control, "modulate", Colors.White, 0.35);
-    }
-
-    private async Task Wait()
-    {
-        await ToSignal(GetTree().CreateTimer(_pause), SceneTreeTimer.SignalName.Timeout);
+        await PlayAttack(attacker, target, move);
     }
 }
 ```
 
-- **A `ChooseMove`** elkészíti az ígéretet, kirakja a gombokat, és az `await choice.Task` sornál megáll. A játék közben fut tovább. Amikor a játékos kattint, a gomb `SetResult(move)` hívása váltja be az ígéretet, és a metódus onnan folytatja, a kiválasztott mozdulattal a kezében.
-- **A `PlayRounds`** emiatt pontosan úgy néz ki, mint az ábra. Aki olvassa, annak nem kell tudnia, hogy a `ChooseMove` fél perce áll.
-- **A `PlayMove`** ugyanaz a hősnek és az ellenfélnek. Ezért volt jó, hogy a lapjuk is egyforma. A `PlayEnemyTurn` ciklusa most még fölösleges, mert egyik goblinnak sincs gyors mozdulata. Neked viszont lehet, hogy lesz.
-- **A `GetMoveText`** csak azt írja ki, ami az adott mozdulatra igaz. A százalék az ellenfél páncéljától és az előnyödtől is függ, ezért minden körben újraszámoljuk.
+Egy mozdulat több támadásból is állhat, egy támadás pedig dobás, találat és szöveg:
+
+```csharp
+private async Task PlayAttack(Combatant attacker, Combatant target, Move move)
+{
+    Attack attack = attacker.Attack(target, move);
+    string text = "";
+
+    if (attack.Roll > 0)
+    {
+        _die.SelfModulate = attacker == _enemy ? EnemyDieColor : Colors.White;
+        await _die.ShowRoll(attack.Roll);
+        int bonus = attack.Total - attack.Roll;
+        text = $"{attack.Roll} + {bonus} = {attack.Total}, és {target.Sheet.Armor} kellett. ";
+    }
+
+    if (attack.IsHit)
+    {
+        text += $"{(attack.IsCritical ? "Telitalálat" : "Talált")}, {attack.Damage} sebzés.";
+        Flash(target == _enemy ? _picture : _heroBar);
+    }
+    else
+    {
+        text += "Mellé.";
+    }
+
+    WriteLine(text);
+    ShowBars();
+    await Wait();
+}
+```
+
+Végül négy rövid segítő:
+
+```csharp
+private void WriteLine(string text)
+{
+    _logLabel.Text += _logLabel.Text == "" ? text : $"\n{text}";
+}
+
+private void ShowBars()
+{
+    _enemyBar.ShowHitPoints(_enemy);
+    _heroBar.ShowHitPoints(_hero);
+}
+
+private void Flash(Control control)
+{
+    Tween tween = control.CreateTween();
+    tween.TweenProperty(control, "modulate", HitColor, 0.08);
+    tween.TweenProperty(control, "modulate", Colors.White, 0.35);
+}
+
+private async Task Wait()
+{
+    await ToSignal(GetTree().CreateTimer(_pause), SceneTreeTimer.SignalName.Timeout);
+}
+```
 
 > **Miért nem váltunk scene-t?** Mert a könyvnek a harc után ott kell folytatódnia, ahol abbamaradt. A csata végig ott van a könyv fölött, csak nem látszik. A `Show` és a `Hide` elég hozzá.
 
@@ -874,7 +914,7 @@ Kipróbálni a következő pont végén fogjuk.
 
 ## 10.7. Harc a történetben
 
-A `Story.cs` fájlban a harc a próba testvére: annak is van célja, ha sikerül, és másik, ha nem.
+A [`Story.cs`](misty-pass-3/Story.cs) fájlban a harc a próba testvére: annak is van célja, ha sikerül, és másik, ha nem.
 
 ```csharp
 /// <summary>Egy harc, amelyen múlik, melyik oldal jön.</summary>
@@ -920,7 +960,7 @@ AddIfUnknown(problems, entry.Key, choice.Fight?.FailTarget, Pages.Keys);
 AddIfUnknown(problems, entry.Key, choice.Fight?.Enemy, Enemy.All.Keys);
 ```
 
-Másold át a mintaprojektből a `story.json` fájlt. Így néz ki benne egy harc:
+Másold át a mintaprojektből a [`story.json`](misty-pass-3/story.json) fájlt. Így néz ki benne egy harc:
 
 ```json
   "spotted": {
@@ -948,7 +988,7 @@ Másold át a mintaprojektből a `story.json` fájlt. Így néz ki benne egy har
   }
 ```
 
-A hősnek lapja is van, egyelőre mindig az első szinté. A `Hero.cs`, a `Class` sora alá:
+A hősnek lapja is van, egyelőre mindig az első szinté. A [`Hero.cs`](misty-pass-3/Hero.cs), a `Class` sora alá:
 
 ```csharp
 public Sheet Sheet => Class.Levels[0];
@@ -979,40 +1019,26 @@ if (choice.Fight is not null)
 }
 ```
 
-A `Choose` és az új `StartFight`:
+A `Choose` végén már három út van, próba, harc vagy lapozás:
 
 ```csharp
-private void Choose(Choice choice)
+if (choice.Check is not null)
 {
-    if (choice.Takes is not null)
-    {
-        _items.Remove(choice.Takes);
-    }
-
-    if (choice.Gives is not null)
-    {
-        _items.Add(choice.Gives);
-    }
-
-    if (choice.Becomes is not null)
-    {
-        _hero = new Hero(choice.Becomes);
-    }
-
-    if (choice.Check is not null)
-    {
-        RollCheck(choice);
-    }
-    else if (choice.Fight is not null)
-    {
-        StartFight(choice);
-    }
-    else
-    {
-        ShowPage(choice.Target);
-    }
+    RollCheck(choice);
 }
+else if (choice.Fight is not null)
+{
+    StartFight(choice);
+}
+else
+{
+    ShowPage(choice.Target);
+}
+```
 
+A `StartFight` új metódus:
+
+```csharp
 private async void StartFight(Choice choice)
 {
     Enemy enemy = Enemy.All[choice.Fight.Enemy];
@@ -1122,7 +1148,11 @@ private void Succeed(Choice choice)
         ShowPage(choice.Target);
     }
 }
+```
 
+Ha közben szintet lépett, előbb egy külön oldal mondja el, mi változott:
+
+```csharp
 private void ShowLevelUp(Sheet oldSheet, string nextPage)
 {
     Sheet newSheet = _hero.Sheet;
@@ -1143,60 +1173,33 @@ private void ShowLevelUp(Sheet oldSheet, string nextPage)
 }
 ```
 
-Innen hívjuk. A `Choose` végén a `ShowPage(choice.Target);` helyett `Succeed(choice);` áll, a másik két metódus pedig:
+Három helyről hívjuk. A `Choose` végén a `ShowPage(choice.Target);` helyett `Succeed(choice);` áll. A `StartFight` utolsó két sora helyére ez kerül:
 
 ```csharp
-private async void StartFight(Choice choice)
+if (await _battle.Fight(hero, new Combatant(enemy.Name, enemy.Sheet), picture))
 {
-    Enemy enemy = Enemy.All[choice.Fight.Enemy];
-    Texture2D picture = GD.Load<Texture2D>($"res://images/{enemy.Image}.svg");
-    Combatant hero = new("Te", _hero.Sheet);
+    Succeed(choice);
+}
+else
+{
+    ShowPage(choice.Fight.FailTarget);
+}
+```
 
-    _choiceList.Clear();
+A `RollCheck` végén pedig a „Tovább.” gomb:
 
-    if (await _battle.Fight(hero, new Combatant(enemy.Name, enemy.Sheet), picture))
+```csharp
+_choiceList.Add("Tovább.", () =>
+{
+    if (hasSucceeded)
     {
         Succeed(choice);
     }
     else
     {
-        ShowPage(choice.Fight.FailTarget);
+        ShowPage(check.FailTarget);
     }
-}
-
-private async void RollCheck(Choice choice)
-{
-    Check check = choice.Check;
-    int roll = Dice.Roll(20);
-    int modifier = _hero.GetModifier(check.Ability);
-    int total = roll + modifier;
-    bool hasSucceeded = total >= check.Difficulty;
-
-    _choiceList.Clear();
-    await _die.ShowRoll(roll);
-
-    WriteText($"""
-        {choice.Text}
-
-        A kocka: {roll}
-        Módosító ({check.Ability}): {modifier:+0;-0;0}
-        Összesen {total}, és {check.Difficulty} kellett.
-
-        {(hasSucceeded ? "Sikerült!" : "Nem sikerült.")}
-        """);
-
-    _choiceList.Add("Tovább.", () =>
-    {
-        if (hasSucceeded)
-        {
-            Succeed(choice);
-        }
-        else
-        {
-            ShowPage(check.FailTarget);
-        }
-    });
-}
+});
 ```
 
 ![Második szint](img/level-up.png)
@@ -1209,7 +1212,7 @@ A `morning` oldal `target` értékét írd vissza `gully`-ra, és játszd végig
 
 Véletlen tárgyakkal könnyű elrontani egy játékot. A varázsló talál egy kétkezes kardot, a harcos egy varázspálcát, és mindketten csalódottak. Kíméletesebb szabályunk lesz: **mindenki a saját kasztjának való tárgyat kap, és egy tárgy egy dologban segít.**
 
-`items.json`:
+[`items.json`](misty-pass-3/items.json):
 
 ```json
 {
@@ -1231,7 +1234,7 @@ Véletlen tárgyakkal könnyű elrontani egy játékot. A varázsló talál egy 
 }
 ```
 
-A bónusz neve vagy a `támadás`, a `páncél` és az `életerő` egyike, vagy valamelyik képesség. A tolvajszerszám `ügyesség +4`, és ettől lesz jó a zárakhoz, külön szabály nélkül. `Item.cs`:
+A bónusz neve vagy a `támadás`, a `páncél` és az `életerő` egyike, vagy valamelyik képesség. A tolvajszerszám `ügyesség +4`, és ettől lesz jó a zárakhoz, külön szabály nélkül. [`Item.cs`](misty-pass-3/Item.cs):
 
 ```csharp
 using System.Collections.Generic;
@@ -1261,59 +1264,50 @@ public record Item(string ClassName, Dictionary<string, int> Bonuses)
 }
 ```
 
-A hős megkapja a tárgyak listáját is:
+A `Hero.cs` elejére `using System.Collections.Generic;` kerül, és a hős megkapja a tárgyak listáját is:
 
 ```csharp
-using System.Collections.Generic;
-using System.Linq;
-using Godot;
-
-/// <summary>A hős: a kasztja, a tárgyai és a tapasztalata, és amit ezekből ki lehet számolni.</summary>
 public class Hero(string className, List<string> items)
+```
+
+A lapja mostantól a tárgyakkal együtt készül. A `Sheet` egyetlen sora helyére:
+
+```csharp
+/// <summary>A mostani szint karakterlapja, a tárgyakkal együtt.</summary>
+public Sheet Sheet
 {
-    /// <summary>Ennyi tapasztalat kell az első, a második és a harmadik szinthez.</summary>
-    private static readonly int[] LevelThresholds = [0, 100, 200];
-
-    public string ClassName { get; } = className;
-
-    public HeroClass Class { get; } = HeroClass.All[className];
-
-    public int Experience { get; set; }
-
-    public int Level => LevelThresholds.Count(threshold => Experience >= threshold);
-
-    /// <summary>A mostani szint karakterlapja, a tárgyakkal együtt.</summary>
-    public Sheet Sheet
+    get
     {
-        get
+        Sheet sheet = Class.Levels[Level - 1];
+
+        return sheet with
         {
-            Sheet sheet = Class.Levels[Level - 1];
-
-            return sheet with
-            {
-                HitPoints = sheet.HitPoints + GetBonus("életerő"),
-                Armor = sheet.Armor + GetBonus("páncél"),
-                WeaponBonus = GetBonus("támadás")
-            };
-        }
-    }
-
-    /// <summary>A képesség módosítója: 10-nél nulla, onnan kettőnként eggyel több vagy kevesebb, plusz a tárgyak.</summary>
-    public int GetModifier(string ability)
-    {
-        return Mathf.FloorToInt((Class.Abilities[ability] - 10) / 2f) + GetBonus(ability);
-    }
-
-    private int GetBonus(string name)
-    {
-        return items
-            .Where(Item.All.ContainsKey)
-            .Sum(item => Item.All[item].Bonuses.GetValueOrDefault(name));
+            HitPoints = sheet.HitPoints + GetBonus("életerő"),
+            Armor = sheet.Armor + GetBonus("páncél"),
+            WeaponBonus = GetBonus("támadás")
+        };
     }
 }
 ```
 
-- **A `with`** másolatot készít a lapról, néhány más számmal. Az eredeti lap érintetlen marad, és ez fontos: az az *összes* harmadik szintű harcosé.
+A `with` másolatot készít a lapról, néhány más számmal. Az eredeti lap érintetlen marad, és ez fontos: az az *összes* harmadik szintű harcosé.
+
+A képesség módosítójához is hozzáadjuk a tárgyakét, a bónuszt pedig egy új metódus számolja össze:
+
+```csharp
+public int GetModifier(string ability)
+{
+    return Mathf.FloorToInt((Class.Abilities[ability] - 10) / 2f) + GetBonus(ability);
+}
+
+private int GetBonus(string name)
+{
+    return items
+        .Where(Item.All.ContainsKey)
+        .Sum(item => Item.All[item].Bonuses.GetValueOrDefault(name));
+}
+```
+
 - **A lista közös** a `Game` és a `Hero` között. Ha a játékos felvesz valamit, a hős magától tudja, nem kell szólni neki.
 - **A `GetBonus`** kihagyja, ami nincs az `items.json` fájlban. A lámpás fontos, de verekedni nem segít.
 
@@ -1424,7 +1418,7 @@ A történet már nem fér bele egy szünetbe. Aki közben elmegy vacsorázni, n
 
 Előbb állítsd vissza a `Game` **First Page** értékét `pass`-ra. A könyvjelzőt a kezdőoldal kínálja fel, tehát onnan kell indulni.
 
-Mit kell elmenteni? Négy dolgot: hol tartasz, ki vagy, mennyi a tapasztalatod, és mi van nálad. Az életerőd, a szinted és a mozdulataid ezekből kiszámolhatók, tehát nem kellenek. `SaveData.cs`:
+Mit kell elmenteni? Négy dolgot: hol tartasz, ki vagy, mennyi a tapasztalatod, és mi van nálad. Az életerőd, a szinted és a mozdulataid ezekből kiszámolhatók, tehát nem kellenek. [`SaveData.cs`](misty-pass-3/SaveData.cs):
 
 ```csharp
 using System.Collections.Generic;
@@ -1460,23 +1454,16 @@ public record SaveData(string Page, string ClassName, int Experience, List<strin
             return null;
         }
     }
-
-    public void Save()
-    {
-        using FileAccess file = FileAccess.Open(FilePath, FileAccess.ModeFlags.Write);
-
-        if (file is null)
-        {
-            GD.PushWarning($"Nem sikerült menteni: {FileAccess.GetOpenError()}");
-            return;
-        }
-
-        file.StoreString(JsonSerializer.Serialize(this, JsonSerializerOptions.Web));
-    }
 }
 ```
 
 A Snake mentése ugyanígy készült. Új benne az `IsValid`, amely a *régi* mentésre is gondol. Ha holnap átnevezel egy oldalt, a tegnapi könyvjelző a semmibe mutatna, ezért ilyenkor inkább nincs könyvjelző.
+
+A `Save` metódust átmásolhatod a [Snake mentéséből](../SNAKE/snake/SaveData.cs). Egyedül az utolsó sora más: a `JsonSerializerOptions.Web` miatt a fájlban ugyanolyan kisbetűs nevek állnak, mint a `story.json`-ban.
+
+```csharp
+file.StoreString(JsonSerializer.Serialize(this, JsonSerializerOptions.Web));
+```
 
 A hős most már tapasztalattal is születhet:
 

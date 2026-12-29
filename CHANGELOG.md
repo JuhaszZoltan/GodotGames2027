@@ -4,6 +4,22 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintájá
 
 ## [Unreleased]
 
+## [0.14.1] – 2026-12-29
+
+### Átalakítva
+
+- 1–14. fejezet: a hosszú scriptek egyben álló kódja helyett rövid darabok, mindegyik a saját magyarázata mellett. Ha egy meglévő scriptben csak néhány sor változik, csak azok a sorok látszanak.
+- 1. A Ködhágó: a teljes történet (`story.json`) helyett három oldal mutatja meg a szerkezetét, a többi átmásolható a mintaprojektből
+- 11–14. fejezet: a mérőscriptet (`Balance.cs`) nem kell begépelni, a szövegben csak a lényege van
+- 9., 12. és 13. fejezet: a korábbi játékokból átvett fájlok (`SaveData.cs`, `JsonFile.cs`) helyett a változás, vagy annyi, hogy honnan másold át
+
+### Új
+
+- A fejezetekben az első említésnél minden fájlnév link: a kész projekt fájlja nyílik meg belőle. A PDF-ben a kiadáshoz tartozó változat.
+- 0. Bevezető: hogyan olvasd a darabokban érkező kódot
+
+A játékok nem változtak. A Windowson indítható zipek ezért a 0.14.0-s kiadáséi.
+
 ## [0.14.0] – 2026-12-28
 
 A II. és a III. rész: ezzel a jegyzet minden fejezete megvan.

@@ -32,7 +32,7 @@ Ez az ötlet régi. 1984-ben az *Elite* nyolc galaxist mutatott, mindegyikben 25
 
 ## 14.1. A terv
 
-> **Vigyázat:** a rajz most is elárul mindent. Ha előbb játszanál, futtasd a mintaprojektet.
+> **Vigyázat:** a rajz most is elárul mindent. Ha előbb játszanál, futtasd a [mintaprojektet](misty-pass-4).
 
 ![A negyedik rész folyamatábrája](img/story-chart-4.svg)
 
@@ -59,10 +59,10 @@ Az SRD-hez képest ez most sem teljes: a látást és a hallást egy-egy számra
 1. A Project Managerben jelöld ki a `MistyPass3` projektet, **Duplicate**, és legyen a neve `MistyPass4`.
 2. A mintaprojekt `images` mappájából másold át, ami még nincs meg: tizennégy kép és a `tokens` mappa. A legegyszerűbb az egészet átmásolni, a régiek ugyanazok maradtak.
 3. A `sounds` mappából négy új hang kell: `step`, `wake`, `chest`, `spring`.
-4. Másold át az `enemies.json` és az `items.json` fájlt a régi helyére. Hét új lakó van bennük, és minden kasztnak három új tárgy. A kódhoz nem kell nyúlni, a 10. fejezetben pont ezért került minden adat fájlba.
+4. Másold át az [`enemies.json`](misty-pass-4/enemies.json) és az [`items.json`](misty-pass-4/items.json) fájlt a régi helyére. Hét új lakó van bennük, és minden kasztnak három új tárgy. A kódhoz nem kell nyúlni, a 10. fejezetben pont ezért került minden adat fájlba.
 5. Az **Input Map** fülön négy művelet: `move_left`, `move_right`, `move_up`, `move_down` (nyilak és **WASD**).
 
-A `story.json` maradjon még a régi. Az új olyasmit is tud, amit a program még nem ért.
+A [`story.json`](misty-pass-4/story.json) maradjon még a régi. Az új olyasmit is tud, amit a program még nem ért.
 
 Fordíts, és futtasd. Ha a könyv megnyílik, minden név a helyén van.
 
@@ -81,7 +81,7 @@ A vakond négy lépésben dolgozik:
 
 ### A terv
 
-Hogy mekkora legyen a barlang, és ki lakjon benne, azt nem a vakond dönti el. `caves.json`, a projekt gyökerében:
+Hogy mekkora legyen a barlang, és ki lakjon benne, azt nem a vakond dönti el. [`caves.json`](misty-pass-4/caves.json), a projekt gyökerében:
 
 ```json
 {
@@ -117,7 +117,7 @@ Hogy mekkora legyen a barlang, és ki lakjon benne, azt nem a vakond dönti el. 
 
 A színek hatjegyű kódok, a `tiles` a csempék hányadik sorát jelenti, a `creatures` pedig az `enemies.json` neveit. A goblinoknak két változata van. Hogy melyiket kapod, az a történeten múlik.
 
-`CavePlan.cs`:
+[`CavePlan.cs`](misty-pass-4/CavePlan.cs):
 
 ```csharp
 using System.Collections.Generic;
@@ -145,7 +145,7 @@ public record CavePlan(
 
 A Sokoban pályája rács volt, minden mezőnek helye volt egy tömbben. A barlangról most elég azt tudni, *hol nincs szikla*. Ezek a mezők egy halmazba kerülnek. A halmaznak mindegy, hányszor teszünk bele valamit, csak egyszer lesz benne, tehát a vakond nyugodtan áshat ott is, ahol már ásott.
 
-`Cave.cs`:
+[`Cave.cs`](misty-pass-4/Cave.cs):
 
 ```csharp
 using System.Collections.Generic;
@@ -193,7 +193,7 @@ public class Cave(HashSet<Vector2I> ground)
 
 ### A vakond
 
-`Mole.cs`:
+A [`Mole.cs`](misty-pass-4/Mole.cs) a `Dig` metódussal kezdődik. Olvasd össze a fenti négy lépéssel:
 
 ```csharp
 using System;
@@ -230,69 +230,84 @@ public class Mole(int seed)
         DigTunnel(dens[^1], dens[0]);
         return new Cave(_ground);
     }
+}
+```
 
-    /// <summary>Találomra bök a papírra, és ha túl közel esne egy másik üreghez, máshová bök.</summary>
-    private List<Vector2I> ChooseDens(CavePlan plan)
+- **A `new(seed)`** a véletlen magja. A vakond minden döntése ebből a számból következik: ha ugyanazt a számot kapja, ugyanazt a barlangot ássa. A `GD.Randf` erre nem jó, mert azt mindenki használja, és akkor a barlang attól is függne, hányszor gurult előtte a kocka.
+- **A `dens[^1]`** az utolsó üreg.
+
+Az első lépés, a bökdösés:
+
+```csharp
+/// <summary>Találomra bök a papírra, és ha túl közel esne egy másik üreghez, máshová bök.</summary>
+private List<Vector2I> ChooseDens(CavePlan plan)
+{
+    List<Vector2I> dens = [];
+
+    for (int i = 0; i < Attempts && dens.Count < plan.Dens; i++)
     {
-        List<Vector2I> dens = [];
+        Vector2I den = new(_random.Next(plan.Width), _random.Next(plan.Height));
 
-        for (int i = 0; i < Attempts && dens.Count < plan.Dens; i++)
+        if (dens.All(other => other.DistanceTo(den) >= MinimumGap))
         {
-            Vector2I den = new(_random.Next(plan.Width), _random.Next(plan.Height));
-
-            if (dens.All(other => other.DistanceTo(den) >= MinimumGap))
-            {
-                dens.Add(den);
-            }
-        }
-
-        return dens;
-    }
-
-    /// <summary>Kerek, vagy legalábbis lapos üreg.</summary>
-    private void DigDen(Vector2I center)
-    {
-        Vector2 radius = new(_random.Next(2, 4) + 0.4f, _random.Next(1, 3) + 0.4f);
-
-        for (int x = -3; x <= 3; x++)
-        {
-            for (int y = -3; y <= 3; y++)
-            {
-                if ((new Vector2(x, y) / radius).Length() <= 1)
-                {
-                    _ground.Add(center + new Vector2I(x, y));
-                }
-            }
+            dens.Add(den);
         }
     }
 
-    /// <summary>Elindul, és addig ás, amíg oda nem ér. Néha meggondolja, merre kanyarodjon.</summary>
-    private void DigTunnel(Vector2I from, Vector2I to)
+    return dens;
+}
+```
+
+Az `Attempts` nélkül a program végtelen ciklusba kerülhetne. Ha egy kis területre húsz üreget kérsz, a huszadiknak már biztosan nem lesz hely. Ötszáz próba után a vakond vállat von, és annyival dolgozik, amennyi van.
+
+A második lépés:
+
+```csharp
+/// <summary>Kerek, vagy legalábbis lapos üreg.</summary>
+private void DigDen(Vector2I center)
+{
+    Vector2 radius = new(_random.Next(2, 4) + 0.4f, _random.Next(1, 3) + 0.4f);
+
+    for (int x = -3; x <= 3; x++)
     {
-        Vector2I cell = from;
-        bool isHorizontal = _random.Next(2) == 0;
-
-        while (cell != to)
+        for (int y = -3; y <= 3; y++)
         {
-            Vector2I way = (to - cell).Sign();
-
-            if (_random.Next(4) == 0)
+            if ((new Vector2(x, y) / radius).Length() <= 1)
             {
-                isHorizontal = !isHorizontal;
+                _ground.Add(center + new Vector2I(x, y));
             }
-
-            cell += way.Y == 0 || (isHorizontal && way.X != 0) ? new Vector2I(way.X, 0) : new Vector2I(0, way.Y);
-            _ground.Add(cell);
         }
     }
 }
 ```
 
-- **A `new(seed)`** a véletlen magja. A vakond minden döntése ebből a számból következik: ha ugyanazt a számot kapja, ugyanazt a barlangot ássa. A `GD.Randf` erre nem jó, mert azt mindenki használja, és akkor a barlang attól is függne, hányszor gurult előtte a kocka.
-- **Az `Attempts`** nélkül a program végtelen ciklusba kerülhetne. Ha egy kis területre húsz üreget kérsz, a huszadiknak már biztosan nem lesz hely. Ötszáz próba után a vakond vállat von, és annyival dolgozik, amennyi van.
-- **A `DigDen`** a kör képletét használja, csak előbb elosztja a két irányt a sugárral. Ettől lesz a körből lapos kör.
-- **A `DigTunnel`** minden lépésnél közelebb kerül a célhoz, ezért biztosan odaér. A `_random.Next(4) == 0` annyit tud, hogy a vakond átlagosan minden negyedik lépésnél meggondolja magát, és a másik irányba halad tovább. Enélkül minden járat egyetlen derékszögű kanyar lenne. Ha az egyik irányban már célba ért, onnantól csak a másikban halad.
-- **A `dens[^1]`** az utolsó üreg.
+A kör képletét használja, csak előbb elosztja a két irányt a sugárral. Ettől lesz a körből lapos kör.
+
+A harmadik és a negyedik lépés ugyanaz a metódus:
+
+```csharp
+/// <summary>Elindul, és addig ás, amíg oda nem ér. Néha meggondolja, merre kanyarodjon.</summary>
+private void DigTunnel(Vector2I from, Vector2I to)
+{
+    Vector2I cell = from;
+    bool isHorizontal = _random.Next(2) == 0;
+
+    while (cell != to)
+    {
+        Vector2I way = (to - cell).Sign();
+
+        if (_random.Next(4) == 0)
+        {
+            isHorizontal = !isHorizontal;
+        }
+
+        cell += way.Y == 0 || (isHorizontal && way.X != 0) ? new Vector2I(way.X, 0) : new Vector2I(0, way.Y);
+        _ground.Add(cell);
+    }
+}
+```
+
+A `DigTunnel` minden lépésnél közelebb kerül a célhoz, ezért biztosan odaér. A `_random.Next(4) == 0` annyit tud, hogy a vakond átlagosan minden negyedik lépésnél meggondolja magát, és a másik irányba halad tovább. Enélkül minden járat egyetlen derékszögű kanyar lenne. Ha az egyik irányban már célba ért, onnantól csak a másikban halad.
 
 ### Megnézzük
 
@@ -456,7 +471,7 @@ map.Append(GetLetter(new Vector2I(x, y)));
 
 ### Ezer barlang
 
-A `Survey.cs` elejére `using System.Collections.Generic;` és `using System.Linq;` kerül, a `_seed` alá egy új mező:
+A [`Survey.cs`](misty-pass-4/Survey.cs) elejére `using System.Collections.Generic;` és `using System.Linq;` kerül, a `_seed` alá egy új mező:
 
 ```csharp
 [Export] private int _caves = 1000;
@@ -532,7 +547,7 @@ A `cave-tiles.svg` minden sora egy szint. A képek itt is nagyobbak a mezőjükn
 
 ### Egy figura
 
-A hős, a láda és a kijárat egyaránt egy kép, amely egy mezőn áll. Új scene, a gyökere **2D Scene**, a neve `Token`. Alá egy `Sprite2D`, a neve `Picture`, a **Position** `0` és `-12`, a **Texture** az `images/tokens/bat.svg`. Mentsd el: `token.tscn`. A scriptje (`Token.cs`):
+A hős, a láda és a kijárat egyaránt egy kép, amely egy mezőn áll. Új scene, a gyökere **2D Scene**, a neve `Token`. Alá egy `Sprite2D`, a neve `Picture`, a **Position** `0` és `-12`, a **Texture** az `images/tokens/bat.svg`. Mentsd el: `token.tscn`. A scriptje ([`Token.cs`](misty-pass-4/Token.cs)):
 
 ```csharp
 using Godot;
@@ -604,13 +619,13 @@ A `Ground` csempekészlete a 9. fejezetből ismerős:
 2. A **TileSet** fülön húzd a `cave-tiles.svg` képet a **Tile Sources** listára. A kérdésre **No**.
 3. A **Texture Region Size** `96` és `96`, aztán a három pontos menüből **Create Tiles in Non-Transparent Texture Regions**. Tizenöt csempe lett.
 4. A **Select** eszközzel jelöld ki a hat falat (a két jobb szélső oszlopot), és a **Rendering > Z Index** legyen `1`.
-5. A **Tile Set** mező melletti nyílnál **Save As…**, a neve `cave_tiles.tres`.
+5. A **Tile Set** mező melletti nyílnál **Save As…**, a neve [`cave_tiles.tres`](misty-pass-4/cave_tiles.tres).
 
 **Hol a kamera?** Nincs. A `View` egy ablak a falon, a **Clip Contents** miatt semmi sem lóg ki belőle, és mögötte a `World` csúszik ide-oda. Ha a hős jobbra lép, a világ megy balra. Egy kamera az egész képernyőt vinné magával, a szövegoszloppal együtt.
 
 ### A szabályok
 
-Mielőtt a képernyő megmozdulna, valakinek tudnia kell, mit szabad. `Expedition.cs`:
+Mielőtt a képernyő megmozdulna, valakinek tudnia kell, mit szabad. [`Expedition.cs`](misty-pass-4/Expedition.cs):
 
 ```csharp
 using Godot;
@@ -644,7 +659,7 @@ Rövid, és még jócskán nőni fog. Azért külön osztály, mert a robotnak i
 
 ### A script
 
-`CaveScreen.cs`:
+A [`CaveScreen.cs`](misty-pass-4/CaveScreen.cs) mezőkkel indul, mint mindig:
 
 ```csharp
 using System.Collections.Generic;
@@ -683,156 +698,182 @@ public partial class CaveScreen : Control
 
     private Expedition _expedition;
     private Token _hero;
+}
+```
 
-    public override void _Ready()
+```csharp
+public override void _Ready()
+{
+    _view = GetNode<Control>("%View");
+    _rock = GetNode<ColorRect>("%Rock");
+    _world = GetNode<Node2D>("%World");
+    _ground = GetNode<TileMapLayer>("%Ground");
+    _tokens = GetNode<Node2D>("%Tokens");
+    _titleLabel = GetNode<Label>("%TitleLabel");
+    _statsLabel = GetNode<Label>("%StatsLabel");
+    _logLabel = GetNode<Label>("%LogLabel");
+    Hide();
+}
+
+public override void _Process(double delta)
+{
+    if (_hero is not null)
     {
-        _view = GetNode<Control>("%View");
-        _rock = GetNode<ColorRect>("%Rock");
-        _world = GetNode<Node2D>("%World");
-        _ground = GetNode<TileMapLayer>("%Ground");
-        _tokens = GetNode<Node2D>("%Tokens");
-        _titleLabel = GetNode<Label>("%TitleLabel");
-        _statsLabel = GetNode<Label>("%StatsLabel");
-        _logLabel = GetNode<Label>("%LogLabel");
-        Hide();
-    }
-
-    public override void _Process(double delta)
-    {
-        if (_hero is not null)
-        {
-            _world.Position = (_view.Size / 2 - _hero.Position).Round();
-        }
-    }
-
-    /// <summary>Lejátszik egy teljes barlangjárást. Igazat ad, ha a hős kijutott.</summary>
-    public async Task<bool> Explore(CavePlan plan, Hero hero)
-    {
-        int seed = GD.RandRange(1, 99999);
-        _expedition = new Expedition(new Mole(seed).Dig(plan));
-
-        DrawGround(plan);
-        PlaceTokens(hero.ClassName);
-        _titleLabel.Text = plan.Name;
-        _statsLabel.Text = $"{seed}. barlang";
-        _log.Clear();
-        WriteLine("Leértél. Nyilakkal vagy WASD-vel lépkedhetsz.");
-        Show();
-
-        bool hasReachedExit = await Walk();
-        Hide();
-        return hasReachedExit;
-    }
-
-    private async Task<bool> Walk()
-    {
-        while (!_expedition.IsAtExit)
-        {
-            Vector2I direction = await ReadDirection();
-
-            if (!_expedition.TryStep(direction))
-            {
-                await Wait(Token.StepTime);
-                continue;
-            }
-
-            _hero.WalkTo(_ground.MapToLocal(_expedition.Position));
-            await Wait(Token.StepTime);
-        }
-
-        return true;
-    }
-
-    /// <summary>Megvárja, amíg a játékos lenyomja valamelyik irányt.</summary>
-    private async Task<Vector2I> ReadDirection()
-    {
-        while (true)
-        {
-            foreach (KeyValuePair<string, Vector2I> entry in StepDirections)
-            {
-                if (Input.IsActionPressed(entry.Key))
-                {
-                    return entry.Value;
-                }
-            }
-
-            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-        }
-    }
-
-    /// <summary>Kirakja a barlangot csempékből. Szikla csak ott kell, ahol látszik a fala: a kivájt mezők fölött.</summary>
-    private void DrawGround(CavePlan plan)
-    {
-        _rock.Color = new Color(plan.Rock);
-        _ground.Clear();
-
-        foreach (Vector2I cell in _expedition.Cave.Ground)
-        {
-            int variant = GD.Randf() < PlainGround ? 0 : GD.RandRange(1, GroundVariants - 1);
-            _ground.SetCell(cell, 0, new Vector2I(variant, plan.Tiles));
-
-            if (!_expedition.Cave.IsGround(cell + Vector2I.Up))
-            {
-                int face = GroundVariants + GD.RandRange(0, FaceVariants - 1);
-                _ground.SetCell(cell + Vector2I.Up, 0, new Vector2I(face, plan.Tiles));
-            }
-        }
-    }
-
-    private void PlaceTokens(string heroClass)
-    {
-        foreach (Node oldToken in _tokens.GetChildren())
-        {
-            oldToken.QueueFree();
-        }
-
-        Cave cave = _expedition.Cave;
-        AddToken("rope", cave.Start);
-        AddToken("exit", cave.Exit);
-        AddToken("chest", cave.Chest);
-        AddToken("spring", cave.Spring);
-        _hero = AddToken(heroClass, cave.Start);
-    }
-
-    private Token AddToken(string picture, Vector2I cell)
-    {
-        Token token = _tokenScene.Instantiate<Token>();
-        _tokens.AddChild(token);
-        token.Picture = LoadToken(picture);
-        token.Position = _ground.MapToLocal(cell);
-        return token;
-    }
-
-    private static Texture2D LoadToken(string name)
-    {
-        return GD.Load<Texture2D>($"res://images/tokens/{name}.svg");
-    }
-
-    private void WriteLine(string text)
-    {
-        _log.Add(text);
-        _logLabel.Text = string.Join("\n", _log.TakeLast(LogLines));
-    }
-
-    private async Task Wait(double seconds)
-    {
-        await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
+        _world.Position = (_view.Size / 2 - _hero.Position).Round();
     }
 }
 ```
 
-- **Az `Explore`** pont olyan, mint a csata `Fight` metódusa: aki meghívja, az `await` után megtudja, sikerült-e. Hogy közben hány lépés volt, nem érdekli.
+A `_Process` gondoskodik róla, hogy a hős mindig az ablak közepén legyen. A `Round` nélkül a világ fél képpontokon is megállhatna, és a csempék között csíkok villannának.
+
+Egy barlangjárás:
+
+```csharp
+/// <summary>Lejátszik egy teljes barlangjárást. Igazat ad, ha a hős kijutott.</summary>
+public async Task<bool> Explore(CavePlan plan, Hero hero)
+{
+    int seed = GD.RandRange(1, 99999);
+    _expedition = new Expedition(new Mole(seed).Dig(plan));
+
+    DrawGround(plan);
+    PlaceTokens(hero.ClassName);
+    _titleLabel.Text = plan.Name;
+    _statsLabel.Text = $"{seed}. barlang";
+    _log.Clear();
+    WriteLine("Leértél. Nyilakkal vagy WASD-vel lépkedhetsz.");
+    Show();
+
+    bool hasReachedExit = await Walk();
+    Hide();
+    return hasReachedExit;
+}
+```
+
+Az `Explore` pont olyan, mint a csata `Fight` metódusa: aki meghívja, az `await` után megtudja, sikerült-e. Hogy közben hány lépés volt, nem érdekli.
+
+A séta:
+
+```csharp
+private async Task<bool> Walk()
+{
+    while (!_expedition.IsAtExit)
+    {
+        Vector2I direction = await ReadDirection();
+
+        if (!_expedition.TryStep(direction))
+        {
+            await Wait(Token.StepTime);
+            continue;
+        }
+
+        _hero.WalkTo(_ground.MapToLocal(_expedition.Position));
+        await Wait(Token.StepTime);
+    }
+
+    return true;
+}
+
+/// <summary>Megvárja, amíg a játékos lenyomja valamelyik irányt.</summary>
+private async Task<Vector2I> ReadDirection()
+{
+    while (true)
+    {
+        foreach (KeyValuePair<string, Vector2I> entry in StepDirections)
+        {
+            if (Input.IsActionPressed(entry.Key))
+            {
+                return entry.Value;
+            }
+        }
+
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+    }
+}
+```
+
 - **A `ReadDirection`** gombnyomásra vár. Minden képkockánál megnézi, le van-e nyomva valamelyik irány, és ha nincs, vár még egy képkockát. Ha nyomva tartod a gombot, a hős addig megy, amíg el nem engeded.
 - **A `Walk`** emiatt egy közönséges `while`. A lépések között nincs mit számolni, ez nem a Pong. A történet is ilyen volt: amíg nem döntesz, semmi sem történik.
-- **A `_Process`** gondoskodik róla, hogy a hős mindig az ablak közepén legyen. A `Round` nélkül a világ fél képpontokon is megállhatna, és a csempék között csíkok villannának.
-- **Az `AddToken`** előbb teszi a figurát a fába, és csak utána adja meg a képét. A `_picture` a `_Ready` metódusban kap értéket, az pedig akkor fut le, amikor a figura a fába kerül.
-- **A `DrawGround`** nyolcvan százalékban a sima talajt választja. Ha a három fajta egyforma gyakori, a repedésekből tapéta lesz. Az első változatban az volt.
+
+A talaj és a falak:
+
+```csharp
+/// <summary>Kirakja a barlangot csempékből. Szikla csak ott kell, ahol látszik a fala: a kivájt mezők fölött.</summary>
+private void DrawGround(CavePlan plan)
+{
+    _rock.Color = new Color(plan.Rock);
+    _ground.Clear();
+
+    foreach (Vector2I cell in _expedition.Cave.Ground)
+    {
+        int variant = GD.Randf() < PlainGround ? 0 : GD.RandRange(1, GroundVariants - 1);
+        _ground.SetCell(cell, 0, new Vector2I(variant, plan.Tiles));
+
+        if (!_expedition.Cave.IsGround(cell + Vector2I.Up))
+        {
+            int face = GroundVariants + GD.RandRange(0, FaceVariants - 1);
+            _ground.SetCell(cell + Vector2I.Up, 0, new Vector2I(face, plan.Tiles));
+        }
+    }
+}
+```
+
+Nyolcvan százalékban a sima talajt választja. Ha a három fajta egyforma gyakori, a repedésekből tapéta lesz. Az első változatban az volt.
+
+A figurák:
+
+```csharp
+private void PlaceTokens(string heroClass)
+{
+    foreach (Node oldToken in _tokens.GetChildren())
+    {
+        oldToken.QueueFree();
+    }
+
+    Cave cave = _expedition.Cave;
+    AddToken("rope", cave.Start);
+    AddToken("exit", cave.Exit);
+    AddToken("chest", cave.Chest);
+    AddToken("spring", cave.Spring);
+    _hero = AddToken(heroClass, cave.Start);
+}
+
+private Token AddToken(string picture, Vector2I cell)
+{
+    Token token = _tokenScene.Instantiate<Token>();
+    _tokens.AddChild(token);
+    token.Picture = LoadToken(picture);
+    token.Position = _ground.MapToLocal(cell);
+    return token;
+}
+
+private static Texture2D LoadToken(string name)
+{
+    return GD.Load<Texture2D>($"res://images/tokens/{name}.svg");
+}
+```
+
+Az `AddToken` előbb teszi a figurát a fába, és csak utána adja meg a képét. A `_picture` a `_Ready` metódusban kap értéket, az pedig akkor fut le, amikor a figura a fába kerül.
+
+És két apróság:
+
+```csharp
+private void WriteLine(string text)
+{
+    _log.Add(text);
+    _logLabel.Text = string.Join("\n", _log.TakeLast(LogLines));
+}
+
+private async Task Wait(double seconds)
+{
+    await ToSignal(GetTree().CreateTimer(seconds), SceneTreeTimer.SignalName.Timeout);
+}
+```
 
 A `cave_screen.tscn` scene-ben húzd a `token.tscn` fájlt a `CaveScreen` node **Token Scene** mezőjébe.
 
 ### Barlang a könyvben
 
-A `Story.cs` fájlban a barlang is olyan, mint a próba meg a harc: egy hely, ahol a történet két irányba mehet.
+A [`Story.cs`](misty-pass-4/Story.cs) fájlban a barlang is olyan, mint a próba meg a harc: egy hely, ahol a történet két irányba mehet.
 
 ```csharp
 /// <summary>Egy barlangjárás, amelyen múlik, melyik oldal jön.</summary>
@@ -875,7 +916,7 @@ AddIfUnknown(problems, entry.Key, choice.Descent?.FailTarget, Pages.Keys);
 AddIfUnknown(problems, entry.Key, choice.Descent?.Plan, CavePlan.All.Keys);
 ```
 
-A `game.tscn` scene-ben húzd rá a `cave_screen.tscn` fájlt a `Game` node-ra, legyen az utolsó gyerek, **Full Rect**. A `Game.cs`:
+A `game.tscn` scene-ben húzd rá a `cave_screen.tscn` fájlt a `Game` node-ra, legyen az utolsó gyerek, **Full Rect**. A [`Game.cs`](misty-pass-4/Game.cs):
 
 ```csharp
 private CaveScreen _caveScreen;
@@ -963,7 +1004,7 @@ Barlangnak jó. Felfedezni viszont nincs rajta mit, hiszen mindent látsz, ami a
 
 ### Mit lát a hős?
 
-Aki bölcs, az a homályban is észrevesz ezt-azt. A `Hero.cs`:
+Aki bölcs, az a homályban is észrevesz ezt-azt. A [`Hero.cs`](misty-pass-4/Hero.cs):
 
 ```csharp
 /// <summary>Ennyi mezőre világít a lámpása. Aki bölcs, az a homályban is észrevesz ezt-azt.</summary>
@@ -999,7 +1040,7 @@ public bool CanSee(Vector2I from, Vector2I to)
 
 A ciklus egytől indul, és a cél *előtt* áll meg. A hős saját mezője nem érdekes, a célnak pedig szabad sziklának lennie, különben a falakat sosem látnád.
 
-Az `Expedition.cs` mostantól a hőst is ismeri, és minden lépés után körülnéz:
+Az `Expedition.cs` mostantól a hőst is ismeri. A `TryStep` fölötti rész így változik:
 
 ```csharp
 using System.Collections.Generic;
@@ -1032,42 +1073,38 @@ public class Expedition
         Position = cave.Start;
         LookAround();
     }
+}
+```
 
-    /// <summary>A hős lép egyet. Hamisat ad, ha arra szikla van.</summary>
-    public bool TryStep(Vector2I direction)
+A körülnézés új metódus:
+
+```csharp
+private void LookAround()
+{
+    Visible = [];
+
+    for (int x = -Sight; x <= Sight; x++)
     {
-        Vector2I target = Position + direction;
-
-        if (!Cave.IsGround(target))
+        for (int y = -Sight; y <= Sight; y++)
         {
-            return false;
-        }
+            Vector2I offset = new(x, y);
 
-        Position = target;
-        LookAround();
-        return true;
-    }
-
-    private void LookAround()
-    {
-        Visible = [];
-
-        for (int x = -Sight; x <= Sight; x++)
-        {
-            for (int y = -Sight; y <= Sight; y++)
+            if (offset.Length() < Sight + 0.5f && Cave.CanSee(Position, Position + offset))
             {
-                Vector2I offset = new(x, y);
-
-                if (offset.Length() < Sight + 0.5f && Cave.CanSee(Position, Position + offset))
-                {
-                    Visible.Add(Position + offset);
-                }
+                Visible.Add(Position + offset);
             }
         }
-
-        _known.UnionWith(Visible);
     }
+
+    _known.UnionWith(Visible);
 }
+```
+
+A `TryStep` pedig minden lépés után meghívja:
+
+```csharp
+Position = target;
+LookAround();
 ```
 
 A `Visible` az, amit most látsz, minden lépésnél újra elkészül. A `Known` csak nő: ez az emlékezet.
@@ -1105,7 +1142,7 @@ void fragment() {
 - **A `swirl`** két egymással szemben úszó zaj összege, nagyjából a nulla körül.
 - **Az `edge`** mondja meg, hol gomolyoghat a köd. A `t · (1 − t)` nulla, ha a `t` nulla, és akkor is, ha egy, középen a legnagyobb. Tiszta helyre így nem szökik be köd, a sűrűben nem keletkezik lyuk, a széle viszont mozog.
 
-A `Mist.cs`:
+A [`Mist.cs`](misty-pass-4/Mist.cs) mezői:
 
 ```csharp
 using System;
@@ -1128,62 +1165,76 @@ public partial class Mist : Sprite2D
     private byte[] _target = [];
     private Image _image;
     private ImageTexture _texture;
+}
+```
 
-    /// <summary>Mindent betakar.</summary>
-    public void Cover(Cave cave, Color color, int cellSize)
-    {
-        _area = cave.Bounds.Grow(Margin);
-        _thickness = new byte[_area.Area];
-        Array.Fill(_thickness, Unknown);
-        _target = [.. _thickness];
+Két tömb van. A `_target` az, amilyennek a ködnek lennie kellene, a `_thickness` az, amilyen most.
 
-        _image = Image.CreateFromData(_area.Size.X, _area.Size.Y, false, Image.Format.L8, _thickness);
-        _texture = ImageTexture.CreateFromImage(_image);
-        Texture = _texture;
-        Position = _area.Position * cellSize;
-        Scale = Vector2.One * cellSize;
+Az elején mindent betakar:
 
-        ShaderMaterial material = (ShaderMaterial)Material;
-        material.SetShaderParameter("color", color);
-        material.SetShaderParameter("cells", _area.Size);
-    }
+```csharp
+/// <summary>Mindent betakar.</summary>
+public void Cover(Cave cave, Color color, int cellSize)
+{
+    _area = cave.Bounds.Grow(Margin);
+    _thickness = new byte[_area.Area];
+    Array.Fill(_thickness, Unknown);
+    _target = [.. _thickness];
 
-    /// <summary>Megadja, hol milyen sűrű legyen. A köd innen magától húzódik oda.</summary>
-    public void Follow(Expedition expedition)
-    {
-        for (int i = 0; i < _target.Length; i++)
-        {
-            Vector2I cell = _area.Position + new Vector2I(i % _area.Size.X, i / _area.Size.X);
-            float distance = cell.DistanceTo(expedition.Position) / expedition.Sight;
+    _image = Image.CreateFromData(_area.Size.X, _area.Size.Y, false, Image.Format.L8, _thickness);
+    _texture = ImageTexture.CreateFromImage(_image);
+    Texture = _texture;
+    Position = _area.Position * cellSize;
+    Scale = Vector2.One * cellSize;
 
-            _target[i] = expedition.Visible.Contains(cell) ? (byte)(Dim * Mathf.Min(1, distance * distance))
-                : expedition.Known.Contains(cell) ? Remembered
-                : Unknown;
-        }
-    }
-
-    public override void _Process(double delta)
-    {
-        if (_image is null)
-        {
-            return;
-        }
-
-        for (int i = 0; i < _thickness.Length; i++)
-        {
-            _thickness[i] = (byte)Mathf.MoveToward(_thickness[i], _target[i], _speed * delta);
-        }
-
-        _image.SetData(_area.Size.X, _area.Size.Y, false, Image.Format.L8, _thickness);
-        _texture.Update(_image);
-    }
+    ShaderMaterial material = (ShaderMaterial)Material;
+    material.SetShaderParameter("color", color);
+    material.SetShaderParameter("cells", _area.Size);
 }
 ```
 
 - **Az `L8`** olyan képformátum, amelyben egy képpont egyetlen bájt: 0 fekete, 255 fehér. Ezért lehet a kép egy egyszerű `byte[]`.
-- **Két tömb van.** A `_target` az, amilyennek a ködnek lennie kellene, a `_thickness` az, amilyen most. A `_Process` az elsőt követi a másodikkal, ettől a köd *elhúzódik*, és nem eltűnik.
-- **Amit már láttál, de most nem**, az félhomályban marad. A lámpás körüli fényt a távolság négyzete halványítja: közel hozzád alig, a széle felé gyorsan.
 - **A `Margin`** miatt a köd a barlangon túl is folytatódik. A kis kép széle különben ott lenne az ablakban.
+
+Minden lépés után újraszámolja, hol milyen sűrűnek kellene lennie:
+
+```csharp
+/// <summary>Megadja, hol milyen sűrű legyen. A köd innen magától húzódik oda.</summary>
+public void Follow(Expedition expedition)
+{
+    for (int i = 0; i < _target.Length; i++)
+    {
+        Vector2I cell = _area.Position + new Vector2I(i % _area.Size.X, i / _area.Size.X);
+        float distance = cell.DistanceTo(expedition.Position) / expedition.Sight;
+
+        _target[i] = expedition.Visible.Contains(cell) ? (byte)(Dim * Mathf.Min(1, distance * distance))
+            : expedition.Known.Contains(cell) ? Remembered
+            : Unknown;
+    }
+}
+```
+
+Amit már láttál, de most nem, az félhomályban marad. A lámpás körüli fényt a távolság négyzete halványítja: közel hozzád alig, a széle felé gyorsan.
+
+És közben a `_Process` az egyik tömböt követi a másikkal, ettől a köd *elhúzódik*, és nem eltűnik:
+
+```csharp
+public override void _Process(double delta)
+{
+    if (_image is null)
+    {
+        return;
+    }
+
+    for (int i = 0; i < _thickness.Length; i++)
+    {
+        _thickness[i] = (byte)Mathf.MoveToward(_thickness[i], _target[i], _speed * delta);
+    }
+
+    _image.SetData(_area.Size.X, _area.Size.Y, false, Image.Format.L8, _thickness);
+    _texture.Update(_image);
+}
+```
 
 ### A helyére
 
@@ -1206,29 +1257,20 @@ private Mist _mist;
 _mist = GetNode<Mist>("%Mist");
 ```
 
-Az `Explore` a hőst is odaadja az expedíciónak, betakarja a barlangot, és kiírja, meddig látsz el:
+Az `Explore` a hőst is odaadja az expedíciónak, betakarja a barlangot, és kiírja, meddig látsz el. A mag kisorsolása utántól így néz ki:
 
 ```csharp
-/// <summary>Lejátszik egy teljes barlangjárást. Igazat ad, ha a hős kijutott.</summary>
-public async Task<bool> Explore(CavePlan plan, Hero hero)
-{
-    int seed = GD.RandRange(1, 99999);
-    _expedition = new Expedition(new Mole(seed).Dig(plan), hero);
+_expedition = new Expedition(new Mole(seed).Dig(plan), hero);
 
-    DrawGround(plan);
-    PlaceTokens(hero.ClassName);
-    _mist.Cover(_expedition.Cave, new Color(plan.Mist), _ground.TileSet.TileSize.X);
-    _titleLabel.Text = plan.Name;
-    _statsLabel.Text = $"{seed}. barlang\nEllátsz: {hero.Sight} mezőre";
-    _log.Clear();
-    WriteLine("Leértél. Nyilakkal vagy WASD-vel lépkedhetsz.");
-    ShowSight();
-    Show();
-
-    bool hasReachedExit = await Walk();
-    Hide();
-    return hasReachedExit;
-}
+DrawGround(plan);
+PlaceTokens(hero.ClassName);
+_mist.Cover(_expedition.Cave, new Color(plan.Mist), _ground.TileSet.TileSize.X);
+_titleLabel.Text = plan.Name;
+_statsLabel.Text = $"{seed}. barlang\nEllátsz: {hero.Sight} mezőre";
+_log.Clear();
+WriteLine("Leértél. Nyilakkal vagy WASD-vel lépkedhetsz.");
+ShowSight();
+Show();
 ```
 
 A `Walk` metódusban a `_hero.WalkTo(…)` sor helyére ez kerül:
@@ -1257,7 +1299,7 @@ A barlangban laknak is. Mindenki alszik, és jobb is, ha így marad.
 
 ### Ki ő, és hol van?
 
-`Creature.cs`:
+[`Creature.cs`](misty-pass-4/Creature.cs):
 
 ```csharp
 using Godot;
@@ -1286,37 +1328,36 @@ A `GetLetter` egy új sora, a forrás után:
 : Lairs.Contains(cell) ? 'z'
 ```
 
-A `Mole.cs` új állandója, és a `Furnish` a szörnyek számával:
+A `Mole.cs` új állandója:
 
 ```csharp
 /// <summary>A bejárathoz ennél közelebb nem alszik senki.</summary>
 private const int SafeDistance = 8;
 ```
 
+A `Furnish` megkapja a szörnyek számát is:
+
 ```csharp
-/// <summary>Kijelöli, mi hol legyen. A kijárat a legtávolabbi üregbe kerül.</summary>
 private Cave Furnish(List<Vector2I> dens, int creatures)
-{
-    Dictionary<Vector2I, int> distances = new Cave(_ground).GetDistances(dens[0]);
-    Vector2I exit = dens.MaxBy(den => distances[den]);
-    Vector2I[] others = [.. dens.Where(den => den != dens[0] && den != exit)];
-    _random.Shuffle(others);
-
-    // A szörnyek közül az első a kijárat, a második a láda mellett alszik, a többi bárhol.
-    Vector2I[] lairs = [.. _ground.Where(cell => distances[cell] >= SafeDistance && !dens.Contains(cell))];
-    _random.Shuffle(lairs);
-    lairs = [exit + Vector2I.Left, others[0] + Vector2I.Left, .. lairs];
-
-    return new Cave(_ground)
-    {
-        Start = dens[0],
-        Exit = exit,
-        Chest = others[0],
-        Spring = others[1],
-        Lairs = [.. lairs.Distinct().Take(creatures)]
-    };
-}
 ```
+
+A `return` előtt helyet keres nekik:
+
+```csharp
+// A szörnyek közül az első a kijárat, a második a láda mellett alszik, a többi bárhol.
+Vector2I[] lairs = [.. _ground.Where(cell => distances[cell] >= SafeDistance && !dens.Contains(cell))];
+_random.Shuffle(lairs);
+lairs = [exit + Vector2I.Left, others[0] + Vector2I.Left, .. lairs];
+```
+
+és a barlangnak is megmondja:
+
+```csharp
+Spring = others[1],
+Lairs = [.. lairs.Distinct().Take(creatures)]
+```
+
+A `Dig` utolsó sora is megváltozik:
 
 ```csharp
 return Furnish(dens, plan.Creatures.Length);
@@ -1395,206 +1436,191 @@ A csata képernyőjéhez nem kell hozzányúlni. Az eddig is két `Combatant` ha
 
 ![Egy lépés a barlangban](img/step-flow.svg)
 
-Az `Expedition.cs` a végleges formájában:
+Az `Expedition.cs` most nő meg igazán. Az elejére `using System;` és `using System.Linq;` is kell, az új mezői és eseményei pedig ezek:
 
 ```csharp
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Godot;
+/// <summary>Ennél messzebbről a szörny már nem követi a hőst, inkább visszaalszik.</summary>
+private const int LosingDistance = 9;
 
-/// <summary>Egy barlangjárás szabályai: ki hol áll, mit lát, és ki ébredt fel. A képernyőről semmit sem tud.</summary>
-public class Expedition
+/// <summary>Aki most ébredt, az álmos: minden negyedik lépésnél megáll ásítani. Ezért lehet elfutni előle.</summary>
+private const int YawnEvery = 4;
+
+private int _steps;
+
+public event Action<Creature> WokeUp;
+public event Action<Creature> FellAsleep;
+public event Action<string> ChestOpened;
+public event Action Rested;
+```
+
+Az események szólnak a képernyőnek, ha történt valami. A robot majd fel sem iratkozik rájuk, és attól még minden működik.
+
+A tulajdonságai közé:
+
+```csharp
+/// <summary>A hős a harchoz. Az életereje és a készlete az egész szintre szól.</summary>
+public Combatant Fighter { get; }
+
+public List<Creature> Creatures { get; }
+
+/// <summary>Akivel most meg kell küzdeni, vagy null.</summary>
+public Creature Opponent { get; private set; }
+
+public bool IsChestOpen { get; private set; }
+public bool IsSpringUsed { get; private set; }
+
+public int Noise => _hero.Noise;
+```
+
+Az `Opponent` nem esemény, hanem adat, mert a harcot meg kell várni. A képernyő minden lépés után megnézi, van-e.
+
+A konstruktor a tervet is megkapja, mert abban áll, kik laknak itt:
+
+```csharp
+public Expedition(Cave cave, CavePlan plan, Hero hero)
 {
-    /// <summary>Ennél messzebbről a szörny már nem követi a hőst, inkább visszaalszik.</summary>
-    private const int LosingDistance = 9;
+    _hero = hero;
+    Cave = cave;
+    Fighter = new Combatant("Te", hero.Sheet);
+    Position = cave.Start;
+    Creatures = [.. plan.Creatures.Zip(cave.Lairs, (name, lair) => new Creature(Enemy.All[name], lair))];
+    LookAround();
+}
+```
 
-    /// <summary>Aki most ébredt, az álmos: minden negyedik lépésnél megáll ásítani. Ezért lehet elfutni előle.</summary>
-    private const int YawnEvery = 4;
+A `Zip` két listát összecipzároz: az első név az első helyre kerül, a második a másodikra.
 
-    private readonly Hero _hero;
-    private readonly HashSet<Vector2I> _known = [];
+A `TryStep` végigmegy az ábrán:
 
-    private int _steps;
+```csharp
+/// <summary>A hős lép egyet, és utána mindenki más is. Hamisat ad, ha arra szikla van.</summary>
+public bool TryStep(Vector2I direction)
+{
+    Vector2I target = Position + direction;
 
-    public event Action<Creature> WokeUp;
-    public event Action<Creature> FellAsleep;
-    public event Action<string> ChestOpened;
-    public event Action Rested;
-
-    public Cave Cave { get; }
-
-    /// <summary>A hős a harchoz. Az életereje és a készlete az egész szintre szól.</summary>
-    public Combatant Fighter { get; }
-
-    public Vector2I Position { get; private set; }
-
-    public List<Creature> Creatures { get; }
-
-    /// <summary>Akivel most meg kell küzdeni, vagy null.</summary>
-    public Creature Opponent { get; private set; }
-
-    /// <summary>Amit a hős most lát.</summary>
-    public HashSet<Vector2I> Visible { get; private set; }
-
-    /// <summary>Amit már látott valamikor.</summary>
-    public IReadOnlySet<Vector2I> Known => _known;
-
-    public bool IsChestOpen { get; private set; }
-
-    public bool IsSpringUsed { get; private set; }
-
-    public int Sight => _hero.Sight;
-
-    public int Noise => _hero.Noise;
-
-    public bool IsAtExit => Position == Cave.Exit;
-
-    public Expedition(Cave cave, CavePlan plan, Hero hero)
+    if (Creatures.Find(creature => creature.Cell == target) is Creature inTheWay)
     {
-        _hero = hero;
-        Cave = cave;
-        Fighter = new Combatant("Te", hero.Sheet);
-        Position = cave.Start;
-        Creatures = [.. plan.Creatures.Zip(cave.Lairs, (name, lair) => new Creature(Enemy.All[name], lair))];
-        LookAround();
-    }
-
-    /// <summary>A hős lép egyet, és utána mindenki más is. Hamisat ad, ha arra szikla van.</summary>
-    public bool TryStep(Vector2I direction)
-    {
-        Vector2I target = Position + direction;
-
-        if (Creatures.Find(creature => creature.Cell == target) is Creature inTheWay)
-        {
-            Meet(inTheWay);
-            return true;
-        }
-
-        if (!Cave.IsGround(target))
-        {
-            return false;
-        }
-
-        Position = target;
-        LookAround();
-        UsePlace();
-
-        if (!IsAtExit)
-        {
-            MoveCreatures();
-        }
-
+        Meet(inTheWay);
         return true;
     }
 
-    /// <summary>Győzött a hős, az ellenfél odébbáll.</summary>
-    public void SendAway()
+    if (!Cave.IsGround(target))
     {
-        Creatures.Remove(Opponent);
-        Opponent = null;
+        return false;
     }
 
-    /// <summary>Aki alvó szörnyre támad, az előnyben kezd.</summary>
-    private void Meet(Creature creature)
+    Position = target;
+    LookAround();
+    UsePlace();
+
+    if (!IsAtExit)
     {
-        Opponent = creature;
-        Fighter.HasAdvantage = !creature.IsAwake;
+        MoveCreatures();
     }
 
-    private void LookAround()
+    return true;
+}
+```
+
+A találkozás és a búcsú:
+
+```csharp
+/// <summary>Győzött a hős, az ellenfél odébbáll.</summary>
+public void SendAway()
+{
+    Creatures.Remove(Opponent);
+    Opponent = null;
+}
+
+/// <summary>Aki alvó szörnyre támad, az előnyben kezd.</summary>
+private void Meet(Creature creature)
+{
+    Opponent = creature;
+    Fighter.HasAdvantage = !creature.IsAwake;
+}
+```
+
+A láda és a forrás:
+
+```csharp
+private void UsePlace()
+{
+    if (Position == Cave.Chest && !IsChestOpen)
     {
-        Visible = [];
-
-        for (int x = -Sight; x <= Sight; x++)
-        {
-            for (int y = -Sight; y <= Sight; y++)
-            {
-                Vector2I offset = new(x, y);
-
-                if (offset.Length() < Sight + 0.5f && Cave.CanSee(Position, Position + offset))
-                {
-                    Visible.Add(Position + offset);
-                }
-            }
-        }
-
-        _known.UnionWith(Visible);
+        IsChestOpen = true;
+        string loot = _hero.FindLoot();
+        Fighter.Sheet = _hero.Sheet;
+        LookAround();
+        ChestOpened?.Invoke(loot);
     }
 
-    private void UsePlace()
+    if (Position == Cave.Spring && !IsSpringUsed && Fighter.IsTired)
     {
-        if (Position == Cave.Chest && !IsChestOpen)
-        {
-            IsChestOpen = true;
-            string loot = _hero.FindLoot();
-            Fighter.Sheet = _hero.Sheet;
-            LookAround();
-            ChestOpened?.Invoke(loot);
-        }
-
-        if (Position == Cave.Spring && !IsSpringUsed && Fighter.IsTired)
-        {
-            IsSpringUsed = true;
-            Fighter.Rest();
-            Rested?.Invoke();
-        }
+        IsSpringUsed = true;
+        Fighter.Rest();
+        Rested?.Invoke();
     }
+}
+```
 
-    /// <summary>Aki alszik, az felébredhet. Aki ébren van, az közelebb lép.</summary>
-    private void MoveCreatures()
+A többiek lépése:
+
+```csharp
+/// <summary>Aki alszik, az felébredhet. Aki ébren van, az közelebb lép.</summary>
+private void MoveCreatures()
+{
+    Dictionary<Vector2I, int> distances = Cave.GetDistances(Position);
+    _steps++;
+
+    foreach (Creature creature in Creatures)
     {
-        Dictionary<Vector2I, int> distances = Cave.GetDistances(Position);
-        _steps++;
+        int distance = distances[creature.Cell];
 
-        foreach (Creature creature in Creatures)
+        if (!creature.IsAwake && distance <= Noise)
         {
-            int distance = distances[creature.Cell];
-
-            if (!creature.IsAwake && distance <= Noise)
-            {
-                creature.IsAwake = true;
-                WokeUp?.Invoke(creature);
-            }
-            else if (creature.IsAwake && distance > LosingDistance)
-            {
-                creature.IsAwake = false;
-                FellAsleep?.Invoke(creature);
-            }
-            else if (creature.IsAwake && _steps % YawnEvery != 0)
-            {
-                Chase(creature, distances);
-            }
+            creature.IsAwake = true;
+            WokeUp?.Invoke(creature);
         }
-    }
-
-    /// <summary>A szomszédos mezők közül arra lép, amelyik a legközelebb van a hőshöz.</summary>
-    private void Chase(Creature creature, Dictionary<Vector2I, int> distances)
-    {
-        Vector2I next = Cave.Directions
-            .Select(direction => creature.Cell + direction)
-            .Where(cell => Cave.IsGround(cell) && Creatures.All(other => other.Cell != cell))
-            .Append(creature.Cell)
-            .MinBy(cell => distances[cell]);
-
-        if (next == Position)
+        else if (creature.IsAwake && distance > LosingDistance)
         {
-            Meet(creature);
+            creature.IsAwake = false;
+            FellAsleep?.Invoke(creature);
         }
-        else
+        else if (creature.IsAwake && _steps % YawnEvery != 0)
         {
-            creature.Cell = next;
+            Chase(creature, distances);
         }
     }
 }
 ```
 
-- **A `Zip`** két listát összecipzároz: az első név az első helyre kerül, a második a másodikra.
-- **A `MoveCreatures`** egyszer számolja ki a távolságokat, a *hőstől* mérve, és ez minden szörnynek elég. A hang sem megy át a sziklán: a távolság lépésekben van megadva, tehát a fal túloldalán alvó goblin nem hall meg.
-- **A `Chase`** a négy szomszédos mező közül arra lép, amelyiken a legkisebb szám van. Más dolga nincs. A szörny nem tudja, hol vagy, csak azt, merre lejt a térkép. Az `Append(creature.Cell)` miatt helyben is maradhat, ha mindenki más útban van.
+- **A távolságokat** egyszer számolja ki, a *hőstől* mérve, és ez minden szörnynek elég. A hang sem megy át a sziklán: a távolság lépésekben van megadva, tehát a fal túloldalán alvó goblin nem hall meg.
 - **A `YawnEvery` és a `LosingDistance`** a menekülő barátai. Aki az imént ébredt, az minden negyedik lépésnél megáll ásítani, és aki kilenc lépésnél jobban lemarad, visszaalszik. Az első változatban nem ásítottak. Mindenki pont olyan gyors volt, mint a hős, és soha senki nem maradt le.
-- **Az események** szólnak a képernyőnek, ha történt valami. A robot majd fel sem iratkozik rájuk, és attól még minden működik.
-- **Az `Opponent`** nem esemény, hanem adat, mert a harcot meg kell várni. A képernyő minden lépés után megnézi, van-e.
+
+A `LookAround` marad a régi. Végül az üldözés:
+
+```csharp
+/// <summary>A szomszédos mezők közül arra lép, amelyik a legközelebb van a hőshöz.</summary>
+private void Chase(Creature creature, Dictionary<Vector2I, int> distances)
+{
+    Vector2I next = Cave.Directions
+        .Select(direction => creature.Cell + direction)
+        .Where(cell => Cave.IsGround(cell) && Creatures.All(other => other.Cell != cell))
+        .Append(creature.Cell)
+        .MinBy(cell => distances[cell]);
+
+    if (next == Position)
+    {
+        Meet(creature);
+    }
+    else
+    {
+        creature.Cell = next;
+    }
+}
+```
+
+A `Chase` a négy szomszédos mező közül arra lép, amelyiken a legkisebb szám van. Más dolga nincs. A szörny nem tudja, hol vagy, csak azt, merre lejt a térkép. Az `Append(creature.Cell)` miatt helyben is maradhat, ha mindenki más útban van.
 
 ### A képernyőn
 
@@ -1647,59 +1673,41 @@ _heroBar = GetNode<HealthBar>("%HeroBar");
 
 Az első mezőt a `game.tscn` scene-ben kell kitölteni, mert a csata ott van: jelöld ki a `CaveScreen` node-ot, és a **Battle** mezőjébe húzd bele a `Battle` node-ot.
 
-A `_creatures` szótár köti össze a szabályokat a képpel: melyik szörnyhöz melyik figura tartozik. Az `Explore` feliratkozik az eseményekre, a `Walk` pedig minden lépés után megkérdezi, nem kell-e harcolni:
+A `_creatures` szótár köti össze a szabályokat a képpel: melyik szörnyhöz melyik figura tartozik. Az `Explore` első két sora helyett ez a hat áll. A mag mezőbe kerül, és feliratkozunk az eseményekre:
 
 ```csharp
-/// <summary>Lejátszik egy teljes barlangjárást. Igazat ad, ha a hős kijutott.</summary>
-public async Task<bool> Explore(CavePlan plan, Hero hero)
+_seed = GD.RandRange(1, 99999);
+_expedition = new Expedition(new Mole(_seed).Dig(plan), plan, hero);
+_expedition.WokeUp += WakeCreature;
+_expedition.FellAsleep += creature => WriteLine($"{creature.Kind.Name}: visszaaludt.");
+_expedition.ChestOpened += OpenChest;
+_expedition.Rested += UseSpring;
+```
+
+A `_mist.Cover(…)` alá az életerőcsík kerül:
+
+```csharp
+_heroBar.SetUp(_expedition.Fighter);
+```
+
+A `_statsLabel` sorát töröld, mert a szöveg menet közben is változhat. A `ShowSight();` elé jön a saját metódusa:
+
+```csharp
+ShowStats();
+```
+
+A `Walk` ciklusának a végén, minden lépés után megkérdezzük, nem kell-e harcolni:
+
+```csharp
+if (_expedition.Opponent is Creature opponent && !await Fight(opponent))
 {
-    _seed = GD.RandRange(1, 99999);
-    _expedition = new Expedition(new Mole(_seed).Dig(plan), plan, hero);
-    _expedition.WokeUp += WakeCreature;
-    _expedition.FellAsleep += creature => WriteLine($"{creature.Kind.Name}: visszaaludt.");
-    _expedition.ChestOpened += OpenChest;
-    _expedition.Rested += UseSpring;
-
-    DrawGround(plan);
-    PlaceTokens(hero.ClassName);
-    _mist.Cover(_expedition.Cave, new Color(plan.Mist), _ground.TileSet.TileSize.X);
-    _heroBar.SetUp(_expedition.Fighter);
-    _titleLabel.Text = plan.Name;
-    _log.Clear();
-    WriteLine("Leértél. Nyilakkal vagy WASD-vel lépkedhetsz.");
-    ShowStats();
-    ShowSight();
-    Show();
-
-    bool hasReachedExit = await Walk();
-    Hide();
-    return hasReachedExit;
+    return false;
 }
+```
 
-private async Task<bool> Walk()
-{
-    while (!_expedition.IsAtExit)
-    {
-        Vector2I direction = await ReadDirection();
+A harc:
 
-        if (!_expedition.TryStep(direction))
-        {
-            await Wait(Token.StepTime);
-            continue;
-        }
-
-        ShowSight();
-        await Wait(Token.StepTime);
-
-        if (_expedition.Opponent is Creature opponent && !await Fight(opponent))
-        {
-            return false;
-        }
-    }
-
-    return true;
-}
-
+```csharp
 private async Task<bool> Fight(Creature creature)
 {
     Enemy enemy = creature.Kind;
@@ -1725,44 +1733,27 @@ private async Task<bool> Fight(Creature creature)
 
 **Miért kell elrejteni a barlangot a csata alatt?** Az első változatban a harc elindult, és semmi sem látszott belőle. A csata képernyője ott volt, csak a barlang mögött. A **Z Index** ugyanis nem a saját szülőjén belül rendez, hanem az egész képernyőn, tehát a kettes és hármas rétegen lévő figurák és köd az egyszerű csata *elé* kerültek.
 
-A `PlaceTokens` minden szörnynek is ad egy figurát, a `ShowSight` pedig csak azt mutatja meg, akit a hős lát:
+A `PlaceTokens` a szörnyeknek is ad egy-egy figurát. A láda és a forrás két sora helyére:
 
 ```csharp
-private void PlaceTokens(string heroClass)
+_chest = AddToken("chest", cave.Chest);
+_spring = AddToken("spring", cave.Spring);
+_creatures.Clear();
+
+foreach (Creature creature in _expedition.Creatures)
 {
-    foreach (Node oldToken in _tokens.GetChildren())
-    {
-        oldToken.QueueFree();
-    }
-
-    Cave cave = _expedition.Cave;
-    AddToken("rope", cave.Start);
-    AddToken("exit", cave.Exit);
-    _chest = AddToken("chest", cave.Chest);
-    _spring = AddToken("spring", cave.Spring);
-    _creatures.Clear();
-
-    foreach (Creature creature in _expedition.Creatures)
-    {
-        _creatures[creature] = AddToken(creature.Kind.Image, creature.Cell);
-    }
-
-    _hero = AddToken(heroClass, cave.Start);
+    _creatures[creature] = AddToken(creature.Kind.Image, creature.Cell);
 }
+```
 
-/// <summary>Odateszi, ami elmozdult, és elhúzza a ködöt onnan, ahová a hős ellát.</summary>
-private void ShowSight()
+A `ShowSight` közepére pedig, a `_mist.Follow(…)` elé, egy ciklus, amely csak azt mutatja meg, akit a hős lát:
+
+```csharp
+foreach ((Creature creature, Token token) in _creatures)
 {
-    _hero.WalkTo(_ground.MapToLocal(_expedition.Position));
-
-    foreach ((Creature creature, Token token) in _creatures)
-    {
-        token.WalkTo(_ground.MapToLocal(creature.Cell));
-        token.IsSleeping = !creature.IsAwake;
-        token.Visible = _expedition.Visible.Contains(creature.Cell);
-    }
-
-    _mist.Follow(_expedition);
+    token.WalkTo(_ground.MapToLocal(creature.Cell));
+    token.IsSleeping = !creature.IsAwake;
+    token.Visible = _expedition.Visible.Contains(creature.Cell);
 }
 ```
 
@@ -1817,154 +1808,17 @@ Van, akit megkerülni jobb. A cseppkőnek látszó valami például a kijárat m
 
 ## 14.8. Kinek sikerül?
 
-Három szint, négy kaszt, minden alkalommal más barlang. Ezt kézzel ki nem próbálod. A 10. fejezetben a gép harcolt helyettünk, most sétálni is megtanul. A `Balance.cs` új tartalma:
+Három szint, négy kaszt, minden alkalommal más barlang. Ezt kézzel ki nem próbálod. A 10. fejezetben a gép harcolt helyettünk, most sétálni is megtanul. Másold át a mintaprojektből a [`Balance.cs`](misty-pass-4/Balance.cs) új változatát a régi helyére. A harc része ugyanaz, mint volt, a séta pedig két kérdés: hová akarok menni, és merre van az? A másodikra a víz válaszol, csak most a *céltól* indulva:
 
 ```csharp
-using System.Collections.Generic;
-using System.Linq;
-using Godot;
-
-/// <summary>Mérleg: egy robot rengeteg barlangot végigjár képernyő nélkül, és kiírja, melyik kaszt mire jutott.</summary>
-public partial class Balance : Node
+/// <summary>A robot egyet lép arra, amerre menni akar.</summary>
+private static Vector2I ChooseStep(Expedition expedition)
 {
-    [Export] private int _caves = 100;
+    Dictionary<Vector2I, int> distances = expedition.Cave.GetDistances(ChooseGoal(expedition));
 
-    private int _steps;
-
-    public override void _Ready()
-    {
-        HeroClass.Load();
-        Enemy.Load();
-        Item.Load();
-        CavePlan.Load();
-
-        foreach (KeyValuePair<string, CavePlan> entry in CavePlan.All)
-        {
-            foreach (string className in HeroClass.All.Keys)
-            {
-                int wins = 0;
-                int hitPoints = 0;
-                _steps = 0;
-
-                for (int seed = 0; seed < _caves; seed++)
-                {
-                    Hero hero = new(className, [], 200);
-                    Expedition expedition = new(new Mole(seed).Dig(entry.Value), entry.Value, hero);
-
-                    if (HasReachedExit(expedition))
-                    {
-                        wins++;
-                        hitPoints += expedition.Fighter.HitPoints * 100 / expedition.Fighter.Sheet.HitPoints;
-                    }
-                }
-
-                GD.Print($"{entry.Key}, {HeroClass.All[className].Name}: {100 * wins / _caves}%, "
-                    + $"{_steps / _caves} lépés, a végén {hitPoints / Mathf.Max(1, wins)}% életerő");
-            }
-        }
-
-        GetTree().Quit();
-    }
-
-    private bool HasReachedExit(Expedition expedition)
-    {
-        while (!expedition.IsAtExit)
-        {
-            _steps++;
-            expedition.TryStep(ChooseStep(expedition));
-
-            if (expedition.Opponent is not null)
-            {
-                Enemy enemy = expedition.Opponent.Kind;
-
-                if (!HasWon(expedition.Fighter, new Combatant(enemy.Name, enemy.Sheet)))
-                {
-                    return false;
-                }
-
-                expedition.SendAway();
-            }
-        }
-
-        return true;
-    }
-
-    /// <summary>A robot egyet lép arra, amerre menni akar.</summary>
-    private static Vector2I ChooseStep(Expedition expedition)
-    {
-        Dictionary<Vector2I, int> distances = expedition.Cave.GetDistances(ChooseGoal(expedition));
-
-        return Cave.Directions
-            .Where(direction => expedition.Cave.IsGround(expedition.Position + direction))
-            .MinBy(direction => distances[expedition.Position + direction]);
-    }
-
-    /// <summary>Ha gyenge, a forráshoz. Ha látta a ládát, oda. Ha megvan a kijárat is, kimegy. Különben felfedez.</summary>
-    private static Vector2I ChooseGoal(Expedition expedition)
-    {
-        Cave cave = expedition.Cave;
-        Combatant fighter = expedition.Fighter;
-        bool isWeak = fighter.HitPoints * 2 < fighter.Sheet.HitPoints;
-
-        if (isWeak && !expedition.IsSpringUsed && expedition.Known.Contains(cave.Spring))
-        {
-            return cave.Spring;
-        }
-
-        if (!expedition.IsChestOpen && expedition.Known.Contains(cave.Chest))
-        {
-            return cave.Chest;
-        }
-
-        if (expedition.IsChestOpen && expedition.Known.Contains(cave.Exit))
-        {
-            return cave.Exit;
-        }
-
-        Dictionary<Vector2I, int> distances = cave.GetDistances(expedition.Position);
-
-        return cave.Ground
-            .Where(cell => cell != cave.Exit && !expedition.Known.Contains(cell))
-            .DefaultIfEmpty(cave.Exit)
-            .MinBy(cell => distances[cell]);
-    }
-
-    private static bool HasWon(Combatant hero, Combatant enemy)
-    {
-        while (true)
-        {
-            TakeTurn(hero, enemy);
-
-            if (enemy.IsDown)
-            {
-                return true;
-            }
-
-            TakeTurn(enemy, hero);
-
-            if (hero.IsDown)
-            {
-                return false;
-            }
-        }
-    }
-
-    private static void TakeTurn(Combatant attacker, Combatant target)
-    {
-        Move move;
-
-        do
-        {
-            move = attacker.PickMove();
-            attacker.Use(move);
-
-            for (int i = 0; i < move.Attacks && move.Damage is not null; i++)
-            {
-                attacker.Attack(target, move);
-            }
-        }
-        while (move.IsQuick && !target.IsDown);
-    }
+    return Cave.Directions
+        .Where(direction => expedition.Cave.IsGround(expedition.Position + direction))
+        .MinBy(direction => distances[expedition.Position + direction]);
 }
 ```
 

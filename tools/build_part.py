@@ -1,5 +1,6 @@
 """Egy rész fejezeteit fűzi össze a PDF-hez. Használat: python3 tools/build_part.py <rész> <ki.md>
 A fejezetek a saját mappájukban maradnak, a képek útvonala elé kerül a mappa neve."""
+import posixpath
 import re
 import sys
 from pathlib import Path
@@ -40,6 +41,16 @@ def outside_code(text, change):
     return "".join(p if p.startswith("```") else change(p) for p in pieces)
 
 
+def repo_link(match):
+    """Ami a mintaprojekt egyik fájljára mutat, az a PDF-ben a kiadás címkéjére visz: mappára tree, fájlra blob."""
+    path = posixpath.normpath(match[2])
+    if not (ROOT / path).exists():
+        sys.exit(f"nincs ilyen fájl: {path}")
+    return f"[{match[1]}]({REPO}/{'tree' if (ROOT / path).is_dir() else 'blob'}/v{VERSION}/{path})"
+
+
+REPO = "https://github.com/JuhaszZoltan/GodotGames2027"
+VERSION = re.search(r"(?m)^## \[(\d+\.\d+\.\d+)\]", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))[1]
 chapters, rows = [], []
 for path in PARTS[part]:
     text = (ROOT / path).read_text(encoding="utf-8").strip()
@@ -52,7 +63,8 @@ for path in PARTS[part]:
     text = re.sub(r"(?m)^(!\[.*\]\(img/story-chart\S*\.svg\))$", r"\1{.chart}", text)
     # a táblázatok számpárjai (Position, Size) egy sorban maradnak
     text = re.sub(r"(?<=\| )(`-?\d+`, `-?\d+`)(?= \|)", r"[\1]{.pair}", text)
-    chapters.append(outside_code(text, lambda t: re.sub(r"\]\((?!https?:|#)([^)]+)\)", rf"]({folder}/\1)", t)))
+    text = outside_code(text, lambda t: re.sub(r"\]\((?!https?:|#)([^)]+)\)", rf"]({folder}/\1)", t))
+    chapters.append(outside_code(text, lambda t: re.sub(r"(?<!!)\[([^\[\]]*)\]\((?!https?:|#)([^)\s]+)\)", repo_link, t)))
     rows.append(f"| {number}. | [{title}](#ch-{number}) | `{folder}` |")
 
 readme = (ROOT / "README.md").read_text(encoding="utf-8")

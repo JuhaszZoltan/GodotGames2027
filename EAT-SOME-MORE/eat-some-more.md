@@ -50,7 +50,7 @@ Nézd meg az alsó sort! A `Grandma` megkeresi, ki van a közelében, és elhaj�
 ## 12.2. Új projekt és beállítások
 
 1. **Project Name:** `EatSomeMore`, **Renderer:** **Compatibility**.
-2. A mintaprojektből másold át az `images`, a `fonts` és a `sounds` mappát, meg a `kitchen_theme.tres` és a három `.json` fájlt.
+2. A [mintaprojektből](eat-some-more) másold át az `images`, a `fonts` és a `sounds` mappát, meg a [`kitchen_theme.tres`](eat-some-more/kitchen_theme.tres) és a három `.json` fájlt.
 3. **Project Settings > Display > Window**: a **Stretch > Mode** **canvas_items**. A **Stretch > Aspect** marad **keep**, mert a faluból sem többet, sem kevesebbet nem akarunk mutatni.
 4. **GUI > Theme**: a **Custom** mezőbe a `kitchen_theme.tres`.
 5. Új scene, a gyökere **2D Scene**, a neve `Game`. Mentsd el: `game.tscn`. Ez a főscene.
@@ -116,7 +116,7 @@ A `Path2D` a játékban láthatatlan. Rajzoljunk rá két vonalat, egy széleseb
 | **Capping > Joint Mode**, **Begin Cap Mode**, **End Cap Mode** | **Round** | **Round** |
 | **Ordering > Z Index** | `-1` | `-1` |
 
-A pontjaikat nem kattintgatjuk végig még egyszer. Script a `Village` node-ra (`Village.cs`):
+A pontjaikat nem kattintgatjuk végig még egyszer. Script a `Village` node-ra ([`Village.cs`](eat-some-more/Village.cs)):
 
 ```csharp
 using Godot;
@@ -141,7 +141,7 @@ A `game.tscn` scene-ben illeszd be a `Game` alá a `village.tscn` scene-t, és f
 
 ### Kik jönnek?
 
-A vendégek adatai a `guests.json` fájlban vannak. Az első:
+A vendégek adatai a [`guests.json`](eat-some-more/guests.json) fájlban vannak. Az első:
 
 ```json
 {
@@ -152,7 +152,7 @@ A vendégek adatai a `guests.json` fájlban vannak. Az első:
 }
 ```
 
-A `hunger` azt mondja meg, hány falattól lakik jól, a `speed` a sebessége, a `praise` pedig az, amennyi dicséretet itt hagy. A hozzá tartozó `GuestKind.cs`:
+A `hunger` azt mondja meg, hány falattól lakik jól, a `speed` a sebessége, a `praise` pedig az, amennyi dicséretet itt hagy. A hozzá tartozó [`GuestKind.cs`](eat-some-more/GuestKind.cs):
 
 ```csharp
 using System.Linq;
@@ -186,35 +186,13 @@ public record GuestKind(
 
 Az utolsó két paraméternek van alapértéke, ezért a kirándulónál nem kell leírni, hogy egy üveget eszik, és nem hagy ott semmit. Csak az szól róla, aki más.
 
-A beolvasó most is ugyanaz a `JsonFile.cs`, mint a zokniknál. Másold át, változtatás nélkül:
-
-```csharp
-using System.Text.Json;
-using System.Text.Json.Serialization;
-using Godot;
-
-/// <summary>A projekt adatfájljainak beolvasása. Elgépelt vagy ismétlődő névnél hibát dob.</summary>
-public static class JsonFile
-{
-    private static readonly JsonSerializerOptions StrictOptions = new(JsonSerializerOptions.Web)
-    {
-        UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
-        AllowDuplicateProperties = false
-    };
-
-    public static T Load<T>(string path)
-    {
-        string json = FileAccess.GetFileAsString(path);
-        return JsonSerializer.Deserialize<T>(json, StrictOptions);
-    }
-}
-```
+A beolvasó most is ugyanaz a [`JsonFile.cs`](eat-some-more/JsonFile.cs), mint a zokniknál. Másold át onnan, változtatás nélkül.
 
 ### Végig az úton
 
 1. Új scene, a gyökere `PathFollow2D`, a neve `Guest`. Mentsd el: `guest.tscn`. A **Rotates** és a **Loop** legyen kikapcsolva.
 2. Alá egy `Sprite2D`, a neve `Picture`, a **Texture** a `hiker.svg`.
-3. A scriptje (`Guest.cs`):
+3. A scriptje ([`Guest.cs`](eat-some-more/Guest.cs)):
 
 ```csharp
 using Godot;
@@ -254,7 +232,7 @@ A `PathFollow2D` helyét nem te állítod. Te azt mondod meg, *mennyit tett meg*
 
 ### A menetrend
 
-A `buses.json` első busza:
+A [`buses.json`](eat-some-more/buses.json) első busza:
 
 ```json
 {
@@ -265,7 +243,7 @@ A `buses.json` első busza:
 }
 ```
 
-Egy buszon csoportok ülnek, egy csoportban egyforma vendégek. `BusGroup.cs`:
+Egy buszon csoportok ülnek, egy csoportban egyforma vendégek. [`BusGroup.cs`](eat-some-more/BusGroup.cs):
 
 ```csharp
 /// <summary>Egyforma vendégek egy csoportja a buszon.</summary>
@@ -276,7 +254,7 @@ Egy buszon csoportok ülnek, egy csoportban egyforma vendégek. `BusGroup.cs`:
 public record BusGroup(string Guest, int Count, double Gap, double Start = 0);
 ```
 
-`Bus.cs`:
+[`Bus.cs`](eat-some-more/Bus.cs):
 
 ```csharp
 /// <summary>Egy busz: egyszerre ennyi vendég érkezik.</summary>
@@ -297,7 +275,7 @@ A két csoport tagjai egymás közé keveredve szállnak le. Hogyan lesz a csopo
 
 ![Két csoportból egy várósor](img/timetable.svg)
 
-A `village.tscn` scene-ben a `BusStop` node kap egy scriptet (`BusStop.cs`):
+A `village.tscn` scene-ben a `BusStop` node kap egy scriptet ([`BusStop.cs`](eat-some-more/BusStop.cs)):
 
 ```csharp
 using System.Collections.Generic;
@@ -339,24 +317,29 @@ public partial class BusStop : Sprite2D
         }
     }
 
-    /// <summary>Ki mikor száll le, időrendben.</summary>
-    private static IEnumerable<Arrival> GetArrivals(Bus bus)
-    {
-        return bus.Groups
-            .SelectMany(group => Enumerable.Range(0, group.Count)
-                .Select(i => new Arrival(group.Start + i * group.Gap, GuestKind.Get(group.Guest))))
-            .OrderBy(arrival => arrival.Time);
-    }
-
     private record Arrival(double Time, GuestKind Kind);
 }
 ```
 
-- **A `GetArrivals`** kiszámolja mindenkinek az idejét, még mielőtt az első vendég leszállna. A csoportonként elkészült listákat a `SelectMany` összefűzi, az `OrderBy` időrendbe rakja.
 - **A `_PhysicsProcess`** csak a sor elejét nézi. Ha annak eljött az ideje, leszáll. Ha nem, a többivel sem kell törődni, mert ők még később jönnek.
 - **Miért `while`, és miért nem `if`?** Mert ketten is érkezhetnek ugyanabban a pillanatban. A negyedik busznál a hetedik másodpercben ez meg is történik.
 - **Az `Arrival`** az osztály belsejében van, `private` szóval. Másnak nincs vele dolga.
 - **A `BusStop` csak létrehozza a vendéget**, és szól róla. Hogy hová kerüljön, azt nem ő dönti el.
+
+Már csak az a metódus hiányzik, amely az ábrán látható módon sorba állítja őket:
+
+```csharp
+/// <summary>Ki mikor száll le, időrendben.</summary>
+private static IEnumerable<Arrival> GetArrivals(Bus bus)
+{
+    return bus.Groups
+        .SelectMany(group => Enumerable.Range(0, group.Count)
+            .Select(i => new Arrival(group.Start + i * group.Gap, GuestKind.Get(group.Guest))))
+        .OrderBy(arrival => arrival.Time);
+}
+```
+
+Mindenkinek kiszámolja az idejét, még mielőtt az első vendég leszállna. A csoportonként elkészült listákat a `SelectMany` összefűzi, az `OrderBy` időrendbe rakja.
 
 Fordíts, és húzd a `guest.tscn` fájlt a **Guest Scene** mezőbe.
 
@@ -388,7 +371,7 @@ public partial class Village : Node2D
 }
 ```
 
-Végül script a `Game` node-ra (`Game.cs`):
+Végül script a `Game` node-ra ([`Game.cs`](eat-some-more/Game.cs)):
 
 ```csharp
 using Godot;
@@ -425,7 +408,7 @@ Futtasd! Öten szállnak le, végigsétálnak, és eltűnnek a spájzban. Nézd 
 
 ### Mit tud?
 
-A `grandmas.json` elején Rózsi néni áll:
+A [`grandmas.json`](eat-some-more/grandmas.json) elején Rózsi néni áll:
 
 ```json
 {
@@ -442,7 +425,7 @@ A `grandmas.json` elején Rózsi néni áll:
 }
 ```
 
-A szintek három sora ugyanazokból az adatokból áll. `GrandmaLevel.cs`:
+A szintek három sora ugyanazokból az adatokból áll. [`GrandmaLevel.cs`](eat-some-more/GrandmaLevel.cs):
 
 ```csharp
 /// <summary>Mit tud egy nagymama egy adott szinten.</summary>
@@ -456,7 +439,7 @@ public record GrandmaLevel(
     int Price, float Range, double Wait, int Portion = 0, float Splash = 0, float Slowdown = 0);
 ```
 
-`GrandmaKind.cs`:
+[`GrandmaKind.cs`](eat-some-more/GrandmaKind.cs):
 
 ```csharp
 /// <summary>Egy nagymama adatai.</summary>
@@ -480,7 +463,7 @@ public record GrandmaKind(
 
 ### Éhség
 
-A vendég eddig csak ment. Most már eszik is, és látszik, mennyire van tele. A `guest.tscn` scene-ben a `Guest` alá egy `Node2D`, a neve `HungerBar`, a **Visible** kikapcsolva. A scriptje (`HungerBar.cs`):
+A vendég eddig csak ment. Most már eszik is, és látszik, mennyire van tele. A `guest.tscn` scene-ben a `Guest` alá egy `Node2D`, a neve `HungerBar`, a **Visible** kikapcsolva. A scriptje ([`HungerBar.cs`](eat-some-more/HungerBar.cs)):
 
 ```csharp
 using Godot;
@@ -514,7 +497,7 @@ public partial class HungerBar : Node2D
 
 Fordíts, és állítsd be a két színt: **Back Color** `4a2a1f`, **Fill Color** `ffa833`.
 
-A `Guest.cs` alaposan megnőtt:
+A `Guest.cs` alaposan megnő. Az eleje a `_Ready` végéig ilyen lett, a `_PhysicsProcess` pedig marad a régi:
 
 ```csharp
 using System;
@@ -550,67 +533,67 @@ public partial class Guest : PathFollow2D
         _picture.Offset = Vector2.Up * height / 2;
         _hungerBar.Position = Vector2.Up * (height + 6);
     }
+```
 
-    public override void _PhysicsProcess(double delta)
-    {
-        Progress += Kind.Speed * (float)delta;
+- **A csoport** a `guests`. Aki benne van, az éhes, és etetni kell.
+- **A `Hunger`** nincs tárolva. Kiszámoljuk abból, amennyit eddig evett, így a kettő sosem mondhat ellent egymásnak.
 
-        if (ProgressRatio >= 1)
-        {
-            QueueFree();
-        }
-    }
+A nagymama azt kérdezi majd, ki van a közelében. Ez a metódus válaszol:
 
-    /// <summary>A közelben lévő éhes vendégek.</summary>
-    public static IEnumerable<Guest> FindNear(Node2D center, float distance)
-    {
-        return center.GetTree().GetNodesInGroup(GroupName)
-            .Cast<Guest>()
-            .Where(guest => guest.GlobalPosition.DistanceTo(center.GlobalPosition) <= distance);
-    }
-
-    public void Eat(int portion)
-    {
-        if (Hunger <= 0)
-        {
-            return;
-        }
-
-        _eaten += portion;
-        float fullness = Math.Min(1, (float)_eaten / Kind.Hunger);
-        _hungerBar.ShowFullness(fullness);
-        CreateTween().TweenProperty(_picture, "scale:x", 1 + 0.4 * fullness, 0.15);
-
-        if (Hunger <= 0)
-        {
-            Leave();
-        }
-    }
-
-    /// <summary>Jóllakott: kiszáll a sorból, és boldogan eltűnik.</summary>
-    private void Leave()
-    {
-        RemoveFromGroup(GroupName);
-        SetPhysicsProcess(false);
-        _hungerBar.Hide();
-
-        Tween tween = CreateTween();
-        tween.TweenProperty(this, "modulate:a", 0f, 0.5).SetDelay(0.9);
-        tween.Finished += QueueFree;
-    }
+```csharp
+/// <summary>A közelben lévő éhes vendégek.</summary>
+public static IEnumerable<Guest> FindNear(Node2D center, float distance)
+{
+    return center.GetTree().GetNodesInGroup(GroupName)
+        .Cast<Guest>()
+        .Where(guest => guest.GlobalPosition.DistanceTo(center.GlobalPosition) <= distance);
 }
 ```
 
-- **A csoport** a `guests`. Aki benne van, az éhes, és etetni kell. A `Leave` első dolga, hogy kivegye belőle. Nélküle a nagymama olyanra is pazarolná a pogácsát, aki már búcsúzik.
-- **A `FindNear`** `static`, mert nem egy vendég dolga, hanem az összesé. Ezt fogja használni a nagymama, később a leves is.
-- **A `Hunger`** nincs tárolva. Kiszámoljuk abból, amennyit eddig evett, így a kettő sosem mondhat ellent egymásnak.
+A `FindNear` `static`, mert nem egy vendég dolga, hanem az összesé. Ezt fogja használni a nagymama, később a leves is.
+
+Végül az evés, és ami utána jön:
+
+```csharp
+public void Eat(int portion)
+{
+    if (Hunger <= 0)
+    {
+        return;
+    }
+
+    _eaten += portion;
+    float fullness = Math.Min(1, (float)_eaten / Kind.Hunger);
+    _hungerBar.ShowFullness(fullness);
+    CreateTween().TweenProperty(_picture, "scale:x", 1 + 0.4 * fullness, 0.15);
+
+    if (Hunger <= 0)
+    {
+        Leave();
+    }
+}
+
+/// <summary>Jóllakott: kiszáll a sorból, és boldogan eltűnik.</summary>
+private void Leave()
+{
+    RemoveFromGroup(GroupName);
+    SetPhysicsProcess(false);
+    _hungerBar.Hide();
+
+    Tween tween = CreateTween();
+    tween.TweenProperty(this, "modulate:a", 0f, 0.5).SetDelay(0.9);
+    tween.Finished += QueueFree;
+}
+```
+
+- **A `Leave` első dolga**, hogy kivegye a vendéget a csoportból. Nélküle a nagymama olyanra is pazarolná a pogácsát, aki már búcsúzik.
 - **A `(float)_eaten / Kind.Hunger`** elején kell a `(float)`. Két egész szám hányadosa itt az utolsó falatig 0 lenne, és a csík végig üres maradna.
 - **Az evéstől hízik**, akár negyven százalékkal. A csíkot látni kell, ezt viszont érezni.
 
 ### A pogácsa
 
 1. Új scene, a gyökere `Sprite2D`, a neve `Dish`. Mentsd el: `dish.tscn`. A **Texture** a `scone.svg`, a **Z Index** `5`, hogy mindenki feje fölött repüljön.
-2. A scriptje (`Dish.cs`):
+2. A scriptje ([`Dish.cs`](eat-some-more/Dish.cs)), egyelőre repülés nélkül:
 
 ```csharp
 using System;
@@ -641,39 +624,41 @@ public partial class Dish : Sprite2D
         _goal = _guest.Mouth;
         GlobalPosition = _start;
     }
-
-    public override void _PhysicsProcess(double delta)
-    {
-        if (IsInstanceValid(_guest))
-        {
-            _goal = _guest.Mouth;
-        }
-
-        _time = Math.Min(_time + delta, FlightTime);
-        float progress = (float)(_time / FlightTime);
-        float height = ArcHeight * MathF.Sin(MathF.PI * progress);
-        GlobalPosition = _start.Lerp(_goal, progress) + Vector2.Up * height;
-
-        if (progress >= 1)
-        {
-            Serve();
-            QueueFree();
-        }
-    }
-
-    private void Serve()
-    {
-        if (IsInstanceValid(_guest))
-        {
-            _guest.Eat(_level.Portion);
-        }
-    }
 }
 ```
 
 ![Így lesz az egyenesből ív](img/dish.svg)
 
 A `Lerp` két pont között egyenesen és egyenletesen halad. Ehhez adjuk hozzá a magasságot: a szinusz 0-ról indul, félúton 1, a végén megint 0. A kettő együtt egy dobás. Fizikai motor nem kell hozzá.
+
+```csharp
+public override void _PhysicsProcess(double delta)
+{
+    if (IsInstanceValid(_guest))
+    {
+        _goal = _guest.Mouth;
+    }
+
+    _time = Math.Min(_time + delta, FlightTime);
+    float progress = (float)(_time / FlightTime);
+    float height = ArcHeight * MathF.Sin(MathF.PI * progress);
+    GlobalPosition = _start.Lerp(_goal, progress) + Vector2.Up * height;
+
+    if (progress >= 1)
+    {
+        Serve();
+        QueueFree();
+    }
+}
+
+private void Serve()
+{
+    if (IsInstanceValid(_guest))
+    {
+        _guest.Eat(_level.Portion);
+    }
+}
+```
 
 **A célpont közben mozog**, ezért a `_goal` minden lépésben frissül. A pogácsa így mindig odatalál. Egy tapasztalt nagymama nem szokott mellédobni.
 
@@ -683,7 +668,7 @@ A `Lerp` két pont között egyenesen és egyenletesen halad. Ehhez adjuk hozzá
 
 1. Új scene, a gyökere **2D Scene**, a neve `Grandma`. Mentsd el: `grandma.tscn`.
 2. Alá egy `Sprite2D`, a neve `Picture`, a **Texture** a `rozsi.svg`, az **Offset > Offset** `0` és `-18`.
-3. A scriptje (`Grandma.cs`):
+3. A scriptje ([`Grandma.cs`](eat-some-more/Grandma.cs)):
 
 ```csharp
 using System.Linq;
@@ -719,25 +704,29 @@ public partial class Grandma : Node2D
             Throw(guests.MaxBy(guest => guest.Progress));
         }
     }
-
-    private void Throw(Guest guest)
-    {
-        Dish dish = _dishScene.Instantiate<Dish>();
-        dish.SetUp(Kind.Dish, Level, guest);
-        AddChild(dish);
-    }
-
-    private void Hop()
-    {
-        Tween tween = CreateTween();
-        tween.TweenProperty(_picture, "scale", new Vector2(1.12f, 0.88f), 0.06);
-        tween.TweenProperty(_picture, "scale", new Vector2(0.94f, 1.08f), 0.08);
-        tween.TweenProperty(_picture, "scale", Vector2.One, 0.1);
-    }
 }
 ```
 
-4. Fordíts, és húzd a `dish.tscn` fájlt a **Dish Scene** mezőbe.
+4. Két rövid metódusa van még. Az egyik elhajítja az ételt, a másiktól ugrik egyet közben:
+
+```csharp
+private void Throw(Guest guest)
+{
+    Dish dish = _dishScene.Instantiate<Dish>();
+    dish.SetUp(Kind.Dish, Level, guest);
+    AddChild(dish);
+}
+
+private void Hop()
+{
+    Tween tween = CreateTween();
+    tween.TweenProperty(_picture, "scale", new Vector2(1.12f, 0.88f), 0.06);
+    tween.TweenProperty(_picture, "scale", new Vector2(0.94f, 1.08f), 0.08);
+    tween.TweenProperty(_picture, "scale", Vector2.One, 0.1);
+}
+```
+
+5. Fordíts, és húzd a `dish.tscn` fájlt a **Dish Scene** mezőbe.
 
 A `_wait` akkor is csökken, ha nincs kit etetni. A nagymama ilyenkor már kézben tartja a következő pogácsát, és az első vendég, aki belép a körbe, azonnal kapja.
 
@@ -849,7 +838,7 @@ Az adatok a képernyő alján lesznek, egy hímzett terítőn. Új scene, a gyö
 | `BusButton` | `Button` | `990`, `28` | `146`, `60` | **Text** `Jöhet a busz!`, **Font Size** `19` |
 | `BusLabel` | `Label` | `990`, `94` | `96`, `34` | **Text** `1. busz / 12`, **Font Size** `17`, **Vertical Alignment** **Center** |
 
-A `JarRow`, a `PraiseLabel`, az `InfoLabel`, a `BusButton` és a `BusLabel` kapjon egyedi nevet. A script (`Kitchen.cs`):
+A `JarRow`, a `PraiseLabel`, az `InfoLabel`, a `BusButton` és a `BusLabel` kapjon egyedi nevet. A script ([`Kitchen.cs`](eat-some-more/Kitchen.cs)):
 
 ```csharp
 using Godot;
@@ -877,29 +866,33 @@ public partial class Kitchen : Control
 
         _busButton.Pressed += () => EmitSignal(SignalName.BusPressed);
     }
+}
+```
 
-    public void ShowJars(int jars)
-    {
-        _jarRow.Size = new Vector2(jars * JarWidth, _jarRow.Size.Y);
-    }
+A többi metódusa egy-egy adatot ír ki:
 
-    public void ShowPraise(int praise)
-    {
-        _praiseLabel.Text = praise.ToString();
-    }
+```csharp
+public void ShowJars(int jars)
+{
+    _jarRow.Size = new Vector2(jars * JarWidth, _jarRow.Size.Y);
+}
 
-    /// <summary>Megmutatja, hányadik busz jön, és mit beszélnek róla.</summary>
-    public void ShowNextBus(int index)
-    {
-        _busLabel.Text = $"{index + 1}. busz / {Bus.All.Length}";
-        _busButton.Disabled = false;
-        _infoLabel.Text = Bus.All[index].News;
-    }
+public void ShowPraise(int praise)
+{
+    _praiseLabel.Text = praise.ToString();
+}
 
-    public void ShowBusArrived()
-    {
-        _busButton.Disabled = true;
-    }
+/// <summary>Megmutatja, hányadik busz jön, és mit beszélnek róla.</summary>
+public void ShowNextBus(int index)
+{
+    _busLabel.Text = $"{index + 1}. busz / {Bus.All.Length}";
+    _busButton.Disabled = false;
+    _infoLabel.Text = Bus.All[index].News;
+}
+
+public void ShowBusArrived()
+{
+    _busButton.Disabled = true;
 }
 ```
 
@@ -924,7 +917,7 @@ Aki éhesen ér a spájzba, lekvárt bont.
 Etesd meg őket, mielőtt odaérnek!
 ```
 
-A `Heart` három gyereke kapjon egyedi nevet. A script (`MessagePanel.cs`):
+A `Heart` három gyereke kapjon egyedi nevet. A script ([`MessagePanel.cs`](eat-some-more/MessagePanel.cs)):
 
 ```csharp
 using Godot;
@@ -999,7 +992,7 @@ public override void _Ready()
 }
 ```
 
-A busz már nem indul magától. A többi metódus:
+Minden vendég két dolgot jelezhet: jóllakott, vagy elérte a spájzt. Az elsőért dicséret jár, a második lekvárba kerül:
 
 ```csharp
 private void AddPraise(int amount)
@@ -1028,7 +1021,13 @@ private void OnGuestReachedPantry(GuestKind kind)
     _kitchen.ShowJars(_jars);
     CountGuestOut();
 }
+```
 
+A `guest.Satisfied += () => …` lambdája megjegyzi, melyik vendégről van szó. A jelzésnek így nem kell elmondania.
+
+Mindkettő végén eggyel kevesebb vendég van:
+
+```csharp
 /// <summary>Egy vendéggel kevesebb. Ha ő volt az utolsó, jöhet a következő busz.</summary>
 private void CountGuestOut()
 {
@@ -1053,7 +1052,13 @@ private void CountGuestOut()
         }
     }
 }
+```
 
+**Mikor van vége egy busznak?** Ha senki sincs az úton, *és* a megálló is üres. Az első feltétel egyedül kevés: ha a nagymamák gyorsak, az út kiürülhet, miközben a buszon még ülnek.
+
+A busz már nem indul magától, és a játéknak is vége lehet:
+
+```csharp
 private void End(string title, string text)
 {
     _isOver = true;
@@ -1080,9 +1085,7 @@ private void OnMessagePanelButtonPressed()
 }
 ```
 
-- **Mikor van vége egy busznak?** Ha senki sincs az úton, *és* a megálló is üres. Az első feltétel egyedül kevés: ha a nagymamák gyorsak, az út kiürülhet, miközben a buszon még ülnek.
-- **A `guest.Satisfied += () => …`** lambdája megjegyzi, melyik vendégről van szó. A jelzésnek így nem kell elmondania.
-- **A `ProcessModeEnum.Disabled`** a falun az összes gyerekére érvényes. A vendégek egy lépés közben megdermednek, a pogácsa megáll a levegőben. A szív gombja a `Ui` alatt van, az működik tovább.
+A `ProcessModeEnum.Disabled` a falun az összes gyerekére érvényes. A vendégek egy lépés közben megdermednek, a pogácsa megáll a levegőben. A szív gombja a `Ui` alatt van, az működik tovább.
 
 Futtasd, és indíts pár buszt. A lekvár fogy, a dicséret gyűlik, költeni viszont még nem lehet.
 
@@ -1092,7 +1095,7 @@ A `grandmas.json` négy nagymamát ismer. A képük és az ételük cserélődik
 
 ### Ilonka néni levese
 
-A levesből annak is jut, aki a célpont mellett áll. Kell hozzá egy csobbanás. Új scene, a gyökere `Sprite2D`, a neve `Splash`. Mentsd el: `splash.tscn`. A **Texture** a `splash.svg`, a **Z Index** `4`. A scriptje (`Splash.cs`):
+A levesből annak is jut, aki a célpont mellett áll. Kell hozzá egy csobbanás. Új scene, a gyökere `Sprite2D`, a neve `Splash`. Mentsd el: `splash.tscn`. A **Texture** a `splash.svg`, a **Z Index** `4`. A scriptje ([`Splash.cs`](eat-some-more/Splash.cs)):
 
 ```csharp
 using Godot;
@@ -1167,7 +1170,7 @@ Margit néni nem főz. Ő kérdez. Ehhez beszélni kell tudni:
 
 1. Új scene, a gyökere `PanelContainer`, a neve `Bubble`. Mentsd el: `bubble.tscn`. A **Z Index** `10`, a **Position** `0` és `-84`.
 2. Alá egy `Label`, a neve marad `Label`, a **Font Size** `16`.
-3. A scriptje (`Bubble.cs`):
+3. A scriptje ([`Bubble.cs`](eat-some-more/Bubble.cs)):
 
 ```csharp
 using Godot;
@@ -1355,7 +1358,7 @@ Ezekre állhatsz, a fehér négyzetek jelölik:
 
 ### A kör
 
-Új scene, a gyökere **2D Scene**, a neve `RangeCircle`. Mentsd el: `range_circle.tscn`. A scriptje (`RangeCircle.cs`):
+Új scene, a gyökere **2D Scene**, a neve `RangeCircle`. Mentsd el: `range_circle.tscn`. A scriptje ([`RangeCircle.cs`](eat-some-more/RangeCircle.cs)):
 
 ```csharp
 using Godot;
@@ -1386,7 +1389,7 @@ public partial class RangeCircle : Node2D
 
 1. Új scene, a gyökere **2D Scene**, a neve `GrandmaGhost`. Mentsd el: `grandma_ghost.tscn`. A **Z Index** `6`.
 2. Alá a `range_circle.tscn`, majd egy `Sprite2D`, a neve `Picture`, a **Texture** a `rozsi.svg`, az **Offset > Offset** `0` és `-18`.
-3. A scriptje (`GrandmaGhost.cs`):
+3. A scriptje ([`GrandmaGhost.cs`](eat-some-more/GrandmaGhost.cs)):
 
 ```csharp
 using System;
@@ -1411,33 +1414,41 @@ public partial class GrandmaGhost : Node2D
         _picture = GetNode<Sprite2D>("Picture");
         PutAway();
     }
-
-    public override void _Process(double delta)
-    {
-        Vector2I cell = Village.GetCell(GetGlobalMousePosition());
-        Position = Village.GetCenter(cell);
-        Modulate = IsFree(cell) ? _freeColor : _takenColor;
-    }
-
-    public void PickUp(GrandmaKind kind)
-    {
-        Kind = kind;
-        _picture.Texture = GD.Load<Texture2D>($"res://images/{kind.Id}.svg");
-        GetNode<RangeCircle>("RangeCircle").ShowRange(kind.Levels[0].Range);
-        SetProcess(true);
-        Show();
-    }
-
-    public void PutAway()
-    {
-        Kind = null;
-        SetProcess(false);
-        Hide();
-    }
 }
 ```
 
-4. Fordíts, és állítsd be a két színt: **Free Color** `ffffffd9`, **Taken Color** `ff4d40b3`.
+4. Amíg van kinek helyet keresni, az egeret követi, és mindig egy mező közepére áll:
+
+```csharp
+public override void _Process(double delta)
+{
+    Vector2I cell = Village.GetCell(GetGlobalMousePosition());
+    Position = Village.GetCenter(cell);
+    Modulate = IsFree(cell) ? _freeColor : _takenColor;
+}
+```
+
+5. Felvenni és eltenni is lehet:
+
+```csharp
+public void PickUp(GrandmaKind kind)
+{
+    Kind = kind;
+    _picture.Texture = GD.Load<Texture2D>($"res://images/{kind.Id}.svg");
+    GetNode<RangeCircle>("RangeCircle").ShowRange(kind.Levels[0].Range);
+    SetProcess(true);
+    Show();
+}
+
+public void PutAway()
+{
+    Kind = null;
+    SetProcess(false);
+    Hide();
+}
+```
+
+6. Fordíts, és állítsd be a két színt: **Free Color** `ffffffd9`, **Taken Color** `ff4d40b3`.
 
 A `Village` csak azt tudja, hogy van-e ott út vagy fa. Azt, hogy áll-e ott valaki, a `Game` tudja. A `GrandmaGhost` egyiküket sem ismeri: kap egy **`Func`**-ot, amely egy mezőre igent vagy nemet mond, és nem firtatja, honnan tudja.
 
@@ -1462,7 +1473,7 @@ Futtasd, tedd félre a szívet a gombjával, és járd be az egérrel a falut. R
 | `PriceLabel` | `Label` | `66`, `38` | `42`, `28` | **Font Size** `22`, vízszintesen középen |
 | `NameLabel` | `Label` | `0`, `79` | `112`, `20` | **Font Size** `15`, vízszintesen középen |
 
-2. A scriptje (`GrandmaCard.cs`):
+2. A scriptje ([`GrandmaCard.cs`](eat-some-more/GrandmaCard.cs)):
 
 ```csharp
 using Godot;
@@ -1512,7 +1523,7 @@ private string _news;
 private string _about;
 ```
 
-A metódusok:
+Minden nagymama kap egy kártyát:
 
 ```csharp
 public void AddCards(GrandmaKind[] kinds)
@@ -1531,7 +1542,15 @@ public void AddCards(GrandmaKind[] kinds)
         ShowPrice(kind, kind.Levels[0].Price);
     }
 }
+```
 
+**Mire kell az `int index = i;`?** A lambda nem az értéket jegyzi meg, hanem magát a változót. Az `i` egyetlen változó, amely a ciklus végére 4 lesz, és akkor mind a négy kártya az ötödik nagymamát kérné. Az `index` minden körben új, abból négy van.
+
+**Miért számot küld a jelzés, és nem a `GrandmaKind`-ot?** Mert egy Godot-jelzés paramétere csak olyan lehet, amit a motor is ismer: szám, szöveg, vektor, node. A `GrandmaKind` a mi rekordunk, és arról a motor nem tud.
+
+A kártyáknak tudniuk kell az árat, és azt is, mennyi dicséretünk van:
+
+```csharp
 public void ShowPrice(GrandmaKind kind, int price)
 {
     _cards[kind].ShowPrice(price);
@@ -1546,7 +1565,11 @@ public void ShowPraise(int praise)
         card.ShowPraise(praise);
     }
 }
+```
 
+A jobb oldali szöveg helyén eddig a buszról szóló hír volt. Mostantól annak a kártyának a leírása is odakerül, amelyik fölött az egér áll:
+
+```csharp
 /// <summary>Megmutatja, hányadik busz jön, és mit beszélnek róla.</summary>
 public void ShowNextBus(int index)
 {
@@ -1571,10 +1594,6 @@ private void ShowInfo()
 
 Fordíts, és húzd a `grandma_card.tscn` fájlt a **Card Scene** mezőbe.
 
-**Mire kell az `int index = i;`?** A lambda nem az értéket jegyzi meg, hanem magát a változót. Az `i` egyetlen változó, amely a ciklus végére 4 lesz, és akkor mind a négy kártya az ötödik nagymamát kérné. Az `index` minden körben új, abból négy van.
-
-**Miért számot küld a jelzés, és nem a `GrandmaKind`-ot?** Mert egy Godot-jelzés paramétere csak olyan lehet, amit a motor is ismer: szám, szöveg, vektor, node. A `GrandmaKind` a mi rekordunk, és arról a motor nem tud.
-
 ### Vásárlás
 
 A `GrandmaGhost` már a helyén van. A `Game.cs` elejére `using System.Collections.Generic;` és `using System.Linq;`, az új mezők:
@@ -1592,35 +1611,26 @@ private readonly Dictionary<Vector2I, Grandma> _grandmas = [];
 private GrandmaGhost _ghost;
 ```
 
-A `_Ready` most:
+A `_Ready` négy új sort kap. A többi `GetNode` mellé:
 
 ```csharp
-public override void _Ready()
-{
-    GuestKind.Load();
-    GrandmaKind.Load();
-    Bus.Load();
-
-    _village = GetNode<Village>("Village");
-    _busStop = GetNode<BusStop>("Village/Decorations/BusStop");
-    _ghost = GetNode<GrandmaGhost>("GrandmaGhost");
-    _kitchen = GetNode<Kitchen>("%Kitchen");
-    _messagePanel = GetNode<MessagePanel>("%MessagePanel");
-
-    _busStop.GuestArrived += OnBusStopGuestArrived;
-    _ghost.IsFree = IsFree;
-    _kitchen.CardPressed += OnKitchenCardPressed;
-    _kitchen.BusPressed += OnKitchenBusPressed;
-    _messagePanel.ButtonPressed += OnMessagePanelButtonPressed;
-
-    _kitchen.AddCards(GrandmaKind.All);
-    _kitchen.ShowJars(_jars);
-    _kitchen.ShowPraise(_praise);
-    _kitchen.ShowNextBus(_busIndex);
-}
+_ghost = GetNode<GrandmaGhost>("GrandmaGhost");
 ```
 
-A `Build(GrandmaKind.All[0], …)` sor eltűnt. Mostantól te építesz.
+a feliratkozások közé:
+
+```csharp
+_ghost.IsFree = IsFree;
+_kitchen.CardPressed += OnKitchenCardPressed;
+```
+
+és a `_kitchen.ShowJars(_jars);` elé:
+
+```csharp
+_kitchen.AddCards(GrandmaKind.All);
+```
+
+A `Build(GrandmaKind.All[0], …)` sort viszont töröld. Mostantól te építesz.
 
 ```csharp
 public override void _UnhandledInput(InputEvent @event)
@@ -1642,7 +1652,13 @@ public override void _UnhandledInput(InputEvent @event)
         _ghost.PutAway();
     }
 }
+```
 
+Az `_UnhandledInput` azt a kattintást kapja meg, amely senki másnak nem kellett. A kártyák és a gombok kattintásait meg sem látja. A bal és a jobb gomb kell neki, a görgő nem: a Godot szerint az is egérgomb.
+
+Szabad-e a mező, és mennyibe kerül, aki odaáll? A `Build` mostantól fizet is:
+
+```csharp
 private bool IsFree(Vector2I cell)
 {
     return _village.IsFree(cell) && !_grandmas.ContainsKey(cell);
@@ -1665,25 +1681,26 @@ private int GetPrice(GrandmaKind kind)
     int count = _grandmas.Values.Count(grandma => grandma.Kind == kind);
     return kind.Levels[0].Price + count * Jealousy;
 }
+```
 
-private void End(string title, string text)
-{
-    _isOver = true;
-    _ghost.PutAway();
-    _village.ProcessMode = ProcessModeEnum.Disabled;
-    _messagePanel.ShowMessage(title, text, "Újra!");
-}
+- **A `Dictionary` kulcsa a mező.** Egy mezőn egy nagymama állhat, és egy kulcsból egy lehet. A szabályt a szótár tartja be.
+- **A féltékenység.** Minden újabb Rózsi néni tizenöt dicsérettel drágább, mert ha már van egy, a másiknak külön el kell mondani, hogy az övé a jobb. Enélkül a legjobb terv az lenne, hogy a legjobb nagymamából veszel húszat, és az elég unalmas falu.
+- **Miért előbb a `ShowPrice`, és csak utána az `AddPraise`?** Mert az `AddPraise` tiltja le azokat a kártyákat, amelyekre már nem telik, és ahhoz az új árat kell tudnia.
 
+A kártya gombja:
+
+```csharp
 private void OnKitchenCardPressed(int index)
 {
     _ghost.PickUp(GrandmaKind.All[index]);
 }
 ```
 
-- **Az `_UnhandledInput`** azt a kattintást kapja meg, amely senki másnak nem kellett. A kártyák és a gombok kattintásait meg sem látja. A bal és a jobb gomb kell neki, a görgő nem: a Godot szerint az is egérgomb.
-- **A `Dictionary` kulcsa a mező.** Egy mezőn egy nagymama állhat, és egy kulcsból egy lehet. A szabályt a szótár tartja be.
-- **A féltékenység.** Minden újabb Rózsi néni tizenöt dicsérettel drágább, mert ha már van egy, a másiknak külön el kell mondani, hogy az övé a jobb. Enélkül a legjobb terv az lenne, hogy a legjobb nagymamából veszel húszat, és az elég unalmas falu.
-- **Miért előbb a `ShowPrice`, és csak utána az `AddPraise`?** Mert az `AddPraise` tiltja le azokat a kártyákat, amelyekre már nem telik, és ahhoz az új árat kell tudnia.
+És ha vége a játéknak, senki se keressen tovább helyet. Az `End` metódusban az `_isOver = true;` alá:
+
+```csharp
+_ghost.PutAway();
+```
 
 ![Itt elfér, ott nem](img/ghost.png)
 
@@ -1695,7 +1712,7 @@ Futtasd! Ez már játék.
 
 ![Négy vendég, három szabály](img/rules.svg)
 
-Aki elöl jár, az van a legnagyobb veszélyben, vagyis pontosabban a lekvár. Bözsi mama ötvenöt falatos lángosát viszont kár egy unokára pazarolni, akinek tizenöt is elég. Döntse el a játékos. `TargetRule.cs`:
+Aki elöl jár, az van a legnagyobb veszélyben, vagyis pontosabban a lekvár. Bözsi mama ötvenöt falatos lángosát viszont kár egy unokára pazarolni, akinek tizenöt is elég. Döntse el a játékos. [`TargetRule.cs`](eat-some-more/TargetRule.cs):
 
 ```csharp
 /// <summary>Kit etessen a nagymama, ha többen is a közelében vannak.</summary>
@@ -1788,42 +1805,29 @@ private Grandma _grandma;
 private int _praise;
 ```
 
-A metódusok:
+A `_Ready` elejére, a többi `GetNode` mellé:
 
 ```csharp
-public override void _Ready()
-{
-    _jarRow = GetNode<Control>("%JarRow");
-    _praiseLabel = GetNode<Label>("%PraiseLabel");
-    _busLabel = GetNode<Label>("%BusLabel");
-    _infoLabel = GetNode<Label>("%InfoLabel");
-    _grandmaButtons = GetNode<Control>("%GrandmaButtons");
-    _levelUpButton = GetNode<Button>("%LevelUpButton");
-    _ruleButton = GetNode<Button>("%RuleButton");
-    _goHomeButton = GetNode<Button>("%GoHomeButton");
-    _busButton = GetNode<Button>("%BusButton");
-    _speedButton = GetNode<Button>("%SpeedButton");
+_grandmaButtons = GetNode<Control>("%GrandmaButtons");
+_levelUpButton = GetNode<Button>("%LevelUpButton");
+_ruleButton = GetNode<Button>("%RuleButton");
+_goHomeButton = GetNode<Button>("%GoHomeButton");
+_speedButton = GetNode<Button>("%SpeedButton");
+```
 
-    _levelUpButton.Pressed += () => EmitSignal(SignalName.LevelUpPressed);
-    _ruleButton.Pressed += () => EmitSignal(SignalName.RulePressed);
-    _goHomeButton.Pressed += () => EmitSignal(SignalName.GoHomePressed);
-    _busButton.Pressed += () => EmitSignal(SignalName.BusPressed);
-    _speedButton.Pressed += ChangeSpeed;
-    Engine.TimeScale = 1;
-}
+a végére pedig:
 
-public void ShowPraise(int praise)
-{
-    _praise = praise;
-    _praiseLabel.Text = praise.ToString();
-    ShowInfo();
+```csharp
+_levelUpButton.Pressed += () => EmitSignal(SignalName.LevelUpPressed);
+_ruleButton.Pressed += () => EmitSignal(SignalName.RulePressed);
+_goHomeButton.Pressed += () => EmitSignal(SignalName.GoHomePressed);
+_speedButton.Pressed += ChangeSpeed;
+Engine.TimeScale = 1;
+```
 
-    foreach (GrandmaCard card in _cards.Values)
-    {
-        card.ShowPraise(praise);
-    }
-}
+A jobb oldali szöveg helye közös. Ha senkit sem jelöltél ki, a buszról szóló hír van ott, különben a nagymama adatai. Amíg az egér egy kártyán áll, annak a leírása mindkettőt megelőzi:
 
+```csharp
 /// <summary>A kijelölt nagymama adatai és gombjai. Null: senki sincs kijelölve.</summary>
 public void ShowGrandma(Grandma grandma)
 {
@@ -1854,15 +1858,25 @@ private void ShowInfo()
     _ruleButton.Visible = _grandma.Level.Portion > 0;
     _goHomeButton.Text = $"Hazaküldöm (+{_grandma.Refund})";
 }
+```
 
+A `ShowInfo` minden változás után újrarajzolja az egészet, és nem kell számontartani, mi volt ott előtte. A `ShowPraise` is meghívja, mert egyetlen köszönettől is kattinthatóvá válhat a **Megdicsérem**. Az eleje ezért ilyen lett:
+
+```csharp
+_praise = praise;
+_praiseLabel.Text = praise.ToString();
+ShowInfo();
+```
+
+Végül a gyorsítás:
+
+```csharp
 private void ChangeSpeed()
 {
     Engine.TimeScale = Engine.TimeScale % 3 + 1;
     _speedButton.Text = $"{Engine.TimeScale}×";
 }
 ```
-
-A jobb oldali szöveg helye közös. Ha senkit sem jelöltél ki, a buszról szóló hír van ott, különben a nagymama adatai. Amíg az egér egy kártyán áll, annak a leírása mindkettőt megelőzi. A `ShowInfo` minden változás után újrarajzolja az egészet, és nem kell számontartani, mi volt ott előtte. A `ShowPraise` is meghívja, mert egyetlen köszönettől is kattinthatóvá válhat a **Megdicsérem**.
 
 **Az `Engine.TimeScale`** minden `delta` értékét megszorozza, és a `Tween` is hozzá igazodik. Egyetlen szám, és háromszor olyan gyorsan jönnek, esznek és köszönnek. A `% 3 + 1` körbejár: 1, 2, 3, megint 1.
 
@@ -1904,33 +1918,25 @@ _kitchen.RulePressed += OnKitchenRulePressed;
 _kitchen.GoHomePressed += OnKitchenGoHomePressed;
 ```
 
-És a metódusok:
+A bal gombnak ezentúl két jelentése van. Ha épp helyet keresel, épít, ha nem, kijelöl. Az `_UnhandledInput` vége:
 
 ```csharp
-public override void _UnhandledInput(InputEvent @event)
+if (click.ButtonIndex == MouseButton.Right)
 {
-    if (@event is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left or MouseButton.Right } click)
-    {
-        return;
-    }
-
-    Vector2I cell = Village.GetCell(GetGlobalMousePosition());
-
-    if (click.ButtonIndex == MouseButton.Right)
-    {
-        _ghost.PutAway();
-    }
-    else if (_ghost.Kind is null)
-    {
-        Select(cell);
-    }
-    else if (IsFree(cell))
-    {
-        Build(_ghost.Kind, cell);
-        _ghost.PutAway();
-    }
+    _ghost.PutAway();
 }
+else if (_ghost.Kind is null)
+{
+    Select(cell);
+}
+else if (IsFree(cell))
+{
+    Build(_ghost.Kind, cell);
+    _ghost.PutAway();
+}
+```
 
+```csharp
 private void Select(Vector2I cell)
 {
     _selectedCell = cell;
@@ -1946,21 +1952,17 @@ private void Select(Vector2I cell)
         _circle.ShowRange(Selected.Level.Range);
     }
 }
+```
 
-private void End(string title, string text)
-{
-    _isOver = true;
-    _ghost.PutAway();
-    _village.ProcessMode = ProcessModeEnum.Disabled;
-    _messagePanel.ShowMessage(title, text, "Újra!");
-}
+Kijelölve nem a nagymama van, hanem *egy mező*. Ha üres helyre kattintasz, a `GetValueOrDefault` `null` értéket ad, a kör és a gombok pedig eltűnnek. Ugyanez történik, ha hazaküldöd azt, aki ott állt. Egy szabály három helyzetre. Az `OnKitchenCardPressed` elején is erre van szükség, hogy új nagymama választásakor ne maradjon kijelölve a régi:
 
-private void OnKitchenCardPressed(int index)
-{
-    Select(Village.Nowhere);
-    _ghost.PickUp(GrandmaKind.All[index]);
-}
+```csharp
+Select(Village.Nowhere);
+```
 
+A három gomb:
+
+```csharp
 private void OnKitchenLevelUpPressed()
 {
     Selected.LevelUp();
@@ -1985,8 +1987,6 @@ private void OnKitchenGoHomePressed()
 }
 ```
 
-Kijelölve nem a nagymama van, hanem *egy mező*. Ha üres helyre kattintasz, a `GetValueOrDefault` `null` értéket ad, a kör és a gombok pedig eltűnnek. Ugyanez történik, ha hazaküldöd azt, aki ott állt. Egy szabály három helyzetre.
-
 ![Rózsi néni kijelölve](img/table.png)
 
 A **Hazaküldöm** a rá költött dicséret háromnegyedét adja vissza. Ha mindet visszaadná, buszonként átrendeznéd az egész falut, és egyetlen döntésnek sem lenne súlya. Ha semmit, egy félrekattintás miatt kezdhetnéd elölről.
@@ -1999,55 +1999,17 @@ Mennyibe kerüljön egy Bözsi mama? Hány birkózó üljön a tizenegyedik busz
 public const int StartPraise = 150;
 ```
 
-Új scene, a gyökere egy sima `Node`, a neve `Balance`. Mentsd el: `balance.tscn`. A scriptje (`Balance.cs`):
+Új scene, a gyökere egy sima `Node`, a neve `Balance`. Mentsd el: `balance.tscn`. A scriptje, a [`Balance.cs`](eat-some-more/Balance.cs), nem a játék része, úgyhogy másold át a mintaprojektből, és tedd a node-ra. Két dolgot számol ki. Mennyi falatot ad egy nagymama másodpercenként és száz dicséretért:
 
 ```csharp
-using System.Linq;
-using Godot;
+paid += level.Price;
+double speed = level.Portion / level.Wait;
+```
 
-/// <summary>Az egyensúly papíron: mennyit érnek a nagymamák, és mennyit esznek a vendégek.</summary>
-public partial class Balance : Node
-{
-    public override void _Ready()
-    {
-        GuestKind.Load();
-        GrandmaKind.Load();
-        Bus.Load();
+És mennyit enne meg egy teljes busz:
 
-        PrintGrandmas();
-        PrintBuses();
-        GetTree().Quit();
-    }
-
-    private static void PrintGrandmas()
-    {
-        foreach (GrandmaKind kind in GrandmaKind.All)
-        {
-            int paid = 0;
-
-            foreach (GrandmaLevel level in kind.Levels)
-            {
-                paid += level.Price;
-                double speed = level.Portion / level.Wait;
-                GD.Print($"{kind.Name}: összesen {paid} dicséret, {speed:F1} falat másodpercenként, "
-                    + $"100 dicséretért {100 * speed / paid:F1}");
-            }
-        }
-    }
-
-    private static void PrintBuses()
-    {
-        int earned = Game.StartPraise;
-
-        for (int i = 0; i < Bus.All.Length; i++)
-        {
-            BusGroup[] groups = Bus.All[i].Groups;
-            int hunger = groups.Sum(group => group.Count * GuestKind.Get(group.Guest).Hunger);
-            GD.Print($"{i + 1}. busz: {hunger} falat, eddig összegyűlt {earned} dicséret");
-            earned += groups.Sum(group => group.Count * GuestKind.Get(group.Guest).Praise);
-        }
-    }
-}
+```csharp
+int hunger = groups.Sum(group => group.Count * GuestKind.Get(group.Guest).Hunger);
 ```
 
 Futtasd **F6**-tal:

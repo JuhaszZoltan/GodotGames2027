@@ -47,7 +47,7 @@ A szabályok:
 ## 2.2. Új projekt és beállítások
 
 1. Hozz létre egy új projektet: **Project Name:** `Pong`, **Renderer:** **Compatibility**.
-2. A mintaprojektből másold át a `fonts` és a `sounds` mappát a saját projekted mappájába.
+2. A [mintaprojektből](pong) másold át a `fonts` és a `sounds` mappát a saját projekted mappájába.
 3. Nyisd meg a **Project > Project Settings…** ablakot. A **General** fülön írd a keresőbe, hogy `clear color`. A **Rendering > Environment** oldalon a **Default Clear Color** legyen `0f1219`. Ez a játék háttérszíne.
 4. A keresőbe most ezt írd: `stretch`. A **Display > Window** oldalon az **Aspect** legyen **keep**.
 
@@ -92,7 +92,7 @@ A `ColorRect` helyét a bal felső sarkával adod meg, ezért kell a méret fel�
 
 > **Tipikus hiba:** a `CollisionShape2D` és a `ColorRect` mérete két külön adat. Az egyik az, aminek a labda nekimegy, a másik az, amit látsz. Ha eltérnek, a labda a levegőről pattan vissza. A **Debug > Visible Collision Shapes** bekapcsolva futás közben is megmutatja az ütközési alakokat.
 
-Csatolj scriptet a `Paddle` node-hoz (`Paddle.cs`), és cseréld le a tartalmát:
+Csatolj scriptet a `Paddle` node-hoz ([`Paddle.cs`](pong/Paddle.cs)), és cseréld le a tartalmát:
 
 ```csharp
 using Godot;
@@ -161,7 +161,7 @@ Futtasd a játékot (**F5**, majd **Select Current**). Mindkét ütő mozog, egy
 2. Kerüljön alá egy `CollisionShape2D`. Az alapméret, a 20 × 20, most épp jó.
 3. Kerüljön alá egy `ColorRect`: a **Size** `20` és `20`, a **Position** `-10` és `-10`.
 4. Mentsd el: `ball.tscn`.
-5. Csatolj hozzá scriptet (`Ball.cs`):
+5. Csatolj hozzá scriptet ([`Ball.cs`](pong/Ball.cs)):
 
 ```csharp
 using Godot;
@@ -316,7 +316,7 @@ public void Reset()
 
 ### A meccs
 
-A pontszámot a `Game` tartja számon, nem a labda. A labda dolga a repülés, a játékszabály máshová tartozik. Csatolj scriptet a `Game` node-hoz (`Game.cs`):
+A pontszámot a `Game` tartja számon, nem a labda. A labda dolga a repülés, a játékszabály máshová tartozik. Csatolj scriptet a `Game` node-hoz ([`Game.cs`](pong/Game.cs)). Hosszabb lesz az eddigieknél, ezért három darabban írjuk meg. Az első az osztály, a mezőivel:
 
 ```csharp
 using Godot;
@@ -343,58 +343,66 @@ public partial class Game : Node2D
         _rightScoreLabel = GetNode<Label>("%RightScoreLabel");
         _messageLabel = GetNode<Label>("%MessageLabel");
     }
+}
+```
 
-    public override void _PhysicsProcess(double delta)
+A játék mindig két állapot egyikében van: vagy adogatásra vár, vagy megy a labdamenet. Ezt az `_isPlaying` tárolja. Várakozáskor csak a Szóközt figyeljük, labdamenetnél csak azt, kiment-e a labda. Ez a metódus a `_Ready` alá kerül, az osztály záró kapcsos zárójele elé:
+
+```csharp
+public override void _PhysicsProcess(double delta)
+{
+    if (!_isPlaying)
     {
-        if (!_isPlaying)
+        if (Input.IsActionJustPressed("serve"))
         {
-            if (Input.IsActionJustPressed("serve"))
-            {
-                StartRound();
-            }
-
-            return;
+            StartRound();
         }
 
-        if (_ball.Position.X < 0f)
-        {
-            _rightScore++;
-            EndRound(-1f);
-        }
-        else if (_ball.Position.X > CourtWidth)
-        {
-            _leftScore++;
-            EndRound(1f);
-        }
+        return;
     }
 
-    private void StartRound()
+    if (_ball.Position.X < 0f)
     {
-        _isPlaying = true;
-        _messageLabel.Text = "";
-        _ball.Serve(_serveDirection);
+        _rightScore++;
+        EndRound(-1f);
     }
-
-    private void EndRound(float nextServeDirection)
+    else if (_ball.Position.X > CourtWidth)
     {
-        _isPlaying = false;
-        _serveDirection = nextServeDirection;
-        _ball.Reset();
-        ShowScore();
-        _messageLabel.Text = "Szóköz: adogatás";
-    }
-
-    private void ShowScore()
-    {
-        _leftScoreLabel.Text = _leftScore.ToString();
-        _rightScoreLabel.Text = _rightScore.ToString();
+        _leftScore++;
+        EndRound(1f);
     }
 }
 ```
 
-A játék mindig két állapot egyikében van: vagy adogatásra vár, vagy megy a labdamenet. Ezt az `_isPlaying` tárolja. Várakozáskor csak a Szóközt figyeljük, labdamenetnél csak azt, kiment-e a labda.
-
 Az `IsActionJustPressed` csak abban a pillanatban igaz, amikor a billentyűt lenyomják. A nyomva tartást az `IsActionPressed` jelzi.
+
+Végül a két állapot közötti váltás, és az állás kiírása:
+
+```csharp
+private void StartRound()
+{
+    _isPlaying = true;
+    _messageLabel.Text = "";
+    _ball.Serve(_serveDirection);
+}
+
+private void EndRound(float nextServeDirection)
+{
+    _isPlaying = false;
+    _serveDirection = nextServeDirection;
+    _ball.Reset();
+    ShowScore();
+    _messageLabel.Text = "Szóköz: adogatás";
+}
+
+private void ShowScore()
+{
+    _leftScoreLabel.Text = _leftScore.ToString();
+    _rightScoreLabel.Text = _rightScore.ToString();
+}
+```
+
+Az `EndRound` azt is megjegyzi, merre induljon a következő labda: aki a pontot kapta, attól el.
 
 Futtasd. Ez már egy teljes játék, csak soha nincs vége.
 
@@ -408,7 +416,7 @@ A `Game.cs` elejére, az első mező:
 [Export] private int _pointsToWin = 5;
 ```
 
-A két metódus pedig így változik:
+A `StartRound` lenullázza az állást, ha az előző labdával vége lett a meccsnek:
 
 ```csharp
 private void StartRound()
@@ -424,7 +432,11 @@ private void StartRound()
     _messageLabel.Text = "";
     _ball.Serve(_serveDirection);
 }
+```
 
+Az `EndRound` pedig megnézi, megvan-e valakinek az öt pont:
+
+```csharp
 private void EndRound(float nextServeDirection)
 {
     _isPlaying = false;
@@ -447,7 +459,7 @@ private void EndRound(float nextServeDirection)
 }
 ```
 
-Új állapotot nem kellett bevezetni. A meccs végén a játék ugyanúgy a Szóközre vár, csak más a felirat, és az indítás előtt lenullázza az állást.
+Új állapotot nem kellett bevezetni. A meccs végén a játék ugyanúgy a Szóközre vár, csak más a felirat.
 
 ![Vége a meccsnek](img/won.png)
 

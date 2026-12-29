@@ -40,7 +40,7 @@ Ugyanazokat a jeleket használjuk, amelyekkel a programok menetét szokás leraj
 
 Nem véletlen, hogy működik: egy lapozgatós könyv és egy program ugyanúgy épül fel. Mindkettőben lépések követik egymást, a döntéseknél elágazik az út, és néha vissza kell ugrani egy korábbi pontra.
 
-> **Vigyázat:** a rajz elárulja a befejezéseket. Ha előbb játszanál, nyisd meg és futtasd a fejezet mintaprojektjét.
+> **Vigyázat:** a rajz elárulja a befejezéseket. Ha előbb játszanál, nyisd meg és futtasd a fejezet [mintaprojektjét](misty-pass).
 
 ![A történet folyamatábrája](img/story-chart.svg)
 
@@ -161,7 +161,7 @@ Mindegyik mellett megjelenik egy `%` jel. Mostantól a kódban `%PageLabel` a ne
 
 ## 1.5. Az első oldal, kódból
 
-Csatolj scriptet a `Game` node-hoz (**Language:** C#, `Game.cs`), és cseréld le a tartalmát:
+Csatolj scriptet a `Game` node-hoz (**Language:** C#, [`Game.cs`](misty-pass/Game.cs)), és cseréld le a tartalmát:
 
 ```csharp
 using Godot;
@@ -198,7 +198,7 @@ Futtasd (**F5**, majd **Select Current**). A helyőrző szövegek helyén az els
 
 A szöveget most a kódba írtuk. Tizennégy oldalnál ez követhetetlen lenne, és minden vessző javításához újra kellene fordítani a programot. A történet ezért saját fájlt kap, **JSON** formátumban, a program pedig indításkor beolvassa.
 
-Hozz létre a projekt gyökerében egy `story.json` nevű fájlt. A Visual Studióban: jobb gomb a projekten, **Add > New Item…**. Ha máshogy hozod létre, a **Solution Explorerben** a **Show All Files** gomb után, jobb kattintással, az **Include In Project** veszi fel a projektbe. Első körben négy oldal kerül bele:
+Hozz létre a projekt gyökerében egy [`story.json`](misty-pass/story.json) nevű fájlt. A Visual Studióban: jobb gomb a projekten, **Add > New Item…**. Ha máshogy hozod létre, a **Solution Explorerben** a **Show All Files** gomb után, jobb kattintással, az **Include In Project** veszi fel a projektbe. Első körben négy oldal kerül bele:
 
 ```json
 {
@@ -248,7 +248,7 @@ Ha hibát keresel, kattints duplán a `story.json` fájlra a Godot **FileSystem*
 
 ![Hibás JSON a Godot szerkesztőjében](img/json-error.png)
 
-Most jön a C#-oldal. Hozz létre egy új osztályt `Story.cs` néven:
+Most jön a C#-oldal. Hozz létre egy új osztályt [`Story.cs`](misty-pass/Story.cs) néven:
 
 ```csharp
 using System.Collections.Generic;
@@ -363,20 +363,9 @@ Futtasd, és járd be a négy oldalt. Ez már játék. A köd oldalán megakadsz
 
 A troll ezüstöt kér, a barlangba lámpás kell. Egy választás három új adatot kaphat a JSON-ban: `gives` (megkapod), `needs` (kell hozzá), `takes` (elveszik). Csak ott írjuk ki őket, ahol szükség van rájuk. A `needs` és a `takes` közül egyszerre csak az egyik szerepeljen.
 
-A teljes `story.json`, a hiányzó tíz oldallal együtt:
+A történet ezzel lesz teljes: tíz új oldal, és néhány régi oldalon új választás. Ezt nem kell begépelned, másold át a mintaprojektből a `story.json` fájlt a régi helyére. Három oldalon látszik benne mind a három új adat:
 
 ```json
-{
-  "pass": {
-    "title": "A hágó lábánál",
-    "image": "pass",
-    "text": "Esteledik. A fogadó ablakában gyertya ég, mögötte a hágóút a ködbe vész. A táskádban lepecsételt levél lapul: hajnalra Sólyomvárra kell érnie. Azt mondták, ne kérdezz semmit. Azt is mondták, hogy ne nyisd ki.",
-    "choices": [
-      { "text": "Bemész a fogadóba.", "target": "inn" },
-      { "text": "Nekivágsz az útnak.", "target": "crossroads" }
-    ]
-  },
-
   "inn": {
     "title": "A Három Varjú",
     "image": "inn",
@@ -384,26 +373,6 @@ A teljes `story.json`, a hiányzó tíz oldallal együtt:
     "choices": [
       { "text": "Elkéred a falról a lámpást.", "target": "lantern", "gives": "lámpás" },
       { "text": "Fát vágsz egy ezüstpénzért.", "target": "firewood", "gives": "ezüstpénz" },
-      { "text": "Kilépsz a ködbe.", "target": "crossroads" }
-    ]
-  },
-
-  "lantern": {
-    "title": "A lámpás",
-    "image": "inn",
-    "text": "A fogadós leakasztja a falról, és megtörli az üvegét.\n– Ezt még senki nem hozta vissza – mondja. – Légy te az első.",
-    "choices": [
-      { "text": "Megígéred, és visszaülsz a tűzhöz.", "target": "inn" },
-      { "text": "Kilépsz a ködbe.", "target": "crossroads" }
-    ]
-  },
-
-  "firewood": {
-    "title": "A fásszín",
-    "image": "inn",
-    "text": "Egy óra, két tucat hasáb és három vízhólyag. A fogadós egy ezüstpénzt csúsztat eléd.\n– Vigyázz rá – mondja. – Odafent van, aki többre becsüli, mint te.",
-    "choices": [
-      { "text": "Zsebre teszed, és visszaülsz a tűzhöz.", "target": "inn" },
       { "text": "Kilépsz a ködbe.", "target": "crossroads" }
     ]
   },
@@ -430,77 +399,9 @@ A teljes `story.json`, a hiányzó tíz oldallal együtt:
       { "text": "Visszamész az elágazáshoz.", "target": "crossroads" }
     ]
   },
-
-  "caught": {
-    "title": "A híd, másodszor",
-    "image": "bridge",
-    "text": "Megreccsen alattad egy deszka. A troll felsóhajt, a gallérodnál fogva felemel, és visszatesz az út közepére.\n– Egy ezüst – mondja.",
-    "choices": [
-      { "text": "Leporolod magad.", "target": "bridge" }
-    ]
-  },
-
-  "cave": {
-    "title": "A barlang",
-    "image": "cave",
-    "text": "A lámpás fényében ezer apró szem csillan: denevérek. A járat túlsó végéről hideg, tiszta levegő jön.",
-    "choices": [
-      { "text": "Letakarod a lámpást, és lábujjhegyen mész tovább.", "target": "ledge" },
-      { "text": "Rájuk kiáltasz, hátha elrepülnek.", "target": "swarm", "takes": "lámpás" }
-    ]
-  },
-
-  "swarm": {
-    "title": "Szárnyak",
-    "image": "swarm",
-    "text": "Elrepülnek. Mind egyszerre, és feléd. Mire kitapogatod a kijáratot, a lámpásod valahol a barlang mélyén hever.",
-    "choices": [
-      { "text": "Visszabotorkálsz az elágazáshoz.", "target": "crossroads" }
-    ]
-  },
-
-  "ledge": {
-    "title": "A szirt",
-    "image": "ledge",
-    "text": "A köd fölé értél. Szemben, szinte karnyújtásnyira, Sólyomvár tornya áll. Köztetek szakadék, fölötte egy kidőlt fenyő.",
-    "choices": [
-      { "text": "Átegyensúlyozol a fenyőn.", "target": "gate" },
-      { "text": "Inkább visszafordulsz.", "target": "crossroads" }
-    ]
-  },
-
-  "gate": {
-    "title": "Sólyomvár kapuja",
-    "image": "gate",
-    "text": "A kapu résnyire nyitva áll, a résben egy öreg mágus, kezében gyertya.\n– Hoztál nekem valamit – mondja. Nem kérdezi.",
-    "choices": [
-      { "text": "Átadod a levelet.", "target": "delivered" },
-      { "text": "Hátrébb lépsz, és feltöröd a pecsétet.", "target": "opened" }
-    ]
-  },
-
-  "delivered": {
-    "title": "A tanítvány",
-    "image": "gate",
-    "text": "A mágus megnézi az ép pecsétet, és elmosolyodik.\n– Egyetlen mondat áll benne. Aki felbontatlanul elhozza, azt vegyem fel tanítványnak. Gyere be, hideg van.",
-    "choices": []
-  },
-
-  "opened": {
-    "title": "A levél",
-    "image": "letter",
-    "text": "Egyetlen mondat áll benne: „Ha felbontatlanul hozta el, vedd fel tanítványnak.” Mire felnézel, a kapu már csukva van.",
-    "choices": []
-  },
-
-  "lost": {
-    "title": "A köd",
-    "image": "fog",
-    "text": "A köd beenged, aztán becsukódik mögötted. Egy órája még tudtad, merre van a torony. Most már azt sem tudod, merre van az út. A levél sosem ér Sólyomvárra.",
-    "choices": []
-  }
-}
 ```
+
+A lámpást és az ezüstöt a fogadóban kapod. A barlanghoz elég, ha nálad van a lámpás, a troll viszont el is veszi az ezüstöt.
 
 A `Story.cs` fájlban csak a `Choice` változik:
 

@@ -181,6 +181,13 @@ A `delta` nélkül a sebesség a gép gyorsaságától függne. Egy 60 képkock�
 
 > **Háttér: miért kell a `(float)`?** A Godot a `delta` értékét `double` típusként adja át, a helyzet és a forgás viszont `float`. A C# magától nem alakít `double`-t `float`-tá, mert közben pontosság veszhet el.
 
+> **Jó tudni: így olvasd a kódot.** A következő fejezetektől a hosszabb scriptek darabokban jönnek. Előbb az osztály a mezőivel, aztán a metódusok, mindegyik a saját magyarázata mellett.
+>
+> - Az új darab az osztály záró kapcsos zárójele **elé** kerül. A metódusok sorrendje mindegy.
+> - Ha a metódus már megvolt, az új változat a régi **helyére** kerül.
+> - Amíg az utolsó darab nincs a helyén, a kód piros is lehet. Elég a végén fordítani.
+> - A fájlnevek linkek, a kész játék fájlja nyílik meg belőlük. Ha elakadtál, ott egyben látod az egészet. Menet közben ne lepődj meg, ha több van benne, mint nálad: az már a játék vége.
+
 ## 0.7. Irányítás és állítható értékek
 
 A teljes script:

@@ -48,7 +48,7 @@ Egyetlen nyíl mutat oldalra: a ceruza közvetlenül szól a dongónak. Megtehet
 ## 3.2. Új projekt és beállítások
 
 1. Hozz létre egy új projektet: **Project Name:** `Flappy`, **Renderer:** **Compatibility**.
-2. A mintaprojektből másold át az `images`, a `fonts` és a `sounds` mappát.
+2. A [mintaprojektből](flappy) másold át az `images`, a `fonts` és a `sounds` mappát.
 3. **Project > Project Settings…**, **Display > Window**: az **Aspect** legyen **keep**, ahogy a Pongban.
 4. Az **Input Map** fülön vedd fel a `flap` műveletet, és rendeld hozzá a **Szóközt**.
 5. Kattints újra a `flap` sor végén a **+** jelre. A megnyíló ablakban kattints bele a **Listening for Input** mezőbe: ez a kattintás lesz a második esemény. Nyomj **OK**-t.
@@ -88,7 +88,7 @@ A szárny a négy kockán fent, középen, lent, majd megint középen van. Mive
 
 ### Zuhanás és szárnycsapás
 
-Csatolj scriptet a `Bee` node-hoz (`Bee.cs`):
+Csatolj scriptet a `Bee` node-hoz ([`Bee.cs`](flappy/Bee.cs)):
 
 ```csharp
 using Godot;
@@ -168,7 +168,7 @@ A scene kezdőpontja a rés közepe. Így elég egyetlen számot kisorsolnunk, a
 
 ### A mozgás
 
-Csatolj scriptet a `PencilPair` node-hoz (`PencilPair.cs`):
+Csatolj scriptet a `PencilPair` node-hoz ([`PencilPair.cs`](flappy/PencilPair.cs)):
 
 ```csharp
 using Godot;
@@ -215,7 +215,7 @@ Próbáld ki: illessz be kézzel egy `pencil_pair.tscn` példányt a `game.tscn`
 
 1. A `Game` alá tegyél egy `Node2D` node-ot, a neve `Pencils`, és húzd a `Paper` alá, a `Ruler` fölé. Ebbe kerülnek a ceruzák. A sorrend miatt a füzetlap előtt, de a vonalzó mögött látszanak.
 2. A `Game` alá egy `Timer`, a neve `PencilTimer`, a **Wait Time** `1.5`.
-3. Csatolj scriptet a `Game` node-hoz (`Game.cs`):
+3. Csatolj scriptet a `Game` node-hoz ([`Game.cs`](flappy/Game.cs)):
 
 ```csharp
 using Godot;
@@ -533,7 +533,7 @@ private Label _messageLabel;
 private PanelContainer _note;
 ```
 
-Négy metódus bővül, az utolsó új:
+Négy metódus bővül, és lesz egy új. A `_Ready` megkeresi az új node-okat, és az új időzítőre is feliratkozik:
 
 ```csharp
 public override void _Ready()
@@ -551,7 +551,11 @@ public override void _Ready()
     _pencilTimer.Timeout += AddPencilPair;
     _restartTimer.Timeout += OnRestartTimerTimeout;
 }
+```
 
+Ugyanaz a gomb az elején elindítja a játékot, a végén újrakezdi:
+
+```csharp
 public override void _PhysicsProcess(double delta)
 {
     if (!Input.IsActionJustPressed("flap"))
@@ -568,7 +572,13 @@ public override void _PhysicsProcess(double delta)
         GetTree().ReloadCurrentScene();
     }
 }
+```
 
+Csak két állapottal foglalkozik. A `Flying` azért hiányzik belőle, mert repülés közben a dongó maga figyeli a gombot. A `Crashed` azért, mert akkor szándékosan senki.
+
+Induláskor eltűnik a cetli, ütközéskor pedig elindul az új időzítő:
+
+```csharp
 private void StartFlying()
 {
     _state = GameState.Flying;
@@ -591,7 +601,11 @@ private void OnBeeCrashed()
         pair.SetPhysicsProcess(false);
     }
 }
+```
 
+Ha az is letelt, visszajön a cetli, más felirattal. Innentől lehet újrakezdeni:
+
+```csharp
 private void OnRestartTimerTimeout()
 {
     _state = GameState.Finished;
@@ -599,8 +613,6 @@ private void OnRestartTimerTimeout()
     _note.Show();
 }
 ```
-
-A `_PhysicsProcess` csak két állapottal foglalkozik. A `Flying` azért hiányzik belőle, mert repülés közben a dongó maga figyeli a gombot. A `Crashed` azért, mert akkor szándékosan senki.
 
 A `ReloadCurrentScene` eldobja az egész scene-t, és tisztán újra betölti. A Pongban kézzel állítottunk vissza mindent. Ott ez két szám és egy labda volt, itt viszont a ceruzák, az időzítők, a rétegek és a dongó állapota is. Az újratöltésnél nem lehet semmit kifelejteni.
 

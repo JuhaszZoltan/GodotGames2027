@@ -46,7 +46,7 @@ Az irány ugyanaz, mint az előző játékokban: lefelé hívunk, felfelé jelz�
 ## 8.2. Új projekt és beállítások
 
 1. **Project Name:** `LastCandle`, **Renderer:** **Compatibility**.
-2. A mintaprojektből másold át az `images`, a `fonts` és a `sounds` mappát, meg az `attic_theme.tres` fájlt.
+2. A [mintaprojektből](last-candle) másold át az `images`, a `fonts` és a `sounds` mappát, meg az [`attic_theme.tres`](last-candle/attic_theme.tres) fájlt.
 3. **Project Settings > Display > Window**: a **Stretch > Mode** legyen **canvas_items**, a **Stretch > Aspect** **expand**.
 4. **Project Settings > GUI > Theme**: a **Custom** mezőbe húzd be az `attic_theme.tres` fájlt.
 5. **Project Settings > Layer Names > 2D Physics**: az első három réteg neve `candle`, `enemies`, `drops`.
@@ -115,7 +115,7 @@ A lángot most ez is elsötétíti. A `Flame` **Material** mezőjében legyen **
 
 ### A kód
 
-A `Candle` scriptje (`Candle.cs`):
+A `Candle` scriptje ([`Candle.cs`](last-candle/Candle.cs)) négy darabban jön. Az első a mezők és a `_Ready`:
 
 ```csharp
 using Godot;
@@ -147,48 +147,58 @@ public partial class Candle : CharacterBody2D
 
         ChangeWax(_maxWax);
     }
+}
+```
 
-    public override void _Process(double delta)
+**A lobogás.** A láng fénye két szinuszhullám összege. Egy hullám gépies lenne, kettő már összevissza, mint az igazi.
+
+```csharp
+public override void _Process(double delta)
+{
+    _time += delta;
+    _light.Energy = 1.4f + 0.1f * Mathf.Sin((float)_time * 9) + 0.06f * Mathf.Sin((float)_time * 23);
+}
+```
+
+**A mozgás.** Menet közben fogy a viasz is, és ha nulla lesz, vége:
+
+```csharp
+public override void _PhysicsProcess(double delta)
+{
+    Velocity = Input.GetVector("move_left", "move_right", "move_up", "move_down") * _speed;
+    MoveAndSlide();
+
+    ChangeWax(-_burnRate * (float)delta);
+
+    if (_wax <= 0)
     {
-        _time += delta;
-        _light.Energy = 1.4f + 0.1f * Mathf.Sin((float)_time * 9) + 0.06f * Mathf.Sin((float)_time * 23);
-    }
-
-    public override void _PhysicsProcess(double delta)
-    {
-        Velocity = Input.GetVector("move_left", "move_right", "move_up", "move_down") * _speed;
-        MoveAndSlide();
-
-        ChangeWax(-_burnRate * (float)delta);
-
-        if (_wax <= 0)
-        {
-            GoOut();
-        }
-    }
-
-    private void ChangeWax(float amount)
-    {
-        _wax = Mathf.Clamp(_wax + amount, 0, _maxWax);
-
-        float height = ShortestHeight + _wax * HeightPerWax;
-        _waxSprite.Scale = new Vector2(1, height / _waxSprite.Texture.GetHeight());
-        _top.Position = new Vector2(0, -height);
-        _light.TextureScale = Mathf.Lerp(0.7f, 1.2f, _wax / _maxWax);
-    }
-
-    private void GoOut()
-    {
-        _flame.Hide();
-        _light.Enabled = false;
-        ProcessMode = ProcessModeEnum.Disabled;
+        GoOut();
     }
 }
 ```
 
-- **A `ChangeWax`** az egyetlen hely, ahol a viasz változik, akár fogy, akár nő. Itt igazodik hozzá a kép is: a viasz magassága, a láng helye és a fénykör mérete. Nem kell külön életcsík, a gyertya maga az.
+**A viasz.** A `ChangeWax` az egyetlen hely, ahol változik, akár fogy, akár nő. Itt igazodik hozzá a kép is: a viasz magassága, a láng helye és a fénykör mérete. Nem kell külön életcsík, a gyertya maga az.
+
+```csharp
+private void ChangeWax(float amount)
+{
+    _wax = Mathf.Clamp(_wax + amount, 0, _maxWax);
+
+    float height = ShortestHeight + _wax * HeightPerWax;
+    _waxSprite.Scale = new Vector2(1, height / _waxSprite.Texture.GetHeight());
+    _top.Position = new Vector2(0, -height);
+    _light.TextureScale = Mathf.Lerp(0.7f, 1.2f, _wax / _maxWax);
+}
+
+private void GoOut()
+{
+    _flame.Hide();
+    _light.Enabled = false;
+    ProcessMode = ProcessModeEnum.Disabled;
+}
+```
+
 - **A `Clamp`** gondoskodik róla, hogy se nulla alá, se a maximum fölé ne menjen.
-- **A lobogás** két szinuszhullám összege. Egy hullám gépies lenne, kettő már összevissza, mint az igazi.
 - **A `ProcessModeEnum.Disabled`** kikapcsolja a node-ot, minden gyerekével együtt. A 8.7. pontban lesz még szó róla.
 
 Futtasd, és sétálj egyet. Nagyjából két és háromnegyed perc múlva elfogy a viasz, és sötét lesz. Ha nem bírod kivárni, írj a **Burn Rate** mezőbe `10`-et.
@@ -197,7 +207,7 @@ Futtasd, és sétálj egyet. Nagyjából két és háromnegyed perc múlva elfog
 
 ### Egy ellenfélfajta adatlapja
 
-A moly, a denevér és a pók ugyanazt csinálja: jön. A képük és a számaik mások. Ezért egy scene lesz belőlük, és fajtánként egy adatlap, ahogy az űrlényeknél is (`EnemyKind.cs`):
+A moly, a denevér és a pók ugyanazt csinálja: jön. A képük és a számaik mások. Ezért egy scene lesz belőlük, és fajtánként egy adatlap, ahogy az űrlényeknél is ([`EnemyKind.cs`](last-candle/EnemyKind.cs)):
 
 ```csharp
 using Godot;
@@ -216,7 +226,7 @@ public partial class EnemyKind : Resource
 }
 ```
 
-Fordíts. Utána új mappa, `kinds`, abban jobb gomb, **Create New > Resource…**, `EnemyKind`, a neve `moth.tres`:
+Fordíts. Utána új mappa, `kinds`, abban jobb gomb, **Create New > Resource…**, `EnemyKind`, a neve [`moth.tres`](last-candle/kinds/moth.tres):
 
 - **Frames:** **New SpriteFrames**, benne a `moth-1.svg` és a `moth-2.svg`, `8` FPS
 - **Eyes:** `moth-eyes.svg`
@@ -233,7 +243,7 @@ A **Drops** és a **First Hour** mező később kerül bele.
 3. Az `Eyes` is kapjon **CanvasItemMaterial** anyagot, **Unshaded** módban.
 4. **Collision:** a **Layer** 2 (`enemies`), a **Mask** szintén 2.
 5. Az `Enemy` node kerüljön az `enemies` csoportba.
-6. A scriptje (`Enemy.cs`):
+6. A scriptje ([`Enemy.cs`](last-candle/Enemy.cs)):
 
 ```csharp
 using Godot;
@@ -266,7 +276,7 @@ A 4. lépés miatt az ellenfelek egymásnak is akadályok. Enélkül pár másod
 
 ### Honnan jönnek?
 
-A `game.tscn` scene-ben a `Candle` alá (testvérnek) egy `Node2D`, a neve `EnemySpawner`, alá egy `Timer`: **Wait Time** `0.8`, **Autostart** bekapcsolva. A scriptje (`EnemySpawner.cs`):
+A `game.tscn` scene-ben a `Candle` alá (testvérnek) egy `Node2D`, a neve `EnemySpawner`, alá egy `Timer`: **Wait Time** `0.8`, **Autostart** bekapcsolva. A scriptje ([`EnemySpawner.cs`](last-candle/EnemySpawner.cs)), egyelőre az időzítővel. Minden jelzésére jön valaki, hacsak nincsenek már túl sokan:
 
 ```csharp
 using System.Linq;
@@ -297,37 +307,45 @@ public partial class EnemySpawner : Node2D
             Spawn(GetRandomKind());
         }
     }
+}
+```
 
-    private EnemyKind GetRandomKind()
-    {
-        return _kinds[GD.RandRange(0, _kinds.Length - 1)];
-    }
+Ki jöjjön, és hová?
 
-    private void Spawn(EnemyKind kind)
-    {
-        Enemy enemy = _enemyScene.Instantiate<Enemy>();
-        enemy.Kind = kind;
-        enemy.Target = _target;
-        enemy.Position = GetPositionInDarkness();
-        AddChild(enemy);
-    }
+```csharp
+private EnemyKind GetRandomKind()
+{
+    return _kinds[GD.RandRange(0, _kinds.Length - 1)];
+}
 
-    /// <summary>Aki nagyon lemaradt, az máshol bukkan elő a sötétből.</summary>
-    private void BringBackLostEnemies()
+private void Spawn(EnemyKind kind)
+{
+    Enemy enemy = _enemyScene.Instantiate<Enemy>();
+    enemy.Kind = kind;
+    enemy.Target = _target;
+    enemy.Position = GetPositionInDarkness();
+    AddChild(enemy);
+}
+```
+
+És a két metódus, amelyik a sötétben dolgozik:
+
+```csharp
+/// <summary>Aki nagyon lemaradt, az máshol bukkan elő a sötétből.</summary>
+private void BringBackLostEnemies()
+{
+    foreach (Enemy enemy in GetTree().GetNodesInGroup("enemies").Cast<Enemy>())
     {
-        foreach (Enemy enemy in GetTree().GetNodesInGroup("enemies").Cast<Enemy>())
+        if (enemy.GlobalPosition.DistanceTo(_target.GlobalPosition) > LostDistance)
         {
-            if (enemy.GlobalPosition.DistanceTo(_target.GlobalPosition) > LostDistance)
-            {
-                enemy.GlobalPosition = GetPositionInDarkness();
-            }
+            enemy.GlobalPosition = GetPositionInDarkness();
         }
     }
+}
 
-    private Vector2 GetPositionInDarkness()
-    {
-        return _target.GlobalPosition + Vector2.FromAngle(GD.Randf() * Mathf.Tau) * SpawnDistance;
-    }
+private Vector2 GetPositionInDarkness()
+{
+    return _target.GlobalPosition + Vector2.FromAngle(GD.Randf() * Mathf.Tau) * SpawnDistance;
 }
 ```
 
@@ -389,7 +407,7 @@ Futtasd. Még nem tudsz védekezni, csak menekülni.
 
 ### Mi közös a fegyverekben?
 
-Három fegyver lesz: szikra, szentjánosbogár, forró viasz. Egészen másképp működnek, de egy dolog közös bennük: van szintjük, és szintlépéskor jobbak lesznek. Ezt írja le a `Weapon.cs`:
+Három fegyver lesz: szikra, szentjánosbogár, forró viasz. Egészen másképp működnek, de egy dolog közös bennük: van szintjük, és szintlépéskor jobbak lesznek. Ezt írja le a [`Weapon.cs`](last-candle/Weapon.cs):
 
 ```csharp
 using Godot;
@@ -417,7 +435,7 @@ Az `abstract` osztályból nem lehet példányt készíteni: „csak úgy fegyve
 2. Alá egy `Sprite2D` (`spark.svg`, **Unshaded** anyag), egy `CollisionShape2D` (**CircleShape2D**, **Radius** `8`) és egy `VisibleOnScreenNotifier2D`.
 3. A **Layer** üres, a **Mask** 2.
 4. **Visibility > Top Level:** bekapcsolva.
-5. A scriptje (`Spark.cs`):
+5. A scriptje ([`Spark.cs`](last-candle/Spark.cs)):
 
 ```csharp
 using Godot;
@@ -460,7 +478,7 @@ public partial class Spark : Area2D
 
 1. Új scene, a gyökere `Node2D`, a neve `SparkThrower`. Mentsd el: `spark_thrower.tscn`.
 2. Alá egy `Timer`, **Autostart** bekapcsolva.
-3. A scriptje (`SparkThrower.cs`):
+3. A scriptje ([`SparkThrower.cs`](last-candle/SparkThrower.cs)) az időzítővel kezdődik:
 
 ```csharp
 using System.Collections.Generic;
@@ -486,38 +504,42 @@ public partial class SparkThrower : Weapon
     {
         _timer.WaitTime = _pause * Mathf.Pow(0.85f, Level - 1);
     }
+}
+```
 
-    private void Throw()
+Szintenként egyre gyorsabb: a várakozás mindig az előző 85%-a, tehát `0.9`, `0.77`, `0.65` másodperc.
+
+A dobás:
+
+```csharp
+private void Throw()
+{
+    List<Enemy> targets =
+    [
+        .. GetTree().GetNodesInGroup("enemies").Cast<Enemy>()
+            .Where(enemy => GetDistance(enemy) < _range)
+            .OrderBy(GetDistance)
+            .Take((Level + 1) / 2)
+    ];
+
+    foreach (Enemy target in targets)
     {
-        List<Enemy> targets =
-        [
-            .. GetTree().GetNodesInGroup("enemies").Cast<Enemy>()
-                .Where(enemy => GetDistance(enemy) < _range)
-                .OrderBy(GetDistance)
-                .Take((Level + 1) / 2)
-        ];
-
-        foreach (Enemy target in targets)
-        {
-            Spark spark = _sparkScene.Instantiate<Spark>();
-            spark.Position = GlobalPosition;
-            spark.Direction = GlobalPosition.DirectionTo(target.GlobalPosition);
-            AddChild(spark);
-        }
+        Spark spark = _sparkScene.Instantiate<Spark>();
+        spark.Position = GlobalPosition;
+        spark.Direction = GlobalPosition.DirectionTo(target.GlobalPosition);
+        AddChild(spark);
     }
+}
 
-    private float GetDistance(Enemy enemy)
-    {
-        return GlobalPosition.DistanceTo(enemy.GlobalPosition);
-    }
+private float GetDistance(Enemy enemy)
+{
+    return GlobalPosition.DistanceTo(enemy.GlobalPosition);
 }
 ```
 
 4. Fordíts, és a **Spark Scene** legyen a `spark.tscn`.
 
 A `Throw` egy mondatban: vedd az összes ellenfelet, tartsd meg, aki elég közel van, állítsd őket sorba távolság szerint, és vedd le az elejéről, amennyi kell. A LINQ-ban pont ez a négy sor áll. A `(Level + 1) / 2` egész osztás: az 1. és a 2. szinten egy, a 3. szinttől kettő, az 5.-en három.
-
-A várakozás minden szinten az előző 85%-a: `0.9`, `0.77`, `0.65` másodperc.
 
 ### Kapja meg a gyertya
 
@@ -584,7 +606,7 @@ public void LevelUpWeapon(PackedScene scene)
 
 A szótár a scene-hez jegyzi meg a fegyvert. Ha ebből a scene-ből még nincs fegyverünk, létrejön. Ha már van, csak szintet lép. A metódus egyetlen fegyvert sem ismer név szerint, ezért a következő kettő miatt nem kell majd hozzányúlni.
 
-Végül valakinek oda is kell adnia. Script a `Game` node-ra (`Game.cs`):
+Végül valakinek oda is kell adnia. Script a `Game` node-ra ([`Game.cs`](last-candle/Game.cs)):
 
 ```csharp
 using Godot;
@@ -665,7 +687,7 @@ private void Spawn(EnemyKind kind)
 1. Új scene, a gyökere `Area2D`, a neve `WaxDrop`. Mentsd el: `wax_drop.tscn`.
 2. Alá egy `Sprite2D` (`drop.svg`, **Unshaded** anyag) és egy `CollisionShape2D` (**CircleShape2D**, **Radius** `8`).
 3. **Collision:** a **Layer** 3 (`drops`), a **Mask** üres.
-4. A scriptje (`WaxDrop.cs`):
+4. A scriptje ([`WaxDrop.cs`](last-candle/WaxDrop.cs)):
 
 ```csharp
 using Godot;
@@ -747,7 +769,7 @@ A `game.tscn` scene-ben:
 4. A `Hud` alá egy `Label`, a neve `KillsLabel`, a **Text** `0`, jobbra igazítva: anchor **Top Right**, **Offset Left** `-140`, **Top** `40`, **Right** `-20`, **Bottom** `80`.
 5. A `DropBar` és a `KillsLabel` kapjon egyedi nevet.
 
-A `Game.cs` most már ennyi:
+A `Game.cs` eddig csak a fegyvert adta oda. Most új mezőket kap, és két jelzésre is feliratkozik:
 
 ```csharp
 using Godot;
@@ -777,38 +799,45 @@ public partial class Game : Node2D
 
         _candle.LevelUpWeapon(_firstWeapon);
     }
+}
+```
 
-    private void OnEnemyDied(int drops, Vector2 position)
+Aki meghal, az cseppet hagy maga után:
+
+```csharp
+private void OnEnemyDied(int drops, Vector2 position)
+{
+    _kills++;
+    _killsLabel.Text = _kills.ToString();
+
+    for (int i = 0; i < drops; i++)
     {
-        _kills++;
-        _killsLabel.Text = _kills.ToString();
-
-        for (int i = 0; i < drops; i++)
-        {
-            WaxDrop drop = _dropScene.Instantiate<WaxDrop>();
-            drop.Position = position + Vector2.FromAngle(GD.Randf() * Mathf.Tau) * 6 * i;
-            _drops.CallDeferred(Node.MethodName.AddChild, drop);
-        }
+        WaxDrop drop = _dropScene.Instantiate<WaxDrop>();
+        drop.Position = position + Vector2.FromAngle(GD.Randf() * Mathf.Tau) * 6 * i;
+        _drops.CallDeferred(Node.MethodName.AddChild, drop);
     }
+}
+```
 
-    private void OnDropCollected()
+- **A `CallDeferred`** egy kérés: „majd, ha végeztél”. Az ellenfél akkor hal meg, amikor a szikra eltalálja, tehát épp az ütközések számolása közben. Ilyenkor a Godot nem engedi, hogy új `Area2D` kerüljön a fába. A `CallDeferred` a lépés végére teszi a hívást.
+- **A pókból három csepp lesz majd.** A `6 * i` miatt az első a helyére esik, a többi egyre messzebb tőle, hogy ne takarják egymást.
+
+Aki felveszi, annak telik a sáv, és minden megteléskor hosszabb lesz. Az első szinthez öt csepp kell, a másodikhoz hét, aztán kilenc.
+
+```csharp
+private void OnDropCollected()
+{
+    _dropBar.Value++;
+
+    if (_dropBar.Value >= _dropBar.MaxValue)
     {
-        _dropBar.Value++;
-
-        if (_dropBar.Value >= _dropBar.MaxValue)
-        {
-            _dropBar.Value = 0;
-            _dropBar.MaxValue += 2;
-        }
+        _dropBar.Value = 0;
+        _dropBar.MaxValue += 2;
     }
 }
 ```
 
 Fordíts, és a **Drop Scene** legyen a `wax_drop.tscn`.
-
-- **A `CallDeferred`** egy kérés: „majd, ha végeztél”. Az ellenfél akkor hal meg, amikor a szikra eltalálja, tehát épp az ütközések számolása közben. Ilyenkor a Godot nem engedi, hogy új `Area2D` kerüljön a fába. A `CallDeferred` a lépés végére teszi a hívást.
-- **A pókból három csepp lesz majd.** A `6 * i` miatt az első a helyére esik, a többi egyre messzebb tőle, hogy ne takarják egymást.
-- **A sáv minden megteléskor hosszabb lesz.** Az első szinthez öt csepp kell, a másodikhoz hét, aztán kilenc.
 
 Futtasd. A sáv telik, kiürül, és hosszabb lesz. Már csak a jutalom hiányzik.
 
@@ -848,7 +877,7 @@ A többi megy magától.
 Enter: indulás
 ```
 
-5. A scriptje (`Menu.cs`):
+5. A scriptje ([`Menu.cs`](last-candle/Menu.cs)):
 
 ```csharp
 using Godot;
@@ -878,38 +907,42 @@ public partial class Menu : CanvasLayer
             Open("Szünet", "Enter: folytatás");
         }
     }
+}
+```
 
-    public void ShowEnd(string title, string message)
+A `_Ready` rögtön megállít mindent, ezért indulás előtt a gyertya sem fogy. A többi metódus nyitja és csukja a menüt:
+
+```csharp
+public void ShowEnd(string title, string message)
+{
+    _isOver = true;
+    Open(title, $"{message}\n\nEnter: új éjszaka");
+}
+
+private void Open(string title, string message)
+{
+    _titleLabel.Text = title;
+    _messageLabel.Text = message;
+    GetTree().Paused = true;
+    Show();
+}
+
+private void Continue()
+{
+    if (_isOver)
     {
-        _isOver = true;
-        Open(title, $"{message}\n\nEnter: új éjszaka");
+        GetTree().ReloadCurrentScene();
+        return;
     }
 
-    private void Open(string title, string message)
-    {
-        _titleLabel.Text = title;
-        _messageLabel.Text = message;
-        GetTree().Paused = true;
-        Show();
-    }
-
-    private void Continue()
-    {
-        if (_isOver)
-        {
-            GetTree().ReloadCurrentScene();
-            return;
-        }
-
-        Hide();
-        GetTree().Paused = false;
-    }
+    Hide();
+    GetTree().Paused = false;
 }
 ```
 
 6. Illeszd be a `game.tscn` végére.
 
-Egyetlen képernyő négy szerepben: indulás, szünet, győzelem, vereség. Mindig ugyanaz történik: kiír valamit, megállítja a játékot, és várja az Entert. A `_Ready` rögtön megállít mindent, ezért indulás előtt a gyertya sem fogy.
+Egyetlen képernyő négy szerepben: indulás, szünet, győzelem, vereség. Mindig ugyanaz történik: kiír valamit, megállítja a játékot, és várja az Entert.
 
 A `Paused` értéke **túléli a scene újratöltését**, mert nem a scene-hez tartozik, hanem a fához. Itt ez pont jó: az új éjszaka is a menüvel indul. Ha egy játékban nincs menü, az újratöltés előtt vissza kell állítani.
 
@@ -963,7 +996,7 @@ Az óra a 8.10. pontban kerül a képre.
 
 ![Két kis család](img/classes.svg)
 
-A bal oldali család a pályán van: node-ok, mozognak, lőnek. A jobb oldali csak adat: ami a kártyán áll, és amit választáskor tenni kell. Az `Upgrade.cs`:
+A bal oldali család a pályán van: node-ok, mozognak, lőnek. A jobb oldali csak adat: ami a kártyán áll, és amit választáskor tenni kell. Az [`Upgrade.cs`](last-candle/Upgrade.cs):
 
 ```csharp
 using Godot;
@@ -981,7 +1014,7 @@ public abstract partial class Upgrade : Resource
 }
 ```
 
-Kétféle hatás van. Az egyik fegyvert ad (`WeaponUpgrade.cs`):
+Kétféle hatás van. Az egyik fegyvert ad ([`WeaponUpgrade.cs`](last-candle/WeaponUpgrade.cs)):
 
 ```csharp
 using Godot;
@@ -999,7 +1032,7 @@ public partial class WeaponUpgrade : Upgrade
 }
 ```
 
-A másik magát a gyertyát javítja (`StatUpgrade.cs`):
+A másik magát a gyertyát javítja ([`StatUpgrade.cs`](last-candle/StatUpgrade.cs)):
 
 ```csharp
 using Godot;
@@ -1053,10 +1086,10 @@ Fordíts. Új mappa, `upgrades`, benne egyelőre négy resource. Az első `Weapo
 
 | Fájl | Title | Description | Icon | A többi mező |
 |---|---|---|---|---|
-| `spark.tres` | Szikra | Gyorsabban szórod a szikrákat. A 3. és az 5. szinten eggyel többet is. | `spark.svg` | **Weapon Scene:** `spark_thrower.tscn` |
-| `fresh-wax.tres` | Friss viasz | Magasabbra nőhetsz, és most rögtön vissza is nősz egy jó darabot. | `icon-wax.svg` | **Stat** Wax, **Amount** `20` |
-| `tailwind.tres` | Hátszél | Gyorsabban siklasz a padlón. | `icon-speed.svg` | **Stat** Speed, **Amount** `22` |
-| `long-wick.tres` | Hosszú kanóc | Messzebbről is hozzád repülnek a viaszcseppek. | `icon-reach.svg` | **Stat** Reach, **Amount** `0.35` |
+| [`spark.tres`](last-candle/upgrades/spark.tres) | Szikra | Gyorsabban szórod a szikrákat. A 3. és az 5. szinten eggyel többet is. | `spark.svg` | **Weapon Scene:** `spark_thrower.tscn` |
+| [`fresh-wax.tres`](last-candle/upgrades/fresh-wax.tres) | Friss viasz | Magasabbra nőhetsz, és most rögtön vissza is nősz egy jó darabot. | `icon-wax.svg` | **Stat** Wax, **Amount** `20` |
+| [`tailwind.tres`](last-candle/upgrades/tailwind.tres) | Hátszél | Gyorsabban siklasz a padlón. | `icon-speed.svg` | **Stat** Speed, **Amount** `22` |
+| [`long-wick.tres`](last-candle/upgrades/long-wick.tres) | Hosszú kanóc | Messzebbről is hozzád repülnek a viaszcseppek. | `icon-reach.svg` | **Stat** Reach, **Amount** `0.35` |
 
 ![A szikra kártyája](img/spark-tres.png)
 
@@ -1070,7 +1103,7 @@ Az Inspectorban felül a `WeaponUpgrade` saját mezője áll, alatta az, amit az
    - `TextureRect`, a neve `Icon`, **Custom Minimum Size** `0` és `84`, **Expand Mode** **Ignore Size**, **Stretch Mode** **Keep Aspect Centered**
    - `Label`, a neve `TitleLabel`, középre, **Font Size** `30`, **Font Color** `ffd68a`
    - `Label`, a neve `DescriptionLabel`, középre, **Font Size** `21`, **Autowrap Mode** **Word (Smart)**, **Custom Minimum Size** `224` és `0`
-4. A scriptje (`UpgradeCard.cs`):
+4. A scriptje ([`UpgradeCard.cs`](last-candle/UpgradeCard.cs)):
 
 ```csharp
 using Godot;
@@ -1092,7 +1125,7 @@ public partial class UpgradeCard : Button
 1. Új scene, a gyökere `CanvasLayer`, a neve `UpgradeMenu`. Mentsd el: `upgrade_menu.tscn`. A **Layer** `2`, a **Visible** kikapcsolva, a **Process > Mode** **When Paused**.
 2. Alá ugyanaz a `Shade`, `CenterContainer` és `VBoxContainer`, mint a menüben. A **Separation** itt `24`.
 3. A `VBoxContainer` alá egy `Label`, a **Text** `Mi legyen a viaszból?`, a **Font Size** `44`, középen. Utána egy `HBoxContainer`, a neve `Cards`, egyedi névvel, a **Separation** `20`.
-4. A scriptje (`UpgradeMenu.cs`):
+4. A scriptje ([`UpgradeMenu.cs`](last-candle/UpgradeMenu.cs)) minden fejlesztéshez készít egy kártyát, aztán megállítja a játékot:
 
 ```csharp
 using System.Collections.Generic;
@@ -1126,24 +1159,29 @@ public partial class UpgradeMenu : CanvasLayer
         Show();
         _cards.GetChild<Button>(0).GrabFocus();
     }
+}
+```
 
-    private void Choose(Upgrade upgrade)
+A `GrabFocus` kijelöli az első kártyát. A nyilakkal lépkedhetsz, az Enter vagy a szóköz választ, és az egér is működik.
+
+Választás után minden visszafelé történik, és a hír megy tovább a `Game` felé:
+
+```csharp
+private void Choose(Upgrade upgrade)
+{
+    foreach (Node card in _cards.GetChildren())
     {
-        foreach (Node card in _cards.GetChildren())
-        {
-            card.QueueFree();
-        }
-
-        Hide();
-        GetTree().Paused = false;
-        EmitSignal(SignalName.Chosen, upgrade);
+        card.QueueFree();
     }
+
+    Hide();
+    GetTree().Paused = false;
+    EmitSignal(SignalName.Chosen, upgrade);
 }
 ```
 
 5. Fordíts, a **Card Scene** legyen az `upgrade_card.tscn`. Illeszd be a scene-t a `game.tscn` végére, a `Menu` elé.
 
-- **A `GrabFocus`** kijelöli az első kártyát. A nyilakkal lépkedhetsz, az Enter vagy a szóköz választ, és az egér is működik.
 - **A `QueueFree`** itt nem ízlés dolga. A kártya épp a saját `Pressed` jelzését adja ki. Ha azonnal törölnénk, saját maga alól húznánk ki a talajt, és hibát kapnánk.
 - **Két menü, két réteg.** A `Hud` az 1., a kártyák a 2., a `Menu` a 3. rétegen van. A nagyobb szám kerül felülre.
 
@@ -1177,7 +1215,7 @@ private UpgradeMenu _upgradeMenu;
 private bool _isOver;
 ```
 
-A metódusok:
+A `_Ready` végén a fegyver helyett az első fejlesztést adjuk oda. Nem kell külön ág az induláshoz: a `_firstUpgrade` ugyanazon az úton megy végig, mint a többi.
 
 ```csharp
 public override void _Ready()
@@ -1196,7 +1234,11 @@ public override void _Ready()
 
     OnUpgradeChosen(_firstUpgrade);
 }
+```
 
+Ha megtelt a sáv, jönnek a kártyák. Az `_isOver` azért kell, mert a már elindult cseppek a kialudt gyertyához is odaérnek. Enélkül egy kártya bukkanhatna fel a sötétben.
+
+```csharp
 private void OnDropCollected()
 {
     if (_isOver)
@@ -1226,7 +1268,15 @@ private void OfferUpgrades()
     Random.Shared.Shuffle(available);
     _upgradeMenu.Open(available.Take(Choices));
 }
+```
 
+- **A szintek a `_levels` szótárban vannak**, nem az `Upgrade` resource-ban. Az csak adatlap, közös mindenkinek, és túlélné az éjszakát.
+- **A `GetValueOrDefault`** nullát ad arra, ami még nincs a szótárban. Az a 0. szint.
+- **A `Shuffle` és a `Take`** ismerős az aknakeresőből. Ugyanaz a kártya így nem jöhet kétszer.
+
+A választott kártya szintet lép, és teszi a dolgát. A gyertya kialvása pedig mostantól az `_isOver` mezőt is beállítja:
+
+```csharp
 private void OnUpgradeChosen(Upgrade upgrade)
 {
     _levels[upgrade] = _levels.GetValueOrDefault(upgrade) + 1;
@@ -1243,12 +1293,6 @@ private async void OnCandleBurnedDown()
 
 Fordíts. Az **Upgrades** listába a négy `.tres` kerül, a **First Upgrade** a `spark.tres`.
 
-- **A szintek a `_levels` szótárban vannak**, nem az `Upgrade` resource-ban. Az csak adatlap, közös mindenkinek, és túlélné az éjszakát.
-- **A `GetValueOrDefault`** nullát ad arra, ami még nincs a szótárban. Az a 0. szint.
-- **A `Shuffle` és a `Take`** ismerős az aknakeresőből. Ugyanaz a kártya így nem jöhet kétszer.
-- **Az első szikra is fejlesztés.** Nem kell külön ág az induláshoz: a `_firstUpgrade` ugyanazon az úton megy végig, mint a többi.
-- **Az `_isOver`** azért kell, mert a már elindult cseppek a kialudt gyertyához is odaérnek. Enélkül egy kártya bukkanhatna fel a sötétben.
-
 Futtasd, és gyűjts öt cseppet.
 
 ![Mi legyen a viaszból?](img/cards.png)
@@ -1260,7 +1304,7 @@ A képen már a következő pont fegyverei is ott vannak.
 ### Szentjánosbogarak
 
 1. Új scene, a gyökere `Area2D`, a neve `Firefly`. Mentsd el: `firefly.tscn`. Alá egy `Sprite2D` (`firefly.svg`, **Unshaded** anyag) és egy `CollisionShape2D` (**CircleShape2D**, **Radius** `12`). A **Layer** üres, a **Mask** 2. Script nem kell rá.
-2. Új scene, a gyökere `Node2D`, a neve `FireflyRing`. Mentsd el: `firefly_ring.tscn`. Gyereke nincs. A scriptje (`FireflyRing.cs`):
+2. Új scene, a gyökere `Node2D`, a neve `FireflyRing`. Mentsd el: `firefly_ring.tscn`. Gyereke nincs. A scriptje ([`FireflyRing.cs`](last-candle/FireflyRing.cs)):
 
 ```csharp
 using Godot;
@@ -1312,7 +1356,7 @@ Szintlépéskor az új bogár után mindenki új helyet kap, egyenlő távolság
 
 1. Új scene, a gyökere `Area2D`, a neve `Puddle`. Mentsd el: `puddle.tscn`. Alá egy `Sprite2D` (`puddle.svg`), egy `CollisionShape2D` (**CircleShape2D**, **Radius** `26`) és egy `Timer` (**Wait Time** `0.4`, **Autostart**).
 2. A **Layer** üres, a **Mask** 2. A **Top Level** bekapcsolva, a **Z Index** `-1`: a padló fölött, de mindenki más alatt.
-3. A scriptje (`Puddle.cs`):
+3. A scriptje ([`Puddle.cs`](last-candle/Puddle.cs)):
 
 ```csharp
 using Godot;
@@ -1346,7 +1390,7 @@ public partial class Puddle : Area2D
 }
 ```
 
-4. Új scene, a gyökere `Node2D`, a neve `WaxTrail`. Mentsd el: `wax_trail.tscn`. Alá egy `Timer`, **Autostart** bekapcsolva. A scriptje (`WaxTrail.cs`):
+4. Új scene, a gyökere `Node2D`, a neve `WaxTrail`. Mentsd el: `wax_trail.tscn`. Alá egy `Timer`, **Autostart** bekapcsolva. A scriptje ([`WaxTrail.cs`](last-candle/WaxTrail.cs)):
 
 ```csharp
 using Godot;
@@ -1388,8 +1432,8 @@ A tócsa kétszer annyira a tiéd, ha körbe-körbe mész: aki követ, az végig
 
 | Fájl (`WeaponUpgrade`) | Title | Description | Icon | Weapon Scene |
 |---|---|---|---|---|
-| `firefly.tres` | Szentjánosbogár | Körülötted kering, és megégeti, akihez hozzáér. Szintenként eggyel több. | `firefly.svg` | `firefly_ring.tscn` |
-| `hot-wax.tres` | Forró viasz | Tócsát hagysz magad után. Aki belelép, megbánja. | `puddle.svg` | `wax_trail.tscn` |
+| [`firefly.tres`](last-candle/upgrades/firefly.tres) | Szentjánosbogár | Körülötted kering, és megégeti, akihez hozzáér. Szintenként eggyel több. | `firefly.svg` | `firefly_ring.tscn` |
+| [`hot-wax.tres`](last-candle/upgrades/hot-wax.tres) | Forró viasz | Tócsát hagysz magad után. Aki belelép, megbánja. | `puddle.svg` | `wax_trail.tscn` |
 
 Tedd be mindkettőt a `Game` **Upgrades** listájába, és futtasd. A `Game.cs`, a `Candle.cs` és az `UpgradeMenu.cs` egyetlen betűvel sem változott.
 
@@ -1410,8 +1454,8 @@ Fordíts, és a `kinds` mappába még két `EnemyKind`:
 
 | Fájl | Képek | Eyes | Speed | Health | Damage | Drops | First Hour |
 |---|---|---|---|---|---|---|---|
-| `bat.tres` | `bat-1.svg`, `bat-2.svg`, `10` FPS | `bat-eyes.svg` | `155` | `10` | `8` | `1` | `2` |
-| `spider.tres` | `spider-1.svg`, `spider-2.svg`, `6` FPS | `spider-eyes.svg` | `75` | `40` | `20` | `3` | `4` |
+| [`bat.tres`](last-candle/kinds/bat.tres) | `bat-1.svg`, `bat-2.svg`, `10` FPS | `bat-eyes.svg` | `155` | `10` | `8` | `1` | `2` |
+| [`spider.tres`](last-candle/kinds/spider.tres) | `spider-1.svg`, `spider-2.svg`, `6` FPS | `spider-eyes.svg` | `75` | `40` | `20` | `3` | `4` |
 
 A denevér majdnem olyan gyors, mint te. A pók lassú, de négyet kell belé égetni. Külön-külön egyik sem nagy ügy, együtt viszont szétszakítják a tömeget: elöl a denevérek, hátul a pókok, és közben nincs hová visszafordulni.
 
@@ -1520,6 +1564,8 @@ private double _time;
 private int _hour;
 ```
 
+A `_Ready` a többi `GetNode` mellett megkeresi az új node-okat is. A spawner ezentúl mezőbe kerül, mert később is kell, és ő indítja az első órát:
+
 ```csharp
 public override void _Ready()
 {
@@ -1541,7 +1587,11 @@ public override void _Ready()
     OnUpgradeChosen(_firstUpgrade);
     _spawner.StartHour(0);
 }
+```
 
+**Az óra** mindent percben számol. A `minutes / 60` az eltelt óra, a `minutes % 60` a perc. A `% 24` miatt jön a 23:59 után 0:00. Szünetben az óra is áll, mert a `_Process` is. Külön nem kellett rá gondolni.
+
+```csharp
 public override void _Process(double delta)
 {
     if (_isOver)
@@ -1571,14 +1621,17 @@ private void StartNextHour()
         EndNight();
     }
 }
+```
 
-private async void OnCandleBurnedDown()
-{
-    _isOver = true;
-    await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
-    _menu.ShowEnd("Csonkig égtél", $"{_clockLabel.Text}-ig bírtad.\n{_kills} támadót égettél meg.");
-}
+A vereség felirata mostantól azt is megmondja, meddig bírtad. Az `OnCandleBurnedDown` utolsó sora:
 
+```csharp
+_menu.ShowEnd("Csonkig égtél", $"{_clockLabel.Text}-ig bírtad.\n{_kills} támadót égettél meg.");
+```
+
+**A hajnal.** Az `EndNight` egyszerre szól minden ellenfélnek, és három másodperc alatt fehérre állítja a `Darkness` színét. A fehérrel való szorzás nem változtat semmit, vagyis nappal lesz.
+
+```csharp
 private async void EndNight()
 {
     _isOver = true;
@@ -1590,10 +1643,6 @@ private async void EndNight()
     _menu.ShowEnd("Megvirradt", $"Kitartottál hajnalig.\n{_kills} támadót égettél meg.");
 }
 ```
-
-- **Az óra** mindent percben számol. A `minutes / 60` az eltelt óra, a `minutes % 60` a perc. A `% 24` miatt jön a 23:59 után 0:00.
-- **A szünetben az óra is áll**, mert a `_Process` is. Külön nem kellett rá gondolni.
-- **Az `EndNight`** egyszerre szól minden ellenfélnek, és három másodperc alatt fehérre állítja a `Darkness` színét. A fehérrel való szorzás nem változtat semmit, vagyis nappal lesz.
 
 ![Megvirradt](img/dawn.png)
 
@@ -1620,7 +1669,7 @@ protected virtual Vector2 GetNextVelocity(double delta)
 }
 ```
 
-A `virtual` azt jelenti: így csinálja, aki nem tud jobbat. A `protected` pedig azt, hogy kívülről nem hívható, a leszármazottak viszont látják és átírhatják. A `HawkMoth.cs` pont ezt az egy metódust írja át:
+A `virtual` azt jelenti: így csinálja, aki nem tud jobbat. A `protected` pedig azt, hogy kívülről nem hívható, a leszármazottak viszont látják és átírhatják. A [`HawkMoth.cs`](last-candle/HawkMoth.cs) pont ezt az egy metódust írja át. Előbb az állapotok és a beállításaik:
 
 ```csharp
 using Godot;
@@ -1639,32 +1688,6 @@ public partial class HawkMoth : Enemy
     private double _stateTime;
     private Vector2 _chargeDirection;
 
-    protected override Vector2 GetNextVelocity(double delta)
-    {
-        _stateTime += delta;
-
-        switch (_state)
-        {
-            case MothState.Chasing when _stateTime > _chaseTime:
-                ChangeState(MothState.Aiming);
-                break;
-            case MothState.Aiming when _stateTime > _aimTime:
-                _chargeDirection = GlobalPosition.DirectionTo(Target.GlobalPosition);
-                ChangeState(MothState.Charging);
-                break;
-            case MothState.Charging when _stateTime > _chargeTime:
-                ChangeState(MothState.Chasing);
-                break;
-        }
-
-        return _state switch
-        {
-            MothState.Aiming => Vector2.Zero,
-            MothState.Charging => _chargeDirection * _chargeSpeed,
-            _ => base.GetNextVelocity(delta)
-        };
-    }
-
     private void ChangeState(MothState state)
     {
         _state = state;
@@ -1674,6 +1697,34 @@ public partial class HawkMoth : Enemy
 ```
 
 ![A halálfejes lepke állapotai](img/hawk-moth-states.svg)
+
+```csharp
+protected override Vector2 GetNextVelocity(double delta)
+{
+    _stateTime += delta;
+
+    switch (_state)
+    {
+        case MothState.Chasing when _stateTime > _chaseTime:
+            ChangeState(MothState.Aiming);
+            break;
+        case MothState.Aiming when _stateTime > _aimTime:
+            _chargeDirection = GlobalPosition.DirectionTo(Target.GlobalPosition);
+            ChangeState(MothState.Charging);
+            break;
+        case MothState.Charging when _stateTime > _chargeTime:
+            ChangeState(MothState.Chasing);
+            break;
+    }
+
+    return _state switch
+    {
+        MothState.Aiming => Vector2.Zero,
+        MothState.Charging => _chargeDirection * _chargeSpeed,
+        _ => base.GetNextVelocity(delta)
+    };
+}
+```
 
 Az első `switch` a váltásokról dönt, a második arról, mi a sebesség az adott állapotban. A `base.GetNextVelocity(delta)` az eredeti metódus: amikor csak közeledik, ugyanazt csinálja, mint egy moly.
 
@@ -1691,7 +1742,7 @@ A sárga nevű node-ok az örököltek. Ha holnap az `enemy.tscn` kap egy árny�
 
 > A 3. lépésben azért kell új kör, mert a régi az `enemy.tscn` része. Innen át sem írható, ott pedig minden moly akkora lenne.
 
-A `kinds` mappába `hawk-moth.tres`: **Frames** a `hawk-moth-1.svg` és a `hawk-moth-2.svg`, `7` FPS, **Eyes** `hawk-moth-eyes.svg`, **Speed** `100`, **Health** `600`, **Damage** `45`, **Drops** `30`, **First Hour** `6`.
+A `kinds` mappába [`hawk-moth.tres`](last-candle/kinds/hawk-moth.tres): **Frames** a `hawk-moth-1.svg` és a `hawk-moth-2.svg`, `7` FPS, **Eyes** `hawk-moth-eyes.svg`, **Speed** `100`, **Health** `600`, **Damage** `45`, **Drops** `30`, **First Hour** `6`.
 
 ### Négyet üt az óra
 

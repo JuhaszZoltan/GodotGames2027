@@ -35,7 +35,7 @@ A kocka szabályait nem mi találjuk ki, hanem egy szabadon használható szabá
 
 A történet ott folytatódik, ahol abbahagytuk.
 
-> **Vigyázat:** a rajz megint elárulja, mi történik. Ha előbb játszanál, futtasd a mintaprojektet.
+> **Vigyázat:** a rajz megint elárulja, mi történik. Ha előbb játszanál, futtasd a [mintaprojektet](misty-pass-2).
 
 ![A második rész folyamatábrája](img/story-chart-2.svg)
 
@@ -92,7 +92,7 @@ Mivel változtattunk is rajta, ezt is oda kell írni. Magyarra fordítottuk, és
 |---|---|
 | A játékos maga osztja el a képességeit. | A kaszttal együtt jönnek: a szabálykönyv ajánlott számsora, és hozzá a +2 és a +1, amelyet ott a hős előélete ad. |
 | A gyakorlott hős a próbához külön bónuszt is kap. | Csak a képesség módosítója számít. |
-| A nehézséget és a kudarc árát a mesélő találja ki. | Mindkettő a `story.json` fájlban van. |
+| A nehézséget és a kudarc árát a mesélő találja ki. | Mindkettő a [`story.json`](misty-pass-2/story.json) fájlban van. |
 
 > **Ez nem jogi tanácsadás**, csak eligazodás. Ha egyszer pénzért adsz ki játékot, olvasd el magukat a licenceket is.
 
@@ -114,7 +114,7 @@ Ha nincs meg a saját projekted, a `MISTY-PASS` mappa mintaprojektjéből is ind
 
 ## 5.4. Négy kaszt egy fájlban
 
-A történet JSON-ból jön, a kasztok is onnan fognak. Hozz létre a projekt gyökerében egy `classes.json` fájlt, ugyanúgy, mint annak idején a `story.json`-t:
+A történet JSON-ból jön, a kasztok is onnan fognak. Hozz létre a projekt gyökerében egy [`classes.json`](misty-pass-2/classes.json) fájlt, ugyanúgy, mint annak idején a `story.json`-t:
 
 ```json
 {
@@ -142,7 +142,7 @@ A történet JSON-ból jön, a kasztok is onnan fognak. Hozz létre a projekt gy
 
 ### Közös beolvasó
 
-Két JSON-fájlhoz ugyanaz a szigorú beolvasás kell. Ne másoljuk le, hanem költöztessük át a `Story` osztályból egy sajátba. `JsonFile.cs`:
+Két JSON-fájlhoz ugyanaz a szigorú beolvasás kell. Ne másoljuk le, hanem költöztessük át a `Story` osztályból egy sajátba. [`JsonFile.cs`](misty-pass-2/JsonFile.cs):
 
 ```csharp
 using System.Text.Json;
@@ -168,7 +168,7 @@ public static class JsonFile
 
 A `T` helyére a hívó írja be, mit vár a fájlból. A történetnél ez oldalak szótára, a kasztoknál kasztoké, a beolvasás menete viszont ugyanaz.
 
-A `Story.cs` elejéről most törölhető a `StrictOptions` és három `using` (`System.Text.Json`, `System.Text.Json.Serialization`, `Godot`). A `Load` egy sor lesz:
+A [`Story.cs`](misty-pass-2/Story.cs) elejéről most törölhető a `StrictOptions` és három `using` (`System.Text.Json`, `System.Text.Json.Serialization`, `Godot`). A `Load` egy sor lesz:
 
 ```csharp
 /// <summary>Beolvassa a történetet a story.json fájlból.</summary>
@@ -182,7 +182,7 @@ Fordíts, és futtasd. Ugyanaz a játék, mint eddig, csak a beolvasás költöz
 
 ### A kaszt és a hős
 
-`HeroClass.cs`. Azért nem `Class`, mert a `class` a C#-ban foglalt szó, és egy nagybetűnyi különbség csak összezavarna:
+[`HeroClass.cs`](misty-pass-2/HeroClass.cs). Azért nem `Class`, mert a `class` a C#-ban foglalt szó, és egy nagybetűnyi különbség csak összezavarna:
 
 ```csharp
 using System.Collections.Generic;
@@ -200,7 +200,7 @@ public record HeroClass(string Name, Dictionary<string, int> Abilities)
 }
 ```
 
-`Hero.cs`:
+[`Hero.cs`](misty-pass-2/Hero.cs):
 
 ```csharp
 using Godot;
@@ -246,7 +246,7 @@ public record Choice(
 }
 ```
 
-A `story.json` fájlban cseréld le a `delivered` oldalt, és tedd mögé az öt újat. Az utolsó még befejezés, a következő pontban folytatjuk.
+A `story.json` fájlban cseréld le a `delivered` oldalt. Eddig befejezés volt, most kérdés lesz belőle:
 
 ```json
   "delivered": {
@@ -260,7 +260,11 @@ A `story.json` fájlban cseréld le a `delivered` oldalt, és tedd mögé az öt
       { "text": "Felnézel. Te inkább odafentről tanulnál.", "target": "star", "becomes": "cleric" }
     ]
   },
+```
 
+A négy válasz négy új oldal, rögtön a `delivered` után. A hős ekkor már tudja, kivé vált, itt csak elmeséljük:
+
+```json
   "library": {
     "title": "A könyvtár",
     "image": "library",
@@ -296,7 +300,11 @@ A `story.json` fájlban cseréld le a `delivered` oldalt, és tedd mögé az öt
       { "text": "Visszahunyorítasz.", "target": "morning" }
     ]
   },
+```
 
+Mind a négy út ugyanoda vezet. Ez az oldal még befejezés, a következő pontban folytatjuk:
+
+```json
   "morning": {
     "title": "Reggel",
     "image": "valley",
@@ -321,7 +329,7 @@ Nyisd meg a `game.tscn` scene-t, és tegyél a `TextColumn` alá még egy `Label
 | **Theme Overrides > Colors > Font Color** | `e8cf9a` |
 | **Theme Overrides > Font Sizes > Font Size** | `18` |
 
-A `Game.cs` elejére kell egy `using`, a mezők közé pedig három új sor:
+A [`Game.cs`](misty-pass-2/Game.cs) elejére kell egy `using`, a mezők közé pedig három új sor:
 
 ```csharp
 using System.Linq;
@@ -398,7 +406,7 @@ Futtasd, és nézd meg mind a négy utat. A választásod után megjelenik a hő
 
 ## 5.5. Az első próba
 
-Kocka kell hozzá. `Dice.cs`:
+Kocka kell hozzá. [`Dice.cs`](misty-pass-2/Dice.cs):
 
 ```csharp
 using Godot;
@@ -636,7 +644,11 @@ private void Choose(Choice choice)
         RollCheck(choice);
     }
 }
+```
 
+A dobás új metódus. Összeadja a kockát és a módosítót, összeveti a nehézséggel, és kiírja, mi lett belőle:
+
+```csharp
 private void RollCheck(Choice choice)
 {
     Check check = choice.Check;
@@ -690,7 +702,7 @@ Egy igazi kockánál a legjobb rész az a fél másodperc, amíg még bármi leh
 
 A szám itt még a Godot alapbetűjével látszik. Nem kell átállítani: ha a kocka bekerül a `Game` alá, onnan örökli a témát, és vele az EB Garamondot.
 
-Csatolj scriptet a `Die` node-hoz (`Die.cs`):
+Csatolj scriptet a `Die` node-hoz ([`Die.cs`](misty-pass-2/Die.cs)):
 
 ```csharp
 using System.Threading.Tasks;
@@ -863,7 +875,7 @@ private void AddChoiceButton(Choice choice)
 }
 ```
 
-A `camp` oldal cseréje és az utolsó öt új oldal:
+A `camp` oldal eddig befejezés volt, most ez a tábor. Cseréld le, és tedd utána a két oldalt, ahová vezethet:
 
 ```json
   "camp": {
@@ -893,7 +905,11 @@ A `camp` oldal cseréje és az utolsó öt új oldal:
       { "text": "Zsebre teszed, és körülnézel a szekér mögött.", "target": "cage", "gives": "kulcs" }
     ]
   },
+```
 
+Utánuk jön a ketrec. Itt van mindenkinek saját választása, és itt ér véget a fejezet története:
+
+```json
   "cage": {
     "title": "A ketrec",
     "image": "cage",
@@ -933,6 +949,19 @@ Számold össze, mennyi kód kellett a két új helyszínhez: az `only` miatt eg
 A `FindProblems` eddig oldalakat és tárgyakat keresett. Most már kasztot és képességet is el lehet gépelni, és a `failTarget` is egy oldal neve. Öt majdnem egyforma feltétel helyett legyen egy metódus, amely bármelyik névről megmondja, ismerjük-e:
 
 ```csharp
+private static void AddIfUnknown(
+    HashSet<string> problems, string pageName, string name, ICollection<string> knownNames)
+{
+    if (name is not null && !knownNames.Contains(name))
+    {
+        problems.Add($"{pageName}: ismeretlen név: {name}");
+    }
+}
+```
+
+A `FindProblems` ezzel már csak felsorolás: melyik nevet melyik listában keressük.
+
+```csharp
 /// <summary>Megkeresi a történet elgépelt neveit: oldalt, tárgyat, kasztot, képességet.</summary>
 public static HashSet<string> FindProblems()
 {
@@ -965,15 +994,6 @@ public static HashSet<string> FindProblems()
     }
 
     return problems;
-}
-
-private static void AddIfUnknown(
-    HashSet<string> problems, string pageName, string name, ICollection<string> knownNames)
-{
-    if (name is not null && !knownNames.Contains(name))
-    {
-        problems.Add($"{pageName}: ismeretlen név: {name}");
-    }
 }
 ```
 

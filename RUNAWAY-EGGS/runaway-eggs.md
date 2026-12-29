@@ -46,7 +46,7 @@ A két zöld doboz nem node. A `Level` a pálya, a `Board` a szabályok, és egy
 ## 9.2. Új projekt és beállítások
 
 1. **Project Name:** `RunawayEggs`, **Renderer:** **Compatibility**.
-2. A mintaprojektből másold át az `images`, a `fonts` és a `sounds` mappát, meg az `ice_theme.tres` és a `levels.txt` fájlt.
+2. A [mintaprojektből](runaway-eggs) másold át az `images`, a `fonts` és a `sounds` mappát, meg az [`ice_theme.tres`](runaway-eggs/ice_theme.tres) és a [`levels.txt`](runaway-eggs/levels.txt) fájlt.
 3. **Project Settings > Display > Window**: a **Stretch > Mode** **canvas_items**, a **Stretch > Aspect** **expand**.
 4. **GUI > Theme**: a **Custom** mezőbe az `ice_theme.tres`.
 5. **Rendering > Environment**: a **Default Clear Color** `2f6f92`. Ez a tenger színe, ha valahová nem jutna hullám.
@@ -78,7 +78,7 @@ Az első jégtábla a kezdőképernyőre kerül, és kézzel fested meg.
 4. A **Setup** résznél a **Texture Region Size** `128` és `160`. Ha nem látszik, görgess lejjebb a keskeny panelen, vagy húzd feljebb a tetejét.
 5. A **Paint** gomb mellett van egy három pontos menü, csak a **Setup** résznél látszik. Ebben válaszd: **Create Tiles in Non-Transparent Texture Regions**. (A bal alsó sarokban lévő három pont egy másik menü.) Elkészült a hat csempe.
 6. Válts a **Select** eszközre. Kattints az első hókupacra, aztán **Shift** lenyomásával a másodikra. A **Rendering > Z Index** legyen `1`.
-7. A **Tile Set** mező melletti lefelé nyílnál **Save As…**, a neve `ground.tres`. A játék is ezt használja majd.
+7. A **Tile Set** mező melletti lefelé nyílnál **Save As…**, a neve [`ground.tres`](runaway-eggs/ground.tres). A játék is ezt használja majd.
 
 ![A hat csempéből négy, a hókupacok kijelölve](img/tileset.png)
 
@@ -123,6 +123,8 @@ A jég kivételével ezek nem az én jeleim. A sokobanosok évtizedek óta így 
 A Ködhágó története JSON volt, itt miért nem az? Mert egy pálya *rajz*. A JSON-ban idézőjelek és vesszők közé kerülne minden sor, és pont az veszne el, hogy ránézésre látod.
 
 ### A pálya osztálya
+
+A [`Level.cs`](runaway-eggs/Level.cs) első fele az adatok, és a konstruktor, amely összeszedi őket a szövegből:
 
 ```csharp
 using System;
@@ -170,63 +172,73 @@ public class Level
             throw new FormatException($"„{title}”: {EggStarts.Count} tojás van, de {nests} fészek.");
         }
     }
-
-    /// <summary>Beolvassa az összes pályát. Az üres sor választja el őket, az első soruk a cím.</summary>
-    public static List<Level> LoadAll(string path)
-    {
-        string text = FileAccess.GetFileAsString(path).ReplaceLineEndings("\n");
-        string[] blocks = text.Split("\n\n", StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
-        List<Level> levels = [];
-
-        foreach (string block in blocks)
-        {
-            string[] lines = block.Split('\n');
-            levels.Add(new Level(lines[0].TrimStart(';', ' '), lines[1..]));
-        }
-
-        return levels;
-    }
-
-    /// <summary>A pálya minden mezője, soronként balról jobbra.</summary>
-    public IEnumerable<Vector2I> GetCells()
-    {
-        for (int row = 0; row < Size.Y; row++)
-        {
-            for (int column = 0; column < Size.X; column++)
-            {
-                yield return new Vector2I(column, row);
-            }
-        }
-    }
-
-    public bool IsBank(Vector2I cell)
-    {
-        return GetMark(cell) == '#';
-    }
-
-    public bool IsIce(Vector2I cell)
-    {
-        return GetMark(cell) == '~';
-    }
-
-    public bool IsNest(Vector2I cell)
-    {
-        return GetMark(cell) is '.' or '*' or '+';
-    }
-
-    private char GetMark(Vector2I cell)
-    {
-        bool isInside = cell.Y >= 0 && cell.Y < _rows.Length && cell.X >= 0 && cell.X < _rows[cell.Y].Length;
-        return isInside ? _rows[cell.Y][cell.X] : '#';
-    }
 }
 ```
 
-- **A `LoadAll`** az üres soroknál vágja szét a szöveget. A `ReplaceLineEndings` azért kell, mert a Windows két karakterrel jelöli a sor végét, a Git és a Linux eggyel. Így mindegy, hol mentették a fájlt.
-- **A konstruktor `private`.** Pályát csak a `LoadAll` készíthet, kívülről nem lehet félkészet összerakni.
+- **A konstruktor `private`.** Pályát csak az osztály maga készíthet, kívülről nem lehet félkészet összerakni.
+- **A két `throw`** neked szól, a pályatervezőnek. Három fészekhez négy tojás: ezt a pályát lehetetlen megoldani. Jobb, ha a játék az indításkor megmondja, melyik pályával mi a baj, mint ha a játékos jön rá egy óra múlva.
+
+A beolvasás:
+
+```csharp
+/// <summary>Beolvassa az összes pályát. Az üres sor választja el őket, az első soruk a cím.</summary>
+public static List<Level> LoadAll(string path)
+{
+    string text = FileAccess.GetFileAsString(path).ReplaceLineEndings("\n");
+    string[] blocks = text.Split("\n\n", StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+    List<Level> levels = [];
+
+    foreach (string block in blocks)
+    {
+        string[] lines = block.Split('\n');
+        levels.Add(new Level(lines[0].TrimStart(';', ' '), lines[1..]));
+    }
+
+    return levels;
+}
+```
+
+A `LoadAll` az üres soroknál vágja szét a szöveget. A `ReplaceLineEndings` azért kell, mert a Windows két karakterrel jelöli a sor végét, a Git és a Linux eggyel. Így mindegy, hol mentették a fájlt.
+
+Végül a kérdések, amelyeket egy pályának fel lehet tenni:
+
+```csharp
+/// <summary>A pálya minden mezője, soronként balról jobbra.</summary>
+public IEnumerable<Vector2I> GetCells()
+{
+    for (int row = 0; row < Size.Y; row++)
+    {
+        for (int column = 0; column < Size.X; column++)
+        {
+            yield return new Vector2I(column, row);
+        }
+    }
+}
+
+public bool IsBank(Vector2I cell)
+{
+    return GetMark(cell) == '#';
+}
+
+public bool IsIce(Vector2I cell)
+{
+    return GetMark(cell) == '~';
+}
+
+public bool IsNest(Vector2I cell)
+{
+    return GetMark(cell) is '.' or '*' or '+';
+}
+
+private char GetMark(Vector2I cell)
+{
+    bool isInside = cell.Y >= 0 && cell.Y < _rows.Length && cell.X >= 0 && cell.X < _rows[cell.Y].Length;
+    return isInside ? _rows[cell.Y][cell.X] : '#';
+}
+```
+
 - **A `GetCells`** sorban visszaadja az összes mezőt. A `yield return` nem gyűjt listát: mindig csak a következőt adja oda, aztán megvárja, amíg kérik a többit. A két egymásba ágyazott ciklust így egyetlen helyen kell leírni.
 - **A `GetMark`** a pályán kívül mindenhol hókupacot lát. Emiatt sehol máshol nem kell figyelni rá, hogy le ne lógjunk a széléről.
-- **A két `throw`** neked szól, a pályatervezőnek. Három fészekhez négy tojás: ezt a pályát lehetetlen megoldani. Jobb, ha a játék az indításkor megmondja, melyik pályával mi a baj, mint ha a játékos jön rá egy óra múlva.
 
 ### Kirajzolás
 
@@ -234,7 +246,7 @@ public class Level
 2. Alá egy `TileMapLayer`, a neve `Ground`. A **Tile Set** mezőbe húzd be a `ground.tres` fájlt. Festeni nem kell rá.
 3. Egy `Camera2D`.
 4. Egy `CanvasLayer`, a neve `Hud`, alá egy `Label`, a neve `TitleLabel`, egyedi névvel, a **Font Size** `34`: **Offset Left** `24`, **Top** `14`, **Right** `700`, **Bottom** `54`.
-5. A `Game` scriptje (`Game.cs`):
+5. A `Game` scriptje ([`Game.cs`](runaway-eggs/Game.cs)):
 
 ```csharp
 using Godot;
@@ -266,73 +278,83 @@ public partial class Game : Node2D
         FitCamera();
         GetViewport().SizeChanged += FitCamera;
     }
-
-    private void DrawGround()
-    {
-        foreach (Vector2I cell in _level.GetCells())
-        {
-            if (!IsOpenSea(cell))
-            {
-                _ground.SetCell(cell, 0, new Vector2I((int)GetTile(cell), 0));
-            }
-        }
-    }
-
-    private Tile GetTile(Vector2I cell)
-    {
-        bool isOther = GD.Randf() < 0.5f;
-
-        if (_level.IsBank(cell))
-        {
-            return isOther ? Tile.OtherBank : Tile.Bank;
-        }
-
-        if (_level.IsIce(cell))
-        {
-            return Tile.Ice;
-        }
-
-        if (_level.IsNest(cell))
-        {
-            return Tile.Nest;
-        }
-
-        return isOther ? Tile.OtherSnow : Tile.Snow;
-    }
-
-    /// <summary>Ahol a mező és mind a nyolc szomszédja hókupac, oda senki sem jut el: ott tenger van.</summary>
-    private bool IsOpenSea(Vector2I cell)
-    {
-        for (int row = -1; row <= 1; row++)
-        {
-            for (int column = -1; column <= 1; column++)
-            {
-                if (!_level.IsBank(cell + new Vector2I(column, row)))
-                {
-                    return false;
-                }
-            }
-        }
-
-        return true;
-    }
-
-    /// <summary>A pálya közepére áll, és annyira közelít, hogy az egész beleférjen.</summary>
-    private void FitCamera()
-    {
-        Vector2 size = _level.Size * _ground.TileSet.TileSize;
-        Vector2 room = GetViewportRect().Size - new Vector2(0, HudHeight);
-
-        _camera.Position = size / 2;
-        _camera.Zoom = Vector2.One * Mathf.Min(1, Mathf.Min(room.X / size.X, room.Y / size.Y));
-    }
 }
 ```
 
-- **A `SetCell`** három dolgot kér: melyik mezőbe, melyik képről (`0`, mert csak egy atlaszunk van), és azon hányadik csempe. A `Tile` felsorolás sorrendje ugyanaz, mint a csempéké a képen, ezért a sorszáma egyben az oszlop is.
+A `SizeChanged` akkor szól, ha a játékos átméretezi az ablakot. A kamera azonnal igazodik.
+
+A rajzolás minden mezőnél kiválaszt egy csempét:
+
+```csharp
+private void DrawGround()
+{
+    foreach (Vector2I cell in _level.GetCells())
+    {
+        if (!IsOpenSea(cell))
+        {
+            _ground.SetCell(cell, 0, new Vector2I((int)GetTile(cell), 0));
+        }
+    }
+}
+
+private Tile GetTile(Vector2I cell)
+{
+    bool isOther = GD.Randf() < 0.5f;
+
+    if (_level.IsBank(cell))
+    {
+        return isOther ? Tile.OtherBank : Tile.Bank;
+    }
+
+    if (_level.IsIce(cell))
+    {
+        return Tile.Ice;
+    }
+
+    if (_level.IsNest(cell))
+    {
+        return Tile.Nest;
+    }
+
+    return isOther ? Tile.OtherSnow : Tile.Snow;
+}
+```
+
+A `SetCell` három dolgot kér: melyik mezőbe, melyik képről (`0`, mert csak egy atlaszunk van), és azon hányadik csempe. A `Tile` felsorolás sorrendje ugyanaz, mint a csempéké a képen, ezért a sorszáma egyben az oszlop is.
+
+A hátralévő két metódus a tengert és a kamerát intézi:
+
+```csharp
+/// <summary>Ahol a mező és mind a nyolc szomszédja hókupac, oda senki sem jut el: ott tenger van.</summary>
+private bool IsOpenSea(Vector2I cell)
+{
+    for (int row = -1; row <= 1; row++)
+    {
+        for (int column = -1; column <= 1; column++)
+        {
+            if (!_level.IsBank(cell + new Vector2I(column, row)))
+            {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+/// <summary>A pálya közepére áll, és annyira közelít, hogy az egész beleférjen.</summary>
+private void FitCamera()
+{
+    Vector2 size = _level.Size * _ground.TileSet.TileSize;
+    Vector2 room = GetViewportRect().Size - new Vector2(0, HudHeight);
+
+    _camera.Position = size / 2;
+    _camera.Zoom = Vector2.One * Mathf.Min(1, Mathf.Min(room.X / size.X, room.Y / size.Y));
+}
+```
+
 - **Az `IsOpenSea`** faragja ki a jégtáblát. A szövegben a pálya mindig téglalap, a sarkait `#` tölti ki. Ahol viszont körös-körül minden hókupac, oda a pingvin sosem jut el, tehát fölösleges odarajzolni. Ott marad a tenger.
 - **A `FitCamera`** kiszámolja, mekkora a pálya képpontban, és mennyi hely van rá. A kettő hányadosa a nagyítás. A `Zoom` egynél kisebb értéke távolít.
-- **A `SizeChanged`** akkor szól, ha a játékos átméretezi az ablakot. A kamera azonnal igazodik.
 
 > **Miért `HudHeight = 150`?** Felül van a cím, alul a súgó lesz. A pálya ne lógjon rájuk.
 
@@ -346,7 +368,7 @@ Mielőtt bármi megmozdul, döntsük el, mi *szabad*. Egyetlen lépés, az elej�
 
 ![A TryMove és a Slide](img/try-move-flow.svg)
 
-Ugyanez C#-ban (`Board.cs`):
+Ugyanez C#-ban. A [`Board.cs`](runaway-eggs/Board.cs) azzal kezdődik, ki hol áll:
 
 ```csharp
 using System;
@@ -370,50 +392,60 @@ public class Board
         _eggs = [.. level.EggStarts];
         Penguin = level.PenguinStart;
     }
+}
+```
 
-    /// <summary>Egyet lép, és ha tojás van előtte, megtolja. Hamisat ad, ha nem lehet.</summary>
-    public bool TryMove(Vector2I direction)
+**A tojásoknak sorszámuk van.** A nulladik mindig ugyanaz a tojás, akárhová gurul. Ez a következő pontban lesz fontos.
+
+A lépés:
+
+```csharp
+/// <summary>Egyet lép, és ha tojás van előtte, megtolja. Hamisat ad, ha nem lehet.</summary>
+public bool TryMove(Vector2I direction)
+{
+    Vector2I target = Penguin + direction;
+    int egg = Array.IndexOf(_eggs, target);
+
+    if (_level.IsBank(target) || (egg >= 0 && IsBlocked(target + direction)))
     {
-        Vector2I target = Penguin + direction;
-        int egg = Array.IndexOf(_eggs, target);
-
-        if (_level.IsBank(target) || (egg >= 0 && IsBlocked(target + direction)))
-        {
-            return false;
-        }
-
-        Penguin = target;
-
-        if (egg >= 0)
-        {
-            _eggs[egg] = Slide(target + direction, direction);
-        }
-
-        return true;
+        return false;
     }
 
-    /// <summary>A jégen a tojás addig csúszik, amíg havat nem ér, vagy neki nem megy valaminek.</summary>
-    private Vector2I Slide(Vector2I cell, Vector2I direction)
-    {
-        while (_level.IsIce(cell) && !IsBlocked(cell + direction))
-        {
-            cell += direction;
-        }
+    Penguin = target;
 
-        return cell;
+    if (egg >= 0)
+    {
+        _eggs[egg] = Slide(target + direction, direction);
     }
 
-    private bool IsBlocked(Vector2I cell)
-    {
-        return _level.IsBank(cell) || _eggs.Contains(cell);
-    }
+    return true;
 }
 ```
 
 - **A `TryMove`** előbb minden akadályt megvizsgál, és csak a végén változtat. Félig végrehajtott lépés így nem létezhet.
-- **A `Slide`** az az egy szabály, amely ezt a játékot megkülönbözteti a többi sokobantól. Három sor. Nézd meg, mi történik, ha a tojás havon van: a ciklus egyszer sem fut le, és a tojás ott marad. A hóhoz ezért nem kell külön ág.
 - **Az `Array.IndexOf`** `-1`-et ad, ha azon a mezőn nincs tojás. Ezért hasonlítjuk nullához.
-- **A tojásoknak sorszámuk van.** A nulladik mindig ugyanaz a tojás, akárhová gurul. Ez a következő pontban lesz fontos.
+
+És a csúszás:
+
+```csharp
+/// <summary>A jégen a tojás addig csúszik, amíg havat nem ér, vagy neki nem megy valaminek.</summary>
+private Vector2I Slide(Vector2I cell, Vector2I direction)
+{
+    while (_level.IsIce(cell) && !IsBlocked(cell + direction))
+    {
+        cell += direction;
+    }
+
+    return cell;
+}
+
+private bool IsBlocked(Vector2I cell)
+{
+    return _level.IsBank(cell) || _eggs.Contains(cell);
+}
+```
+
+A `Slide` az az egy szabály, amely ezt a játékot megkülönbözteti a többi sokobantól. Három sor. Nézd meg, mi történik, ha a tojás havon van: a ciklus egyszer sem fut le, és a tojás ott marad. A hóhoz ezért nem kell külön ág.
 
 A `Board` egyedül a `Vector2I` miatt hivatkozik a Godotra. Az csak két szám, a rajzoláshoz semmi köze.
 
@@ -427,7 +459,7 @@ Futtatni most nincs mit. Fordíts, és ha hibátlan, jöhetnek a képek.
 
 1. Új scene, a gyökere **2D Scene**, a neve `Penguin`. Mentsd el: `penguin.tscn`. Az **Ordering > Z Index** `2`: a hókupacok előtt van.
 2. Alá egy `Sprite2D`: **Texture** `penguin-front.svg`, **Position** `0` és `38`, **Offset > Offset** `0` és `-46`.
-3. A scriptje (`Penguin.cs`):
+3. A scriptje ([`Penguin.cs`](runaway-eggs/Penguin.cs)):
 
 ```csharp
 using Godot;
@@ -457,59 +489,69 @@ public partial class Penguin : Node2D
         _place = place;
         Position = place;
     }
-
-    public void LookTowards(Vector2I direction)
-    {
-        _sprite.Texture = direction.Y switch
-        {
-            < 0 => _back,
-            > 0 => _front,
-            _ => _side
-        };
-        _sprite.FlipH = direction.X < 0;
-    }
-
-    public void WalkTo(Vector2 place)
-    {
-        _place = place;
-        _tilt = -_tilt;
-
-        StartTween();
-        _tween.TweenProperty(this, "position", place, StepTime);
-        _tween.Parallel().TweenProperty(_sprite, "rotation_degrees", _tilt, StepTime / 2);
-        _tween.TweenProperty(_sprite, "rotation_degrees", 0, StepTime / 2);
-    }
-
-    /// <summary>Nem fér el: nekidől, és visszalép.</summary>
-    public void Bump(Vector2I direction)
-    {
-        StartTween();
-        _tween.TweenProperty(this, "position", _place + (Vector2)direction * 10, StepTime / 3);
-        _tween.TweenProperty(this, "position", _place, StepTime / 2);
-        _tween.Parallel().TweenProperty(_sprite, "rotation_degrees", 0, StepTime / 2);
-    }
-
-    private void StartTween()
-    {
-        _tween?.Kill();
-        _tween = CreateTween();
-    }
 }
 ```
+
+A `_place` azt jegyzi meg, hol *kell* lennie. A `Position` azt, hol látszik éppen.
+
+Négy metódus mozgatja. Előbb merre néz, és hogyan lép:
+
+```csharp
+public void LookTowards(Vector2I direction)
+{
+    _sprite.Texture = direction.Y switch
+    {
+        < 0 => _back,
+        > 0 => _front,
+        _ => _side
+    };
+    _sprite.FlipH = direction.X < 0;
+}
+
+public void WalkTo(Vector2 place)
+{
+    _place = place;
+    _tilt = -_tilt;
+
+    StartTween();
+    _tween.TweenProperty(this, "position", place, StepTime);
+    _tween.Parallel().TweenProperty(_sprite, "rotation_degrees", _tilt, StepTime / 2);
+    _tween.TweenProperty(_sprite, "rotation_degrees", 0, StepTime / 2);
+}
+```
+
+A `Sprite2D` a pingvin talpánál áll, a kép pedig fölötte van. Ezért ha megdől, a talpa körül billen, nem a hasa körül. Lépésenként egyszer jobbra, egyszer balra: ennyi a totyogás.
+
+Aztán mi történik, ha nem fér el:
+
+```csharp
+/// <summary>Nem fér el: nekidől, és visszalép.</summary>
+public void Bump(Vector2I direction)
+{
+    StartTween();
+    _tween.TweenProperty(this, "position", _place + (Vector2)direction * 10, StepTime / 3);
+    _tween.TweenProperty(this, "position", _place, StepTime / 2);
+    _tween.Parallel().TweenProperty(_sprite, "rotation_degrees", 0, StepTime / 2);
+}
+
+private void StartTween()
+{
+    _tween?.Kill();
+    _tween = CreateTween();
+}
+```
+
+Ha gyorsabban nyomkodod a gombokat, mint ahogy az animáció halad, a `StartTween` leállítja a régit, és az új onnan indul, ahol a kép éppen tart.
 
 4. Fordíts, és töltsd ki a három képet: **Front**, **Back**, **Side**.
 
 ![A pingvin az Inspectorban](img/penguin.png)
 
-A `Sprite2D` a pingvin talpánál áll, a kép pedig fölötte van. Ezért ha megdől, a talpa körül billen, nem a hasa körül. Lépésenként egyszer jobbra, egyszer balra: ennyi a totyogás.
-
-A `_place` azt jegyzi meg, hol *kell* lennie. A `Position` azt, hol látszik éppen. Ha gyorsabban nyomkodod a gombokat, mint ahogy az animáció halad, a `StartTween` leállítja a régit, és az új onnan indul, ahol a kép éppen tart.
-
 ### A tojás
 
 1. Új scene, a gyökere **2D Scene**, a neve `Egg`. Mentsd el: `egg.tscn`. A **Z Index** `1`.
 2. Alá egy `Sprite2D`, a **Texture** `egg-cold.svg`.
-3. A scriptje (`Egg.cs`):
+3. A scriptje ([`Egg.cs`](runaway-eggs/Egg.cs)) ugyanúgy kezdődik, mint a pingviné:
 
 ```csharp
 using Godot;
@@ -538,51 +580,55 @@ public partial class Egg : Node2D
         Position = place;
         _sprite.Texture = isHome ? _warm : _cold;
     }
-
-    /// <summary>Átgurul az új helyére. Ha már ott van, nem csinál semmit.</summary>
-    public void RollTo(Vector2 place, bool isHome)
-    {
-        if (place == _place)
-        {
-            return;
-        }
-
-        float distance = _place.DistanceTo(place);
-        bool isSliding = distance > 100;
-        _place = place;
-        _sprite.Texture = _cold;
-        _sprite.Rotation = 0;
-
-        // Egy mező 0,15 másodperc, mint a pingvin lépése. A hosszú csúszás ennél gyorsabb.
-        double time = Mathf.Min(LongestRoll, 0.07 + distance / 1200);
-
-        _tween?.Kill();
-        _tween = CreateTween();
-        _tween.TweenProperty(this, "position", place, time);
-
-        if (isSliding)
-        {
-            _tween.Parallel().TweenProperty(_sprite, "rotation", Mathf.Tau, time);
-        }
-
-        if (isHome)
-        {
-            _tween.TweenCallback(Callable.From(WarmUp));
-        }
-    }
-
-    private void WarmUp()
-    {
-        _sprite.Texture = _warm;
-    }
 }
 ```
 
-4. Fordíts, és töltsd ki: **Cold** az `egg-cold.svg`, **Warm** az `egg-warm.svg`.
+A `LongestRoll` a hosszú pályák miatt van. A 9.8. pontban a kikelés megvárja, amíg az utolsó tojás is beér, és ehhez tudni kell, legfeljebb mennyi ideig tarthat egy csúszás.
+
+A gurulás:
+
+```csharp
+/// <summary>Átgurul az új helyére. Ha már ott van, nem csinál semmit.</summary>
+public void RollTo(Vector2 place, bool isHome)
+{
+    if (place == _place)
+    {
+        return;
+    }
+
+    float distance = _place.DistanceTo(place);
+    bool isSliding = distance > 100;
+    _place = place;
+    _sprite.Texture = _cold;
+    _sprite.Rotation = 0;
+
+    // Egy mező 0,15 másodperc, mint a pingvin lépése. A hosszú csúszás ennél gyorsabb.
+    double time = Mathf.Min(LongestRoll, 0.07 + distance / 1200);
+
+    _tween?.Kill();
+    _tween = CreateTween();
+    _tween.TweenProperty(this, "position", place, time);
+
+    if (isSliding)
+    {
+        _tween.Parallel().TweenProperty(_sprite, "rotation", Mathf.Tau, time);
+    }
+
+    if (isHome)
+    {
+        _tween.TweenCallback(Callable.From(WarmUp));
+    }
+}
+
+private void WarmUp()
+{
+    _sprite.Texture = _warm;
+}
+```
 
 A `RollTo` megkapja az új helyet, és ha az ugyanaz, mint a régi, nem csinál semmit. Emiatt minden lépés után *minden* tojásnak szólhatunk, nem kell kiválogatni, melyik mozdult meg.
 
-A `LongestRoll` a hosszú pályák miatt van. A 9.8. pontban a kikelés megvárja, amíg az utolsó tojás is beér, és ehhez tudni kell, legfeljebb mennyi ideig tarthat egy csúszás.
+4. Fordíts, és töltsd ki: **Cold** az `egg-cold.svg`, **Warm** az `egg-warm.svg`.
 
 ### A játék
 
@@ -620,7 +666,7 @@ private Board _board;
 private double _pause;
 ```
 
-A `_Ready`, és ami utána jön:
+A `_Ready` mostantól a szabályokat és a képeket is elkészíti. Minden tojás ott kezd, ahol a `Board` szerint áll:
 
 ```csharp
 public override void _Ready()
@@ -639,6 +685,25 @@ public override void _Ready()
     GetViewport().SizeChanged += FitCamera;
 }
 
+private void PlacePieces()
+{
+    _penguin.PlaceAt(_ground.MapToLocal(_board.Penguin));
+
+    foreach (Vector2I cell in _board.Eggs)
+    {
+        Egg egg = _eggScene.Instantiate<Egg>();
+        GetNode("Eggs").AddChild(egg);
+        egg.PlaceAt(_ground.MapToLocal(cell), _level.IsNest(cell));
+        _eggs.Add(egg);
+    }
+}
+```
+
+A `MapToLocal` a mezőből képpontot csinál, és a mező közepét adja.
+
+A billentyűk:
+
+```csharp
 public override void _Process(double delta)
 {
     _pause -= delta;
@@ -655,7 +720,13 @@ public override void _Process(double delta)
         }
     }
 }
+```
 
+**A `_pause` a lenyomva tartásé.** Az első lépés azonnal megtörténik. Ha a gomb negyed másodperc múlva is le van nyomva, onnantól folyamatosan megy, 0,15 másodpercenként. A külön, hosszabb első szünet miatt egy lassabb koppintás is csak egy lépés.
+
+És maga a lépés:
+
+```csharp
 private void Step(Vector2I direction)
 {
     _penguin.LookTowards(direction);
@@ -680,26 +751,11 @@ private void ShowBoard()
         _eggs[i].RollTo(_ground.MapToLocal(cell), _level.IsNest(cell));
     }
 }
-
-private void PlacePieces()
-{
-    _penguin.PlaceAt(_ground.MapToLocal(_board.Penguin));
-
-    foreach (Vector2I cell in _board.Eggs)
-    {
-        Egg egg = _eggScene.Instantiate<Egg>();
-        GetNode("Eggs").AddChild(egg);
-        egg.PlaceAt(_ground.MapToLocal(cell), _level.IsNest(cell));
-        _eggs.Add(egg);
-    }
-}
 ```
 
-Fordíts, és az **Egg Scene** legyen az `egg.tscn`.
+**A `Step` sorrendje a lényeg.** Előbb a `Board` lép, azonnal. Utána a `ShowBoard` szól minden képnek, hogy hol a helye. A kép siet a szabályok után, és sosem fordítva. Így akármilyen gyorsan nyomkodsz, a játék nem téved el.
 
-- **A `Step` sorrendje a lényeg.** Előbb a `Board` lép, azonnal. Utána a `ShowBoard` szól minden képnek, hogy hol a helye. A kép siet a szabályok után, és sosem fordítva. Így akármilyen gyorsan nyomkodsz, a játék nem téved el.
-- **A `MapToLocal`** a mezőből képpontot csinál, és a mező közepét adja.
-- **A `_pause` a lenyomva tartásé.** Az első lépés azonnal megtörténik. Ha a gomb negyed másodperc múlva is le van nyomva, onnantól folyamatosan megy, 0,15 másodpercenként. A külön, hosszabb első szünet miatt egy lassabb koppintás is csak egy lépés.
+Fordíts, és az **Egg Scene** legyen az `egg.tscn`.
 
 Futtasd (**F6**), és told be az első tojást. Sapkát kap.
 
@@ -887,31 +943,27 @@ _solvedLabel = GetNode<Label>("%SolvedLabel");
 _solvedPanel = GetNode<PanelContainer>("%SolvedPanel");
 ```
 
-A metódusok:
+Megoldott pályán már nem lehet lépni. A `_Process` első sora alá:
 
 ```csharp
-public override void _Process(double delta)
+if (_isSolved)
 {
-    _pause -= delta;
-
-    if (_isSolved)
-    {
-        return;
-    }
-
-    foreach ((string action, Vector2I direction) in Directions)
-    {
-        bool isFirst = Input.IsActionJustPressed(action);
-
-        if (isFirst || (Input.IsActionPressed(action) && _pause <= 0))
-        {
-            _pause = isFirst ? FirstPause : Penguin.StepTime;
-            Step(direction);
-            return;
-        }
-    }
+    return;
 }
+```
 
+A `Step` végére pedig a kérdés, amelyik minden sikeres lépés után jár:
+
+```csharp
+if (_board.IsSolved)
+{
+    Finish();
+}
+```
+
+A többi billentyűnek is két élete van, egy játék közben, egy utána:
+
+```csharp
 public override void _UnhandledInput(InputEvent @event)
 {
     if (_isSolved)
@@ -931,25 +983,11 @@ public override void _UnhandledInput(InputEvent @event)
         ShowBoard();
     }
 }
+```
 
-private void Step(Vector2I direction)
-{
-    _penguin.LookTowards(direction);
+A befejezés két új metódus:
 
-    if (!_board.TryMove(direction))
-    {
-        _penguin.Bump(direction);
-        return;
-    }
-
-    ShowBoard();
-
-    if (_board.IsSolved)
-    {
-        Finish();
-    }
-}
-
+```csharp
 private void Finish()
 {
     _isSolved = true;
@@ -987,57 +1025,22 @@ A Flappyban a rekord `static` mezőben élte túl az újratöltést. Egyetlen sz
 
 ![Autoload és scene](img/autoload.svg)
 
-A mentés a Snake `SaveData` osztálya, egyetlen új tulajdonsággal (`SaveData.cs`):
+A mentést nem írjuk meg még egyszer. Másold át a Snake projektjéből a [`SaveData.cs`](../SNAKE/snake/SaveData.cs) fájlt. A `BestScore` és a `SkinIndex` helyére egyetlen új tulajdonság kerül:
+
+```csharp
+/// <summary>A megoldott pályák címe, és hogy hány lépés volt a legkevesebb.</summary>
+public Dictionary<string, int> BestMoves { get; set; } = [];
+```
+
+A szótár miatt a fájl elejére ez is kell:
 
 ```csharp
 using System.Collections.Generic;
-using System.Text.Json;
-using Godot;
-
-/// <summary>Ami két indítás között is megmarad. A lemezen egy JSON-fájl.</summary>
-public class SaveData
-{
-    private const string FilePath = "user://save.json";
-
-    /// <summary>A megoldott pályák címe, és hogy hány lépés volt a legkevesebb.</summary>
-    public Dictionary<string, int> BestMoves { get; set; } = [];
-
-    /// <summary>Beolvassa a mentést. Ha nincs, vagy sérült, tiszta lappal indul.</summary>
-    public static SaveData Load()
-    {
-        if (!FileAccess.FileExists(FilePath))
-        {
-            return new SaveData();
-        }
-
-        try
-        {
-            string json = FileAccess.GetFileAsString(FilePath);
-            return JsonSerializer.Deserialize<SaveData>(json) ?? new SaveData();
-        }
-        catch (JsonException exception)
-        {
-            GD.PushWarning($"Sérült a mentés, új kezdődik. {exception.Message}");
-            return new SaveData();
-        }
-    }
-
-    public void Save()
-    {
-        using FileAccess file = FileAccess.Open(FilePath, FileAccess.ModeFlags.Write);
-
-        if (file is null)
-        {
-            GD.PushWarning($"Nem sikerült menteni: {FileAccess.GetOpenError()}");
-            return;
-        }
-
-        file.StoreString(JsonSerializer.Serialize(this));
-    }
-}
 ```
 
-És aki mindenre emlékszik (`Progress.cs`):
+A beolvasás és a mentés változtatás nélkül jó, mert a `JsonSerializer` a szótárt is ismeri.
+
+És aki mindenre emlékszik ([`Progress.cs`](runaway-eggs/Progress.cs)):
 
 ```csharp
 using System.Collections.Generic;
@@ -1194,7 +1197,7 @@ public bool IsOpen(Level level)
 
 ![A level_menu.tscn](img/menu-tree.png)
 
-A képen lévő `Snowfall` a következő pontban készül el. A `LevelMenu` scriptje (`LevelMenu.cs`):
+A képen lévő `Snowfall` a következő pontban készül el. A `LevelMenu` scriptje ([`LevelMenu.cs`](runaway-eggs/LevelMenu.cs)):
 
 ```csharp
 using System.Linq;
@@ -1233,61 +1236,73 @@ public partial class LevelMenu : Node2D
             GetNode<Label>("%StoryLabel").Text = $"Mind a {_progress.Chicks} megvan.\nMost már csak tüsszenteni nem szabad.";
         }
     }
+}
+```
 
-    private void AddButton(int index)
+A `GetRowLength` a saját pályáidra gondol. Hat gomb és tizenkét fióka mindenképp kerül egy sorba, de ha több van belőlük, inkább szélesebb lesz a sor, hogy kettőben elférjenek.
+
+```csharp
+/// <summary>Hány dolog kerül egymás mellé, ha két sorba kell kiférniük?</summary>
+private static int GetRowLength(int count)
+{
+    return (count + 1) / 2;
+}
+```
+
+Egy gomb, és amit csinál:
+
+```csharp
+private void AddButton(int index)
+{
+    Level level = _progress.Levels[index];
+    Button button = _buttonScene.Instantiate<Button>();
+
+    button.Text = $"{index + 1}";
+    button.Icon = _progress.IsSolved(level) ? _chick : null;
+    button.Disabled = !_progress.IsOpen(level);
+    button.FocusEntered += () => ShowLevel(level);
+    button.MouseEntered += button.GrabFocus;
+    button.Pressed += () => StartLevel(index);
+
+    _buttons.AddChild(button);
+}
+
+private void ShowLevel(Level level)
+{
+    int best = _progress.GetBestMoves(level);
+    _levelLabel.Text = best > 0 ? $"{level.Title} (legjobb: {best} lépés)" : level.Title;
+}
+
+private void StartLevel(int index)
+{
+    _progress.CurrentIndex = index;
+    GetTree().ChangeSceneToFile("res://game.tscn");
+}
+```
+
+**A `MouseEntered += button.GrabFocus`** miatt az egér és a nyilak ugyanazt a kijelölést mozgatják. A pálya címét így elég egyetlen eseményre, a `FocusEntered`-re kiírni.
+
+Végül a fiókák:
+
+```csharp
+/// <summary>A kikelt fiókák két sorban állnak a jégtáblán.</summary>
+private void ShowChicks()
+{
+    Node2D chicks = GetNode<Node2D>("Chicks");
+    int chicksInRow = Mathf.Max(12, GetRowLength(_progress.Chicks));
+
+    for (int i = 0; i < _progress.Chicks; i++)
     {
-        Level level = _progress.Levels[index];
-        Button button = _buttonScene.Instantiate<Button>();
-
-        button.Text = $"{index + 1}";
-        button.Icon = _progress.IsSolved(level) ? _chick : null;
-        button.Disabled = !_progress.IsOpen(level);
-        button.FocusEntered += () => ShowLevel(level);
-        button.MouseEntered += button.GrabFocus;
-        button.Pressed += () => StartLevel(index);
-
-        _buttons.AddChild(button);
-    }
-
-    private void ShowLevel(Level level)
-    {
-        int best = _progress.GetBestMoves(level);
-        _levelLabel.Text = best > 0 ? $"{level.Title} (legjobb: {best} lépés)" : level.Title;
-    }
-
-    private void StartLevel(int index)
-    {
-        _progress.CurrentIndex = index;
-        GetTree().ChangeSceneToFile("res://game.tscn");
-    }
-
-    /// <summary>A kikelt fiókák két sorban állnak a jégtáblán.</summary>
-    private void ShowChicks()
-    {
-        Node2D chicks = GetNode<Node2D>("Chicks");
-        int chicksInRow = Mathf.Max(12, GetRowLength(_progress.Chicks));
-
-        for (int i = 0; i < _progress.Chicks; i++)
-        {
-            Vector2 place = new(i % chicksInRow * ChickRowWidth / chicksInRow, i / chicksInRow * 46);
-            Vector2 mess = new(GD.RandRange(-9, 9), GD.RandRange(-6, 6));
-            chicks.AddChild(new Sprite2D { Texture = _chick, Position = place + mess });
-        }
-    }
-
-    /// <summary>Hány dolog kerül egymás mellé, ha két sorba kell kiférniük?</summary>
-    private static int GetRowLength(int count)
-    {
-        return (count + 1) / 2;
+        Vector2 place = new(i % chicksInRow * ChickRowWidth / chicksInRow, i / chicksInRow * 46);
+        Vector2 mess = new(GD.RandRange(-9, 9), GD.RandRange(-6, 6));
+        chicks.AddChild(new Sprite2D { Texture = _chick, Position = place + mess });
     }
 }
 ```
 
-Fordíts, a **Button Scene** a `level_button.tscn`, a **Chick** a `chick.svg`.
+A `ShowChicks` minden megmentett fiókát kirak a jégtáblára, kis rendetlenséggel. Ez a játék igazi pontszáma. Egy szám is lehetne, de huszonnégy fiókát jobb nézni.
 
-- **A `MouseEntered += button.GrabFocus`** miatt az egér és a nyilak ugyanazt a kijelölést mozgatják. A pálya címét így elég egyetlen eseményre, a `FocusEntered`-re kiírni.
-- **A `GetRowLength`** a saját pályáidra gondol. Hat gomb és tizenkét fióka mindenképp kerül egy sorba, de ha több van belőlük, inkább szélesebb lesz a sor, hogy kettőben elférjenek.
-- **A `ShowChicks`** minden megmentett fiókát kirak a jégtáblára, kis rendetlenséggel. Ez a játék igazi pontszáma. Egy szám is lehetne, de huszonnégy fiókát jobb nézni.
+Fordíts, a **Button Scene** a `level_button.tscn`, a **Chick** a `chick.svg`.
 
 ### Oda és vissza
 
@@ -1400,7 +1415,7 @@ Néhány tanács, a saját káromon:
 - **Egy pálya egy ötlet.** Az ötödik azt mutatja meg, hogy a jég csúszik. A hetedikben az a kérdés, melyik tojás mehet előre. Ha két új dolog van egyszerre, a játékos egyiket sem érti meg.
 - **Játszd végig te is.** Nem elég, ha megoldhatónak látszik.
 
-A tizenkét pályát egy kis program ellenőrizte: az összes lehetséges állást végignézte, és megkereste a legrövidebb utat. Az első hét lépés, az utolsó kilencven. Ha valamelyiken végleg elakadtál, a mintaprojekt `solutions.txt` fájljában ott a megoldás.
+A tizenkét pályát egy kis program ellenőrizte: az összes lehetséges állást végignézte, és megkereste a legrövidebb utat. Az első hét lépés, az utolsó kilencven. Ha valamelyiken végleg elakadtál, a mintaprojekt [`solutions.txt`](runaway-eggs/solutions.txt) fájljában ott a megoldás.
 
 ## Próbáld ki
 

@@ -80,7 +80,7 @@ A Ponggal készen vagyunk, a Sokobannal viszont van egy buktató. Exportáld a `
 
 A címképernyő megvan, a pályák gombjai nincsenek sehol. A szerkesztőben minden jól működött.
 
-A Godot azt csomagolja be, amit ismer: scene-eket, képeket, hangokat, betűtípusokat, `.json` fájlokat. A pályáink viszont a `levels.txt` fájlban vannak, és a `.txt` nem ilyen. A Godot nem szól érte, a program pedig csak annyit lát, hogy üres a fájl.
+A Godot azt csomagolja be, amit ismer: scene-eket, képeket, hangokat, betűtípusokat, `.json` fájlokat. A pályáink viszont a [`levels.txt`](../RUNAWAY-EGGS/runaway-eggs/levels.txt) fájlban vannak, és a `.txt` nem ilyen. A Godot nem szól érte, a program pedig csak annyit lát, hogy üres a fájl.
 
 Meg kell mondani neki:
 

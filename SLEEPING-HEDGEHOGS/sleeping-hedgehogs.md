@@ -45,7 +45,7 @@ A `Garden` a szabályokat ismeri. Nem node, nincs képe, nem ismeri a Godotot se
 ## 7.2. Új projekt és beállítások
 
 1. **Project Name:** `SleepingHedgehogs`, **Renderer:** **Compatibility**.
-2. A mintaprojektből másold át az `images`, a `fonts` és a `sounds` mappát, meg a `garden_theme.tres` fájlt.
+2. A [mintaprojektből](sleeping-hedgehogs) másold át az `images`, a `fonts` és a `sounds` mappát, meg a [`garden_theme.tres`](sleeping-hedgehogs/garden_theme.tres) fájlt.
 3. **Project Settings > Display > Window**: a **Stretch > Mode** legyen **canvas_items**, a **Stretch > Aspect** **expand**.
 4. **Project Settings > GUI > Theme**: a **Custom** mezőbe húzd be a `garden_theme.tres` fájlt.
 
@@ -58,7 +58,7 @@ A Ködhágóban a gyökér node kapta a témát. Itt az egész projekt: minden f
 
 ### Egy kupac
 
-Új C#-fájl a projektben, `Cell.cs`. A Godotban: **FileSystem** ablak, jobb gomb, **Create New > Script…**, vagy a Visual Studióban **Add > Class…**. Ez sima osztály, nem node, ezért nincs `partial`, és nincs őse:
+Új C#-fájl a projektben, [`Cell.cs`](sleeping-hedgehogs/Cell.cs). A Godotban: **FileSystem** ablak, jobb gomb, **Create New > Script…**, vagy a Visual Studióban **Add > Class…**. Ez sima osztály, nem node, ezért nincs `partial`, és nincs őse:
 
 ```csharp
 /// <summary>Egy kupac avar, és ami alatta van.</summary>
@@ -74,7 +74,7 @@ public class Cell(int column, int row)
 }
 ```
 
-És egy `GardenSize.cs`, ennyi az egész:
+És egy [`GardenSize.cs`](sleeping-hedgehogs/GardenSize.cs), ennyi az egész:
 
 ```csharp
 /// <summary>Mekkora kertben játszunk.</summary>
@@ -83,7 +83,7 @@ public record GardenSize(string Name, int Columns, int Rows, int Hedgehogs);
 
 ### A kert
 
-A `Garden.cs` egyelőre csak kupacokat rak le:
+A [`Garden.cs`](sleeping-hedgehogs/Garden.cs) egyelőre csak kupacokat rak le:
 
 ```csharp
 using System.Collections.Generic;
@@ -237,7 +237,11 @@ public List<Cell> Rake(Cell cell)
 
     return raked;
 }
+```
 
+A sünök csak az első gereblyézéskor bújnak el, ezért nem lehet rögtön rájuk lépni. A `Clear` a kupac eltakarítása:
+
+```csharp
 private void Clear(Cell cell, List<Cell> raked)
 {
     if (cell.IsRaked)
@@ -272,7 +276,7 @@ A `Rake` listát ad vissza: ezek a mezők kerültek elő. Most legfeljebb egy il
 
 A kattintást mindig a legfelső `Control` kapja meg. Az avar képe viszont négy képponttal túllóg a mezőn, bele a szomszédba. A 3. lépés nélkül a mezők szélén néha a szomszéd kupacot gereblyéznéd el. Az **Ignore** azt jelenti: az egér vegye úgy, hogy ott sincs. Így csak a `Tile` 48 × 48-as négyzete számít. A `Label` alapból ilyen.
 
-A `Tile` scriptje (`Tile.cs`):
+A `Tile` scriptje ([`Tile.cs`](sleeping-hedgehogs/Tile.cs)), egyelőre a mezőkkel és a `_Ready` metódussal:
 
 ```csharp
 using Godot;
@@ -305,38 +309,47 @@ public partial class Tile : Control
         MouseEntered += () => _leaves.SelfModulate = Colors.White * 1.2f;
         MouseExited += () => _leaves.SelfModulate = Colors.White;
     }
+}
+```
 
-    public override void _GuiInput(InputEvent @event)
+- **A `MouseEntered` és a `MouseExited`** jelzésre világosodik ki az avar. Az `1.2`-szeres fehér minden színt egy kicsit felerősít.
+- **A negyed fordulatok** miatt három rajzból tizenkettő lesz.
+
+A kattintás:
+
+```csharp
+public override void _GuiInput(InputEvent @event)
+{
+    if (@event is not InputEventMouseButton { Pressed: true } click)
     {
-        if (@event is not InputEventMouseButton { Pressed: true } click)
-        {
-            return;
-        }
-
-        if (click.ButtonIndex == MouseButton.Left)
-        {
-            EmitSignal(SignalName.Raked);
-        }
+        return;
     }
 
-    /// <summary>Az avar eltűnik, és előkerül a szám.</summary>
-    public void Clear(int hedgehogsAround)
+    if (click.ButtonIndex == MouseButton.Left)
     {
-        if (hedgehogsAround > 0)
-        {
-            _numberLabel.Text = hedgehogsAround.ToString();
-            _numberLabel.AddThemeColorOverride("font_color", NumberColors[hedgehogsAround - 1]);
-        }
-
-        _leaves.Hide();
+        EmitSignal(SignalName.Raked);
     }
 }
 ```
 
 - **A `_GuiInput`** csak az ezen a mezőn történt eseményeket kapja meg. Az `_UnhandledInput` mindenről tud, ott nekünk kellene kiszámolni, melyik mező fölött jár az egér.
 - **Az `is not … { Pressed: true } click`** egyszerre három dolgot intéz: egérgomb volt-e, lenyomták-e, és ha igen, `click` néven használható. Az egér mozgása és a gomb felengedése itt kiesik.
-- **A `MouseEntered` és a `MouseExited`** jelzésre világosodik ki az avar. Az `1.2`-szeres fehér minden színt egy kicsit felerősít.
-- **A negyed fordulatok** miatt három rajzból tizenkettő lesz.
+
+Végül az, amit a mezőnek kívülről mondanak majd:
+
+```csharp
+/// <summary>Az avar eltűnik, és előkerül a szám.</summary>
+public void Clear(int hedgehogsAround)
+{
+    if (hedgehogsAround > 0)
+    {
+        _numberLabel.Text = hedgehogsAround.ToString();
+        _numberLabel.AddThemeColorOverride("font_color", NumberColors[hedgehogsAround - 1]);
+    }
+
+    _leaves.Hide();
+}
+```
 
 Fordíts, és a **Leaf Piles** tömbbe tedd be a három `leaves` képet.
 
@@ -344,7 +357,7 @@ Fordíts, és a **Leaf Piles** tömbbe tedd be a három `leaves` képet.
 
 1. A `game.tscn` scene-ben a `Background` alá (testvérnek) egy `CenterContainer`, **Full Rect**, de az **Offset Top** `72`: fölötte lesz a fejléc.
 2. A `CenterContainer` alá egy `GridContainer`, a neve `TileGrid`, egyedi névvel. A **Theme Overrides > Constants** alatt a **H Separation** és a **V Separation** `0`.
-3. Script a `Game` node-ra (`Game.cs`):
+3. Script a `Game` node-ra ([`Game.cs`](sleeping-hedgehogs/Game.cs)):
 
 ```csharp
 using System.Collections.Generic;
@@ -379,20 +392,24 @@ public partial class Game : Control
             _tiles[cell] = tile;
         }
     }
-
-    private void OnTileRaked(Cell cell)
-    {
-        foreach (Cell other in _garden.Rake(cell))
-        {
-            _tiles[other].Clear(other.HedgehogsAround);
-        }
-    }
 }
 ```
 
 4. Fordíts, és húzd a `tile.tscn` fájlt a **Tile Scene** mezőre.
 
 A `GridContainer` csak annyit tud, hány oszlop van. Balról jobbra pakol, és ha betelt a sor, újat kezd. A `Cells` lista pont ebben a sorrendben készült.
+
+Még egy metódus kell, amely a kattintásra válaszol:
+
+```csharp
+private void OnTileRaked(Cell cell)
+{
+    foreach (Cell other in _garden.Rake(cell))
+    {
+        _tiles[other].Clear(other.HedgehogsAround);
+    }
+}
+```
 
 A `_tiles` szótárban a kupachoz tartozik a mező a képernyőn. A `Garden` kupacokat ad vissza, a szótár megmondja, melyik képet kell hozzá frissíteni.
 
@@ -499,62 +516,19 @@ A `Cell.cs` új tulajdonsága:
 public bool HasSign { get; set; }
 ```
 
-A `Garden.cs`-ben a táblás kupachoz a gereblye nem nyúl. Két feltétel bővül, és jön egy új metódus:
+A `Garden.cs`-ben a táblás kupachoz a gereblye nem nyúl. A `Rake` és a `Clear` első feltétele bővül:
 
 ```csharp
-/// <summary>Elgereblyézi a kupacot, és visszaadja az összes mezőt, amely előkerült.</summary>
-public List<Cell> Rake(Cell cell)
-{
-    List<Cell> raked = [];
+if (IsOver || cell.HasSign)
+```
 
-    if (IsOver || cell.HasSign)
-    {
-        return raked;
-    }
+```csharp
+if (cell.IsRaked || cell.HasSign)
+```
 
-    if (State == GardenState.Untouched)
-    {
-        HideHedgehogs(cell);
-        State = GardenState.Raking;
-    }
+És jön egy új metódus:
 
-    if (cell.HasHedgehog)
-    {
-        State = GardenState.WokenUp;
-        return raked;
-    }
-
-    Clear(cell, raked);
-
-    if (Cells.All(other => other.IsRaked || other.HasHedgehog))
-    {
-        State = GardenState.Tidy;
-    }
-
-    return raked;
-}
-
-private void Clear(Cell cell, List<Cell> raked)
-{
-    if (cell.IsRaked || cell.HasSign)
-    {
-        return;
-    }
-
-    cell.IsRaked = true;
-    raked.Add(cell);
-
-    if (cell.HedgehogsAround > 0)
-    {
-        return;
-    }
-
-    foreach (Cell neighbour in GetNeighbours(cell))
-    {
-        Clear(neighbour, raked);
-    }
-}
-
+```csharp
 /// <summary>Kiteszi vagy elveszi a táblát. Igazat ad, ha ez sikerült.</summary>
 public bool ToggleSign(Cell cell)
 {
@@ -756,7 +730,7 @@ private HBoxContainer _sizeButtons;
 private double _time;
 ```
 
-A metódusok:
+A `_Ready` a kertek listájából készíti a gombokat:
 
 ```csharp
 public override void _Ready()
@@ -779,7 +753,11 @@ public override void _Ready()
 
     CreateTiles(Sizes[0]);
 }
+```
 
+Az óra csak `Raking` állapotban jár. Az első kattintásig áll, a végén magától megáll.
+
+```csharp
 public override void _Process(double delta)
 {
     if (_garden.State == GardenState.Raking)
@@ -788,7 +766,11 @@ public override void _Process(double delta)
         _timeLabel.Text = $"{(int)_time / 60}:{(int)_time % 60:00}";
     }
 }
+```
 
+**Új kert.** A `CreateTiles` először eltakarítja az előzőt, aztán újat épít. Az induláskor is ő rakja le az első kertet, hogy az üzenet mögött már látszódjon valami.
+
+```csharp
 private void StartGarden(GardenSize size)
 {
     _messageScreen.Hide();
@@ -820,7 +802,11 @@ private void CreateTiles(GardenSize size)
     _timeLabel.Text = "0:00";
     ShowHedgehogCount();
 }
+```
 
+**Kattintás.** Az `OnTileRaked` elején az `IsOver` azért kell, hogy a játék vége után ne induljon el újra a befejezés.
+
+```csharp
 private void OnTileRaked(Cell cell)
 {
     if (_garden.IsOver)
@@ -847,7 +833,11 @@ private void OnTileSignToggled(Cell cell)
         ShowHedgehogCount();
     }
 }
+```
 
+**A vége.** Az `EndGarden` két másodpercet vár az üzenettel. Ennyi idő jár a sünöknek, hogy szemrehányóan nézzenek.
+
+```csharp
 private async void EndGarden(Cell lastCell)
 {
     bool isTidy = _garden.State == GardenState.Tidy;
@@ -870,17 +860,16 @@ private async void EndGarden(Cell lastCell)
         : "Most mindenki téged néz.";
     _messageScreen.Show();
 }
+```
 
+És a fejlécben lévő szám:
+
+```csharp
 private void ShowHedgehogCount()
 {
     _hedgehogLabel.Text = _garden.HedgehogsWithoutSign.ToString();
 }
 ```
-
-- **A `CreateTiles`** először eltakarítja az előző kertet, aztán újat épít. Az induláskor is ő rakja le az első kertet, hogy az üzenet mögött már látszódjon valami.
-- **Az óra** csak `Raking` állapotban jár. Az első kattintásig áll, a végén magától megáll.
-- **Az `OnTileRaked`** elején az `IsOver` azért kell, hogy a játék vége után ne induljon el újra a befejezés.
-- **Az `EndGarden`** két másodpercet vár az üzenettel. Ennyi idő jár a sünöknek, hogy szemrehányóan nézzenek.
 
 Futtasd, és kattints szándékosan egy sünre. Aztán próbáld meg úgy, hogy mindenki aludjon tovább.
 
@@ -944,7 +933,7 @@ dotnet add reference ../sleeping-hedgehogs/SleepingHedgehogs.csproj
 
 A **mellé** fontos. A Godot-projekt minden `.cs` fájlt lefordít, ami a mappájában van, a teszteket is, és azokhoz neki nincs meg az xUnit.
 
-A `UnitTest1.cs` helyett legyen egy `GardenTests.cs`:
+A `UnitTest1.cs` helyett legyen egy [`GardenTests.cs`](sleeping-hedgehogs-tests/GardenTests.cs):
 
 ```csharp
 namespace SleepingHedgehogsTests;
@@ -971,37 +960,41 @@ public class GardenTests
         garden.Rake(garden.Cells[0]);
         Assert.Equal(Size.Hedgehogs, garden.Cells.Count(cell => cell.HasHedgehog));
     }
-
-    [Fact]
-    public void GardenIsTidyWhenOnlyHedgehogsRemain()
-    {
-        Garden garden = new(Size);
-        garden.Rake(garden.Cells[0]);
-
-        foreach (Cell cell in garden.Cells.Where(cell => !cell.HasHedgehog))
-        {
-            garden.Rake(cell);
-        }
-
-        Assert.Equal(GardenState.Tidy, garden.State);
-    }
-
-    [Fact]
-    public void SignProtectsTheHedgehog()
-    {
-        Garden garden = new(Size);
-        garden.Rake(garden.Cells[0]);
-        Cell hedgehog = garden.Cells.First(cell => cell.HasHedgehog);
-
-        garden.ToggleSign(hedgehog);
-        garden.Rake(hedgehog);
-
-        Assert.NotEqual(GardenState.WokenUp, garden.State);
-    }
 }
 ```
 
-A `[Fact]` jelöli a teszteket, az `Assert` pedig ellenőriz. Futtatás:
+A `[Fact]` jelöli a teszteket, az `Assert` pedig ellenőriz. Még kettő kell, az osztály végére. Az egyik végigjátszik egy egész kertet, a másik azt nézi, véd-e a tábla:
+
+```csharp
+[Fact]
+public void GardenIsTidyWhenOnlyHedgehogsRemain()
+{
+    Garden garden = new(Size);
+    garden.Rake(garden.Cells[0]);
+
+    foreach (Cell cell in garden.Cells.Where(cell => !cell.HasHedgehog))
+    {
+        garden.Rake(cell);
+    }
+
+    Assert.Equal(GardenState.Tidy, garden.State);
+}
+
+[Fact]
+public void SignProtectsTheHedgehog()
+{
+    Garden garden = new(Size);
+    garden.Rake(garden.Cells[0]);
+    Cell hedgehog = garden.Cells.First(cell => cell.HasHedgehog);
+
+    garden.ToggleSign(hedgehog);
+    garden.Rake(hedgehog);
+
+    Assert.NotEqual(GardenState.WokenUp, garden.State);
+}
+```
+
+Futtatás:
 
 ```text
 dotnet test
