@@ -1,0 +1,16 @@
+<Project>
+  <!-- Másold a projekt mappájába, a .csproj mellé. Csak a kész .exe exportálásakor számít, a szerkesztőben semmit sem változtat. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'ExportRelease'">
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <_EnableConsumingManagedCodeFromNativeHosting>true</_EnableConsumingManagedCodeFromNativeHosting>
+  </PropertyGroup>
+
+  <!-- A te kódodból semmi nem maradhat ki. -->
+  <Target Name="KeepTheWholeGame" AfterTargets="PrepareForILLink">
+    <ItemGroup>
+      <TrimmerRootAssembly Update="@(TrimmerRootAssembly)" RootMode="All" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GAMES_DIR = ROOT / "tools/games"
 LICENSES_DIR = ROOT / "SHARE-YOUR-GAME/licenses"
+TRIMMING = ROOT / "SHARE-YOUR-GAME/trimming/Directory.Build.props"
 GODOT = os.environ.get("GODOT", "godot")
 
 # mappa: (a program neve, cím, irányítás)
@@ -33,6 +34,9 @@ GAMES = {
     "EAT-SOME-MORE/eat-some-more": ("EatSomeMore", "Egyél még!", "Bal gomb: kártya, mező, nagymama. Jobb gomb: mégsem."),
     "REST-IN-PEACE/rest-in-peace": ("RestInPeace", "Nyugodj már békében!", "Egér: a lapot felfelé húzva játszod ki. A jelvények és a lapok fölött megállva magyarázat jelenik meg."),
 }
+
+# Ezekből kimarad a .NET nem használt része (A.8.), így a zip harmadával kisebb. Csak végigpróbált játék kerüljön ide.
+TRIMMED = {"CowInvaders"}
 
 SRD = ("Szabályok: This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the "
        "Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons "
@@ -104,6 +108,9 @@ def export(folder, version, work):
     text = re.sub(r'config/name=".*"', f'config/name="{title}"\nrun/max_fps=240', text)
     settings.write_text(text, encoding="utf-8", newline="\n")
     (project / "export_presets.cfg").write_text(PRESET.format(version=version, title=title), encoding="utf-8")
+
+    if name in TRIMMED:
+        shutil.copy(TRIMMING, project)
 
     code, log = run("dotnet", "build", "-v", "q", cwd=project)
     if code == 0:

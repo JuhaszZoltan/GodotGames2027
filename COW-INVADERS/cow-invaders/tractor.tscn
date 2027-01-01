@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://chef7chs7f7on" path="res://sounds/corn.wav" id="4"]
 
 [sub_resource type="RectangleShape2D" id="s"]
-size = Vector2(64, 40)
+size = Vector2(64, 48)
 
 [node name="Tractor" type="Area2D" unique_id=278994091]
 collision_mask = 0
@@ -15,13 +15,14 @@ _cornScene = ExtResource("3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=649764471]
 texture = ExtResource("2")
+offset = Vector2(-10, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=887614654]
-position = Vector2(0, 8)
+position = Vector2(0, 12)
 shape = SubResource("s")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1334103586]
-position = Vector2(0, -40)
+position = Vector2(0, -36)
 
 [node name="CornSound" type="AudioStreamPlayer" parent="." unique_id=1225684452]
 stream = ExtResource("4")

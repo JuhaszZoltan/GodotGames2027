@@ -4,6 +4,23 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) mintájá
 
 ## [Unreleased]
 
+## [0.14.3] – 2027-01-01
+
+A Nem adjuk Riskát! traktora oldalról látszik, és arra néz, amerre megy.
+
+### Új
+
+- A.8. Trimming: hogyan lesz a 75 MB-os játékból 49, és mire kell vigyázni. A hozzá való fájl: `SHARE-YOUR-GAME/trimming/Directory.Build.props`.
+- 0.8. Az első commit előtt kell egy név és egy e-mail-cím, a branch neve pedig `main` legyen
+
+### Változott
+
+- 6.3. Új, oldalnézeti traktor. Balra a rajz tükörképe látszik (`Scale`), és a kép a kukoricaágyú csöve körül fordul (**Offset**), így fordulás közben sem ugrik el a célzás.
+- 6.4. A `_Ready` és a `_PhysicsProcess` új sorai külön szerepelnek, nem a teljes metódus
+- 6. fejezet: új képek a játékról
+
+A Windowson indítható játékok közül egyedül a CowInvaders új, és ez már trimminggel készült. A többi zip a 0.14.0-s kiadásé.
+
 ## [0.14.2] – 2026-12-29
 
 Mind a tizennégy játék újra felépült a szerkesztőben, lépésről lépésre, csak a szöveg alapján. Ezek azok a helyek, ahol a szöveg nem volt elég.
@@ -84,6 +101,7 @@ Az első kiadás: a jegyzet I. része.
 - 5. A Ködhágó 2.: hős és kocka (kasztok, próbák, licencek, stáblista)
 - Mindegyik mellett ott a kész Godot-projekt (Godot 4.8, .NET 10), és minden játék letölthető Windowson indítható változatban is. A Ködhágó két része egyetlen játék.
 
+[0.14.3]: https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.14.3
 [0.14.2]: https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.14.2
 [0.14.1]: https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.14.1
 [0.14.0]: https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.14.0

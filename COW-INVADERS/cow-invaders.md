@@ -64,8 +64,8 @@ A 4. lépés a pixeles rajzok miatt kell. Ha a képet nagyítani kell, a Godot a
 ## 6.3. A traktor
 
 1. Új scene, a gyökere `Area2D`, a neve `Tractor`. Mentsd el: `tractor.tscn`.
-2. Alá egy `Sprite2D`, a **Texture** a `tractor.svg`.
-3. És egy `CollisionShape2D`: **RectangleShape2D**, a **Size** `64` és `40`, a **Position** `0` és `8`.
+2. Alá egy `Sprite2D`, a **Texture** a `tractor.svg`, az **Offset** `-10` és `0`.
+3. És egy `CollisionShape2D`: **RectangleShape2D**, a **Size** `64` és `48`, a **Position** `0` és `12`.
 4. Csatolj hozzá scriptet ([`Tractor.cs`](cow-invaders/Tractor.cs)):
 
 ```csharp
@@ -79,16 +79,33 @@ public partial class Tractor : Area2D
     private const float LeftEdge = 48f;
     private const float RightEdge = 1104f;
 
+    private Sprite2D _sprite;
+
+    public override void _Ready()
+    {
+        _sprite = GetNode<Sprite2D>("Sprite2D");
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         float direction = Input.GetAxis("move_left", "move_right");
         float x = Position.X + direction * _speed * (float)delta;
         Position = new Vector2(Mathf.Clamp(x, LeftEdge, RightEdge), Position.Y);
+
+        if (direction != 0f)
+        {
+            // Arra néz, amerre megy: balra a rajz tükörképe látszik.
+            _sprite.Scale = new Vector2(Mathf.Sign(direction), 1f);
+        }
     }
 }
 ```
 
-Illeszd be a `game.tscn` scene-be, a **Position** `576` és `556`. Futtasd (**F5**, **Select Current**), és gurulj végig a réten.
+Illeszd be a `game.tscn` scene-be, a **Position** `576` és `548`. Futtasd (**F5**, **Select Current**), és gurulj végig a réten, oda és vissza.
+
+**Egy rajz, két irány.** A `tractor.svg` jobbra néz, balra néző változata nincs. Nem is kell: a `Scale` a kép méretét szorozza, és a `-1` ugyanakkorára hagyja, csak vízszintesen átfordítja. A `Mathf.Sign` a szám előjelét adja, itt `1` vagy `-1` lesz belőle. Ha egyik gombot sem nyomod, a `direction` nulla, és a traktor arra néz tovább, amerre utoljára ment.
+
+Az **Offset** a képet tolja odébb a node-on belül, hogy a kukoricaágyú csöve kerüljön pont középre. A traktor így a cső körül fordul meg. Enélkül minden forduláskor odébb ugrana az a pont, ahonnan lősz, és nehéz lenne célozni. A `Sprite2D`-nek van **Flip H** kapcsolója is, de az csak a rajzot tükrözi, az **Offset** értékét nem.
 
 A Pong ütője `CharacterBody2D` volt, mert a labdának le kellett pattannia róla. A traktorról semmi nem pattan le. Elég, ha érzékeljük, hogy eltalálták, erre pedig az `Area2D` való. A pálya szélén a `Mathf.Clamp` állítja meg.
 
@@ -159,24 +176,18 @@ A `Tractor.cs` elejére egy signal, és három új mező:
 private Marker2D _muzzle;
 ```
 
-És két metódus:
+A `_Ready` végére egy sor:
 
 ```csharp
-public override void _Ready()
-{
-    _muzzle = GetNode<Marker2D>("Muzzle");
-}
+_muzzle = GetNode<Marker2D>("Muzzle");
+```
 
-public override void _PhysicsProcess(double delta)
-{
-    float direction = Input.GetAxis("move_left", "move_right");
-    float x = Position.X + direction * _speed * (float)delta;
-    Position = new Vector2(Mathf.Clamp(x, LeftEdge, RightEdge), Position.Y);
+A `_PhysicsProcess` végére pedig a lövés:
 
-    if (Input.IsActionJustPressed("shoot") && GetTree().GetNodeCountInGroup("corn") < _maxCorn)
-    {
-        EmitSignal(SignalName.Fired, _cornScene, _muzzle.GlobalPosition);
-    }
+```csharp
+if (Input.IsActionJustPressed("shoot") && GetTree().GetNodeCountInGroup("corn") < _maxCorn)
+{
+    EmitSignal(SignalName.Fired, _cornScene, _muzzle.GlobalPosition);
 }
 ```
 
@@ -186,8 +197,12 @@ A signal most két dolgot visz magával: a kilőtt scene-t és a helyét. A zár
 
 A `tractor.tscn` scene-ben:
 
-1. A `Tractor` alá kerüljön egy `Marker2D`, a neve `Muzzle`, a **Position** `0` és `-40`. Ez a cső vége.
+1. A `Tractor` alá kerüljön egy `Marker2D`, a neve `Muzzle`, a **Position** `0` és `-36`. Ez a cső vége.
 2. Fordíts egyet, és húzd a `corn.tscn` fájlt a **Corn Scene** mezőre.
+
+![A Muzzle a cső végén, alatta a node közepe](img/muzzle.png)
+
+A két tengely a node közepén metszi egymást, ezért van a cső a függőleges vonalon. Az ütközési téglalap nem fordul együtt a képpel, de mivel középen áll, mindkét irányban jó helyen van.
 
 A `game.tscn` scene-ben a `Tractor` fölé tegyél egy `Node2D` node-ot, a neve `Shots`. Aztán csatolj scriptet a `Game` node-hoz ([`Game.cs`](cow-invaders/Game.cs)):
 
@@ -1423,6 +1438,7 @@ A többit írd meg egyedül, és hasonlítsd össze a mintaprojekttel.
 
 ## Ellenőrizd
 
+- ☐ A traktor arra néz, amerre utoljára ment, és mindkét irányban a csövéből lő.
 - ☐ Egyszerre legfeljebb két kukorica van a levegőben, és a traktor gurulása nem téríti el őket.
 - ☐ A saját lövésed nem találja el a traktort, az űrlényeké nem találja el őket.
 - ☐ A raj akkor is a kép széléig megy, ha a szélső oszlopai elfogytak.

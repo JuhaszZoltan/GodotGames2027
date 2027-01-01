@@ -83,7 +83,7 @@ stream = ExtResource("16")
 [node name="Shots" type="Node2D" parent="." unique_id=196955369]
 
 [node name="Tractor" parent="." unique_id=735790039 instance=ExtResource("3")]
-position = Vector2(576, 556)
+position = Vector2(576, 548)
 
 [node name="MotherShipStart" type="Marker2D" parent="." unique_id=1288443531]
 position = Vector2(-60, 84)

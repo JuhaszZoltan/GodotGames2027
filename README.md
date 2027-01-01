@@ -4,7 +4,7 @@ Jegyzet kezdőknek: minden fejezet egy kész kis játék, más műfajban és má
 
 Minden játéknak saját mappája van. Benne a fejezet szövege (`.md`), a képei (`img`) és a kész Godot-projekt. A szövegben a kód magyarázott darabokban jön, a fájlnevek pedig a kész projekt fájljára mutatnak. A Godotban a projektet a Project Manager **Import** gombjával nyitod meg, a benne lévő `project.godot` fájlt kiválasztva. Az első megnyitáskor a Godot feldolgozza a képeket és a betűtípusokat. Közben az **Output** ablakban megjelenhet néhány piros sor, a következő megnyitáskor már nem lesz ott.
 
-**Verzió:** [0.14.2](https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.14.2) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [0.14.3](https://github.com/JuhaszZoltan/GodotGames2027/releases/tag/v0.14.3) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 Legfrissebb verzió: https://github.com/JuhaszZoltan/GodotGames2027/releases/latest
 
@@ -54,6 +54,7 @@ A „kész” fejezet megírt és kipróbált szöveg, lektorálásra vár.
 - **Alegreya** (`REST-IN-PEACE`): betűtípus, © 2011 The Alegreya Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL-Alegreya.txt`).
 - **VT323** (`SOCK-LAUNDRY`): betűtípus, © 2011 The VT323 Project Authors, SIL Open Font License 1.1. A licenc szövege a betűtípus mellett van (`OFL.txt`).
 - **SRD 5.2.1** (`MISTY-PASS-2`, `MISTY-PASS-3`, `MISTY-PASS-4`): a kasztok, a képességek, a próbák és a harc szabályai, egyszerűsítve és magyarra fordítva. This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
+- **A traktor** (`COW-INVADERS`): [Kaszap Katinka](https://www.deviantart.com/auroradragonart) koncepciórajza alapján készült, személyes hozzájárulásával.
 - Minden más rajz, hang és szöveg (a Ködhágó története és jelenetképei, a többi játék rajzai és hangjai) ehhez a jegyzethez készült. Az aknakereső záró dallama és a temetőben az elalvás hangja Johannes Brahms bölcsődala (1868), közkincs.
 
 ## A PDF elkészítése

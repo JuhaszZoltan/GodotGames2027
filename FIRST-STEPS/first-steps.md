@@ -244,10 +244,19 @@ A Godot a projekt létrehozásakor két fájlt tett a mappába. A `.gitignore` a
 A repót neked kell létrehoznod. Nyiss egy parancssort a projekt mappájában, vagyis ott, ahol a `project.godot` van:
 
 ```text
-git init
+git init -b main
 git add .
 git commit -m "Forgó robot"
 ```
+
+Ha a harmadik parancsra `Author identity unknown` a válasz, a Git még nem tudja, ki vagy. Gépenként egyszer kell megmondani neki, utána add ki újra a `git commit` parancsot:
+
+```text
+git config --global user.name "A neved"
+git config --global user.email "te@example.com"
+```
+
+Ez a név és cím minden commitba bekerül. Ha a projektet nyilvános helyre is feltöltöd, bárki láthatja. A feltöltésről a [GitHub-útmutató](https://github.com/JuhaszZoltan/GitHubGuide2026) szól.
 
 Innentől a Visual Studióban is dolgozhatsz vele: a **View > Git Changes** ablak a scene-ek és a képek változásait is mutatja, nem csak a kódét.
 

@@ -12,6 +12,7 @@ Kódot most nem írunk. Kattintani fogunk, és közben kiderül, mit kell egy j�
 | **export template** | A Godot szerkesztő nélküli változata. Csak futtatni tud, ebbe kerül bele a játékod. |
 | **export preset** | Az exportálás elmentett beállításai egy rendszerhez, például a Windowshoz. |
 | **PCK** | Egyetlen fájl, amelyben a játékod összes scene-je, képe és hangja benne van. |
+| **trimming** | A kész programból kimarad a .NET-nek az a része, amelyet nem használ. |
 
 ## A.1. A terv
 
@@ -19,7 +20,7 @@ Kódot most nem írunk. Kattintani fogunk, és közben kiderül, mit kell egy j�
 
 Az eredmény egy `.exe` és egy mappa. A mappában van a lefordított C#-kódod, és mellette az egész .NET, ezért a barátodnak semmit sem kell telepítenie.
 
-> **Miért ekkora?** Egy exportált Pong nagyjából 190 MB, zipben 75. A labda és a két ütő ebből pár kilobájt, a többi a Godot és a .NET. A nagyobb játékaink sem lesznek sokkal nagyobbak.
+> **Miért ekkora?** Egy exportált Pong nagyjából 190 MB, zipben 75. A labda és a két ütő ebből pár kilobájt, a többi a Godot és a .NET. A nagyobb játékaink sem lesznek sokkal nagyobbak. Az A.8. pontban lefaragunk belőle.
 
 **Mi nem fér bele?** Weboldalra C#-os projektet a Godot 4 egyelőre nem tud exportálni. Telefonra igen, de ahhoz külön eszközök kellenek. Mi a Windowsnál maradunk.
 
@@ -130,13 +131,61 @@ Az útvonalat beírhatod az Intéző címsorába. Ugyanezt nyitja meg a **Projec
 
 Van itt még valami hasznos, a `logs` mappa. A `godot.log` fájlban a legutóbbi futás üzenetei vannak, a hibákkal együtt. Ha a barátod azt írja, hogy „nálam nem indul”, ezt a fájlt kérd el tőle.
 
+## A.8. Kisebb csomag: trimming
+
+A 75 MB-os Pong-zip fele a Godot, a másik fele a .NET. Abban viszont rengeteg olyasmi van, amihez egy játék hozzá sem nyúl: webes kapcsolatok, XML, titkosítás. A **trimming** (*nyesés*) exportáláskor végignézi, mire van tényleg szükség, és a többit kihagyja. A zip így nagyjából 49 MB.
+
+Nem kötelező. A játék nem lesz tőle gyorsabb, csak kisebb.
+
+1. Másold a [`Directory.Build.props`](trimming/Directory.Build.props) fájlt a projekt mappájába, a `.csproj` mellé. Ezt is a `SHARE-YOUR-GAME` mappában találod, a `trimming` mappában.
+2. Exportáld újra a játékot egy új, üres mappába.
+3. Nézd meg a `data_…` mappa tulajdonságait: 80 MB helyett már csak 27.
+4. Játszd végig az exportált játékot.
+
+A `dotnet` minden fordításkor megnézi, van-e a projekt mellett ilyen nevű fájl. Ha van, úgy veszi, mintha a tartalma a `.csproj` elején állna:
+
+```xml
+<Project>
+  <!-- Másold a projekt mappájába, a .csproj mellé. Csak a kész .exe exportálásakor számít, a szerkesztőben semmit sem változtat. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'ExportRelease'">
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <_EnableConsumingManagedCodeFromNativeHosting>true</_EnableConsumingManagedCodeFromNativeHosting>
+  </PropertyGroup>
+
+  <!-- A te kódodból semmi nem maradhat ki. -->
+  <Target Name="KeepTheWholeGame" AfterTargets="PrepareForILLink">
+    <ItemGroup>
+      <TrimmerRootAssembly Update="@(TrimmerRootAssembly)" RootMode="All" />
+    </ItemGroup>
+  </Target>
+</Project>
+```
+
+| Sor | Miért kell? |
+|---|---|
+| `Condition` | Csak az **Export With Debug** pipa nélküli exportnál számít. A szerkesztőből ugyanúgy futtatsz, mint eddig. |
+| `PublishTrimmed` | Ez kapcsolja be a trimminget. |
+| `TrimMode` | A `partial` csak azokhoz a könyvtárakhoz nyúl, amelyeket a készítőik felkészítettek rá. A .NET saját könyvtárai ilyenek, a Godoté nem. |
+| `JsonSerializerIsReflectionEnabledByDefault` | A trimming alapból letiltja a `JsonSerializer` egyszerű használatát. Ebben a jegyzetben a mentések is azzal készülnek. |
+| `_EnableConsumingManagedCodeFromNativeHosting` | A Godot nem C#-ban íródott, kívülről szólítja meg a kódodat. A trimming ezt az utat is lezárná. |
+| `KeepTheWholeGame` | A trimming a program kezdőpontjától, a `Main` metódustól indulva keresi, mi kell. Egy Godot-játékban nincs `Main`, ezért megmondjuk neki, hogy a te kódodból mindent tartson meg. |
+
+**Mi romolhat el?** A trimming a kódot nézi, nem a futását. Ha a programod csak futás közben, a neve alapján keres meg egy osztályt (*reflection*), a trimming nem tudja, hogy arra szükség lesz. A hiba ráadásul csak az exportált játékban jön elő, a szerkesztőben soha. Ezért van ott a 4. lépés.
+
+Az aláhúzásjellel kezdődő név azt jelzi, hogy ez a .NET belső kapcsolója, és egy későbbi változatban eltűnhet. Ha egyszer gond lenne vele, töröld a fájlt, és exportálj újra. Minden olyan lesz, mint előtte.
+
+> **Nem maradhatna ki az egész .NET?** Egy WinForms-programnál igen: ha a gépen nincs .NET, induláskor egy ablak felajánlja a letöltését. A Godot viszont csak a saját `data_…` mappájában keresi, ezért mindig mellé kell csomagolni.
+
 ## Próbáld ki
 
 1. Másold át az exportált mappát egy pendrive-ra, és indítsd el egy olyan gépen, amelyen nincs Godot.
 2. Nevezd át a `data_…` mappát, és indítsd el a játékot. Mit ír ki? Nevezd vissza.
 3. Cseréld le a projekt ikonját egy saját képre, és exportáld újra. Hol látszik az új ikon?
 4. Kapcsold ki az **Embed PCK** beállítást, és exportálj egy másik mappába. Mi lett más?
-5. Exportáld a 0. fejezet `FirstSteps` projektjét az **Export With Debug** pipával, és indítsd el a `FirstSteps.console.exe` fájlt. Megvan a robot üzenete?
+5. Exportáld a Pongot trimminggel és anélkül is. Mely fájlok hiányoznak a kisebbik `data_…` mappából?
+6. Exportáld a 0. fejezet `FirstSteps` projektjét az **Export With Debug** pipával, és indítsd el a `FirstSteps.console.exe` fájlt. Megvan a robot üzenete?
 
 ## Ellenőrizd
 
@@ -156,6 +205,7 @@ Van itt még valami hasznos, a `logs` mappa. A `godot.log` fájlban a legutóbbi
 | `Unable to find the .NET assemblies directory.` | Az `.exe` mellől hiányzik a `data_…` mappa. | A két dolgot mindig együtt másold. |
 | A pályák, a szövegek vagy más adatok hiányoznak. | Olyan fájlban vannak, amelyet a Godot nem ismer. | A **Resources** fül szűrőjébe: `*.txt`, vagy ami kell. |
 | Elindul, és rögtön bezárul. | Hiba van az induláskor. | Nézd meg a `godot.log` fájlt, vagy exportáld az **Export With Debug** pipával. |
+| Trimminggel nem indul, vagy máshogy működik, mint a szerkesztőben. | Kimaradt valami, amire szükség van. | Töröld a `Directory.Build.props` fájlt, és exportálj újra. |
 | Az `.exe` ikonja a régi. | A Windows megjegyzi az ikonokat. | Másold a fájlt egy másik mappába, vagy adj neki új nevet. |
 
 ## Ha tovább építenéd
@@ -171,3 +221,4 @@ Van itt még valami hasznos, a `logs` mappa. A `godot.log` fájlban a legutóbbi
 - [Exporting for Windows](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_windows.html): ikon, digitális aláírás
 - [Complying with licenses](https://docs.godotengine.org/en/4.8/about/complying_with_licenses.html): mit kér a Godot a kész játékodtól
 - [Data paths](https://docs.godotengine.org/en/4.8/tutorials/io/data_paths.html): a `res://` és a `user://` részletesen
+- [Trim self-contained deployments](https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/trim-self-contained): a trimming részletesen, a .NET dokumentációjában
