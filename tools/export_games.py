@@ -40,6 +40,12 @@ SRD = ("Szabályok: This work includes material from the System Reference Docume
        "Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. "
        "A szabályokat egyszerűsítve és magyarra fordítva használjuk.\r\n")
 
+TRACTOR = ("A traktor Kaszap Katinka (https://www.deviantart.com/auroradragonart) koncepciórajza alapján készült, "
+           "személyes hozzájárulásával.\r\n")
+
+# ami csak egy-egy játék readme.txt fájljába kell
+CREDITS = {"MistyPass": SRD, "CowInvaders": TRACTOR}
+
 PRESET = """[preset.0]
 name="Windows Desktop"
 platform="Windows Desktop"
@@ -80,7 +86,7 @@ A játék kódja: MIT (licenses mappa, LICENSE-CODE). A rajzok, a hangok és a s
 https://creativecommons.org/licenses/by-nc-sa/4.0/deed.hu
 A Godot Engine, a .NET és a betűtípus licence szintén a licenses mappában van.
 Godot-logó az induláskor: © 2017 Andrea Calabró, CC BY 4.0.
-{srd}"""
+{credits}"""
 
 
 def run(*command, cwd=None):
@@ -121,7 +127,7 @@ def export(folder, version, work):
     for font_license in project.glob("fonts/OFL*.txt"):
         shutil.copy(font_license, package / f"licenses/font-{font_license.name.lower()}")
     readme = README.format(name=name, title=title, version=version, controls=controls,
-                           srd=SRD if name == "MistyPass" else "")
+                           credits=CREDITS.get(name, ""))
     (package / "readme.txt").write_text(readme.replace("\r\n", "\n"), encoding="utf-8", newline="\r\n")
     target = ROOT / "release" / f"{name}-v{version}-win-x64"
     shutil.make_archive(str(target), "zip", package)

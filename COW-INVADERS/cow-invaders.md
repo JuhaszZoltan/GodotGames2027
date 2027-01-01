@@ -202,7 +202,7 @@ A `tractor.tscn` scene-ben:
 
 ![A Muzzle a cső végén, alatta a node közepe](img/muzzle.png)
 
-A két tengely a node közepén metszi egymást, ezért van a cső a függőleges vonalon. Az ütközési téglalap nem fordul együtt a képpel, de mivel középen áll, mindkét irányban jó helyen van.
+A két tengely a node közepén metszi egymást, ezért van a cső a függőleges vonalon. Az ütközési téglalap nem fordul együtt a képpel, de mivel középen áll, mindkét irányban jó helyen van. A hátsó kerék egy része kilóg belőle. Ez a játékosnak kedvez: amit a sugár épp csak súrol, az nem találat.
 
 A `game.tscn` scene-ben a `Tractor` fölé tegyél egy `Node2D` node-ot, a neve `Shots`. Aztán csatolj scriptet a `Game` node-hoz ([`Game.cs`](cow-invaders/Game.cs)):
 

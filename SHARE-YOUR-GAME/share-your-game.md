@@ -138,8 +138,8 @@ A 75 MB-os Pong-zip fele a Godot, a másik fele a .NET. Abban viszont rengeteg o
 Nem kötelező. A játék nem lesz tőle gyorsabb, csak kisebb.
 
 1. Másold a [`Directory.Build.props`](trimming/Directory.Build.props) fájlt a projekt mappájába, a `.csproj` mellé. Ezt is a `SHARE-YOUR-GAME` mappában találod, a `trimming` mappában.
-2. Exportáld újra a játékot egy új, üres mappába.
-3. Nézd meg a `data_…` mappa tulajdonságait: 80 MB helyett már csak 27.
+2. Exportáld újra a játékot egy új, üres mappába, megint az **Export With Debug** pipa nélkül. Pipával is elkészül, csak ugyanakkora marad.
+3. Nézd meg a `data_…` mappa tulajdonságait: 83 MB helyett már csak 26.
 4. Játszd végig az exportált játékot.
 
 A `dotnet` minden fordításkor megnézi, van-e a projekt mellett ilyen nevű fájl. Ha van, úgy veszi, mintha a tartalma a `.csproj` elején állna:
@@ -173,6 +173,8 @@ A `dotnet` minden fordításkor megnézi, van-e a projekt mellett ilyen nevű f�
 | `KeepTheWholeGame` | A trimming a program kezdőpontjától, a `Main` metódustól indulva keresi, mi kell. Egy Godot-játékban nincs `Main`, ezért megmondjuk neki, hogy a te kódodból mindent tartson meg. |
 
 **Mi romolhat el?** A trimming a kódot nézi, nem a futását. Ha a programod csak futás közben, a neve alapján keres meg egy osztályt (*reflection*), a trimming nem tudja, hogy arra szükség lesz. A hiba ráadásul csak az exportált játékban jön elő, a szerkesztőben soha. Ezért van ott a 4. lépés.
+
+A fordító az `IL2026` és az `IL2104` kódú figyelmeztetéssel szól, ha ilyen helyet lát. A mi játékainknál is ad ilyet. Ez várható, az export ettől még elkészül.
 
 Az aláhúzásjellel kezdődő név azt jelzi, hogy ez a .NET belső kapcsolója, és egy későbbi változatban eltűnhet. Ha egyszer gond lenne vele, töröld a fájlt, és exportálj újra. Minden olyan lesz, mint előtte.
 
