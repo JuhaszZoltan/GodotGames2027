@@ -19,7 +19,7 @@ A Nem adjuk Riskát! traktora oldalról látszik, és arra néz, amerre megy.
 - 6.4. A `_Ready` és a `_PhysicsProcess` új sorai külön szerepelnek, nem a teljes metódus
 - 6. fejezet: új képek a játékról
 
-A Windowson indítható játékok közül egyedül a CowInvaders új, és ez már trimminggel készült. A többi zip a 0.14.0-s kiadásé.
+A Windowson indítható játékok mind trimminggel készültek, ezért egy zip 75 MB helyett nagyjából 50. A CowInvaders kivételével a játékok maguk nem változtak.
 
 ## [0.14.2] – 2026-12-29
 
