@@ -35,9 +35,6 @@ GAMES = {
     "REST-IN-PEACE/rest-in-peace": ("RestInPeace", "Nyugodj már békében!", "Egér: a lapot felfelé húzva játszod ki. A jelvények és a lapok fölött megállva magyarázat jelenik meg."),
 }
 
-# Ezekből kimarad a .NET nem használt része (A.8.), így a zip harmadával kisebb. Csak végigpróbált játék kerüljön ide.
-TRIMMED = {"CowInvaders"}
-
 SRD = ("Szabályok: This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the "
        "Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons "
        "Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. "
@@ -109,8 +106,8 @@ def export(folder, version, work):
     settings.write_text(text, encoding="utf-8", newline="\n")
     (project / "export_presets.cfg").write_text(PRESET.format(version=version, title=title), encoding="utf-8")
 
-    if name in TRIMMED:
-        shutil.copy(TRIMMING, project)
+    # A .NET nem használt része kimarad (A.8.), így a zip harmadával kisebb. Kiadás előtt minden játékot végig kell próbálni.
+    shutil.copy(TRIMMING, project)
 
     code, log = run("dotnet", "build", "-v", "q", cwd=project)
     if code == 0:
